@@ -39,6 +39,7 @@
 
 - [📖 What is this](#what-is-this)
 - [🖼️ Screens](#screens)
+- [✨ Selected work](#selected-work)
 - [🧩 What it does](#what-it-does)
 - [🏗️ Architecture](#architecture)
 - [🚀 Quick start](#quick-start)
@@ -62,6 +63,9 @@
 
 👀 It is for developers who want to see how a 3D interaction is engineered, and for anyone who wants the short version of the author's background without reading a long document.
 
+> [!TIP]
+> 🚀 **First visit?** Open the [live stage](https://elijahzhao.github.io/Self-Introduction/) and click Saturn, the paper plane, the orb or the Moon. This repo is the engine room; the demo is the tour.
+
 > 🛠️ Stack: React 18 · TypeScript 5.6 · Vite 6 · Three.js r160 · Tone.js · Tailwind CSS v4 · GSAP.
 
 <a id="screens"></a>
@@ -77,6 +81,21 @@
 <p align="center">
   <sub>🖥️ Left: desktop orbit stage and persona dock · 📱 Middle: a separate portrait framing · 📄 Right: a zero-JS project page generated at build time</sub>
 </p>
+
+<a id="selected-work"></a>
+
+## ✨ Selected work
+
+Four cases from the seven project pages. Each link opens a zero-JS, crawlable detail page generated at build time.
+
+| Project | One-line | Case page |
+|---|---|---|
+| 🎬 **CineRec** | Multimodal movie recommender; eight models under one protocol on MovieLens 100K and Amazon Video_Games | [Open →](https://elijahzhao.github.io/Self-Introduction/work/cinerec.html) |
+| ✈️ **AeroRec** | Travel recommendation platform with Oracle ground truth and IPS/SNIPS evaluation | [Open →](https://elijahzhao.github.io/Self-Introduction/work/aerorec.html) |
+| 🥗 **MetaNutri** | Precision-nutrition digital twin with PPGR glucose prediction and conformal intervals | [Open →](https://elijahzhao.github.io/Self-Introduction/work/metanutri.html) |
+| 🖼️ **PixelForge** | Super-resolution and low-light restoration pipeline with paired evaluation | [Open →](https://elijahzhao.github.io/Self-Introduction/work/pixelforge.html) |
+
+🔎 [See all seven project pages →](https://elijahzhao.github.io/Self-Introduction/?p=projects)
 
 <a id="what-it-does"></a>
 
@@ -247,3 +266,6 @@ npx vite preview --port 4173
 <p align="center">
   <sub>✨ Built with React, Three.js and too many orbit calculations.</sub>
 </p>
+
+> [!TIP]
+> ⭐ **If this project gives you ideas for your own portfolio, a star helps more people find it.**

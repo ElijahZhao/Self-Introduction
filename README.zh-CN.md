@@ -38,6 +38,7 @@
 
 - [📖 这是什么](#what-is-this)
 - [🖼️ 界面一览](#screens)
+- [✨ 精选作品](#selected-work)
 - [🧩 核心能力](#what-it-does)
 - [🏗️ 架构](#architecture)
 - [🚀 快速开始](#quick-start)
@@ -61,6 +62,9 @@
 
 👀 适合想看「3D 交互怎么落地」的开发者，也适合只想快速了解作者经历、不想读长文的人。
 
+> [!TIP]
+> 🚀 **第一次来？** 打开[线上展台](https://elijahzhao.github.io/Self-Introduction/)，点土星、纸飞机、能量球或地月。仓库是机房，线上才是展厅。
+
 > 🛠️ 技术细节：React 18 · TypeScript 5.6 · Vite 6 · Three.js r160 · Tone.js · Tailwind CSS v4 · GSAP。
 
 <a id="screens"></a>
@@ -76,6 +80,21 @@
 <p align="center">
   <sub>🖥️ 左：桌面端星轨舞台与底部导航坞 · 📱 中：为竖屏单独取景 · 📄 右：构建时生成、零 JS 的作品详情页</sub>
 </p>
+
+<a id="selected-work"></a>
+
+## ✨ 精选作品
+
+从 7 个作品页里挑 4 个。每条链接都打开构建时生成、零 JS、可爬取的静态详情页。
+
+| 项目 | 一句话 | 作品页 |
+|---|---|---|
+| 🎬 **CineRec** | 多模态电影推荐；8 个模型统一协议，MovieLens 100K 与 Amazon Video_Games | [打开 →](https://elijahzhao.github.io/Self-Introduction/work/cinerec.html) |
+| ✈️ **AeroRec** | 出行智能推荐中台；Oracle 真值 + IPS/SNIPS 评估 | [打开 →](https://elijahzhao.github.io/Self-Introduction/work/aerorec.html) |
+| 🥗 **MetaNutri** | 精准营养代谢数字孪生；PPGR 血糖预测与 conformal intervals | [打开 →](https://elijahzhao.github.io/Self-Introduction/work/metanutri.html) |
+| 🖼️ **PixelForge** | 图像超分与低光增强全流程；配对数据评估 | [打开 →](https://elijahzhao.github.io/Self-Introduction/work/pixelforge.html) |
+
+🔎 [查看全部 7 个作品页 →](https://elijahzhao.github.io/Self-Introduction/?p=projects)
 
 <a id="what-it-does"></a>
 
@@ -246,3 +265,6 @@ npx vite preview --port 4173
 <p align="center">
   <sub>✨ Built with React, Three.js and too many orbit calculations.</sub>
 </p>
+
+> [!TIP]
+> ⭐ **如果这个展台给你的作品集带来灵感，点个 Star 能让更多人看到它。**
