@@ -12,6 +12,7 @@ import {
 import { INITIAL_PROFILE_CONFIG } from './data/profileConfig';
 import { MODEL_PRESETS, MODEL_IDS } from './data/modelsConfig';
 import { audioEngine } from './services/audioEngine';
+import { musicPlayer } from './services/musicPlayer';
 import { track } from './utils/analytics';
 // Three.js is the single heaviest dependency (~1MB min). Code-split it so the
 // first paint is just the UI shell + loading screen; the 3D stage (and all of
@@ -20,6 +21,7 @@ const ThreeCanvas = lazy(() =>
   import('./components/ThreeCanvas').then((m) => ({ default: m.ThreeCanvas }))
 );
 import { Header } from './components/Header';
+import { MusicPlayer } from './components/MusicPlayer';
 import { InfoModal } from './components/InfoModal';
 import { PortfolioDock } from './components/PortfolioDock';
 import { FloatingWaveBadge } from './components/FloatingWaveBadge';
@@ -111,8 +113,6 @@ const AppInner: React.FC = () => {
   const [hairColor, setHairColor] = useState<number>(currentPersona.outfit.hairColor);
 
   // Audio state
-  const [bgmPlaying, setBgmPlaying] = useState(false);
-  const [bgmInitialized, setBgmInitialized] = useState(false);
   const [sfxEnabled, setSfxEnabled] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
@@ -231,37 +231,19 @@ const AppInner: React.FC = () => {
     const outer = isDark ? currentPersona.bgOuterDark : currentPersona.bgOuter;
     document.documentElement.style.setProperty('--bg-inner', inner);
     document.documentElement.style.setProperty('--bg-outer', outer);
-    audioEngine.setPersona(currentPersonaId);
   }, [currentPersona, currentPersonaId, themeMode]);
 
-  // Handle first user gesture to auto-wake BGM
+  // Listen for audio engine state changes. The music dock is opt-in; it pauses
+  // while the recorded intro speaks and resumes afterwards only if it was on.
   useEffect(() => {
-    let handled = false;
-    const handleFirstGesture = async () => {
-      if (!handled) {
-        handled = true;
-        setBgmInitialized(true);
-        await audioEngine.toggleBGM(true);
-      }
-    };
-    window.addEventListener('pointerdown', handleFirstGesture, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', handleFirstGesture);
-    };
-  }, []);
-
-  // Listen for audio engine state changes
-  useEffect(() => {
-    const unsubSpeaking = audioEngine.onSpeakingChange(setIsSpeaking);
-    const unsubBGM = audioEngine.onBGMChange((p) => {
-      setBgmPlaying(p);
-      setBgmInitialized(true);
+    const unsubSpeaking = audioEngine.onSpeakingChange((speaking) => {
+      setIsSpeaking(speaking);
+      musicPlayer.setVoiceActive(speaking);
     });
     const unsubSFX = audioEngine.onSFXChange(setSfxEnabled);
 
     return () => {
       unsubSpeaking();
-      unsubBGM();
       unsubSFX();
     };
   }, []);
@@ -279,11 +261,6 @@ const AppInner: React.FC = () => {
         ? pick('已切换至沉浸深色星轨模式 🌙', 'Switched to the dark starfield 🌙')
         : pick('已切换至明亮轻拟态展台 ☀️', 'Switched to the bright stage ☀️')
     );
-  };
-
-  const handleToggleBGM = async () => {
-    setBgmInitialized(true);
-    await audioEngine.toggleBGM();
   };
 
   const handleToggleSFX = () => {
@@ -538,6 +515,9 @@ const AppInner: React.FC = () => {
       {/* Floating 3D Audio Waveform Badge */}
       <FloatingWaveBadge coords={badgeCoords} />
 
+      {/* Opt-in vocal music dock */}
+      <MusicPlayer themeMode={themeMode} immersive={immersive} />
+
       {/* Hover Tooltip for Orbiting Items */}
       <OrbitHoverTooltip hoverData={hoverData} />
 
@@ -546,15 +526,12 @@ const AppInner: React.FC = () => {
         userName={profileConfig.name}
         currentPersona={currentPersona}
         themeMode={themeMode}
-        bgmPlaying={bgmPlaying}
-        bgmInitialized={bgmInitialized}
         sfxEnabled={sfxEnabled}
         cursorEnabled={cursorEnabled}
         cursorStyle={cursorStyle}
         immersive={immersive}
         onToggleFullscreen={handleToggleFullscreen}
         onToggleTheme={handleToggleTheme}
-        onToggleBGM={handleToggleBGM}
         onToggleSFX={handleToggleSFX}
         onToggleCursor={handleToggleCursor}
         onSetCursorStyle={handleSetCursorStyle}

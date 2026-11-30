@@ -112,7 +112,7 @@
 |---|---|---|
 | 🎛️ 3D 舞台 | Three.js 场景 + `OrbitControls` 视角漫游；角色待机呼吸由 `characterPivot` 位移驱动；四个交互环绕物 + 九个装饰环绕物沿同心轨道运行 | 同时渲染 3 个 canvas（舞台 / 极光背景 / 流体光标），无 `pageerror` |
 | 🧑‍🚀 角色切换 | 5 个 GLB 主角、底部导航坞切换；其余角色在当前主角加载完成后后台预取，切换不再二次请求 | 切换后 `localStorage` 记住选择，模型秒切 |
-| 🔊 声音 | Tone.js 实时合成 BGM 与 UI 音效；弹窗优先播放真人语音，缺失时回退 Web Speech API | 首次手势后 AudioContext 正常唤醒 |
+| 🔊 声音 | Tone.js 只负责 UI 音效；人声音乐由 HTMLAudio 播放三首 CC0 曲目，支持播放 / 暂停 / 上一首 / 下一首，默认绝不自动播放；真人语音讲解时自动暂停、讲完恢复 | 无头 Chromium 验证播放 / 暂停 / 切歌与默认暂停；语音 ducking 走 `setVoiceActive` |
 | 🛟 失败兜底 | `ErrorBoundary` + `StageFallback` 四种原因（无 WebGL2 / 上下文丢失 / 模型失败 / 组件异常），带重试与文字介绍入口 | 禁用 WebGL2、注入 `WEBGL_lose_context`、模型 404 三种场景均有可读卡片 |
 | 📱 移动端 | 竖屏单独缩放取景（`orbitWorld` + 0.6 缩放）；弹窗正文滚动提示；手机返回键关闭卡片而不是退出站点 | 390×844 与 1440×900 两档截图比对 |
 | 🔎 可发现 | `index.html` 内置视觉隐藏但可爬取的中英正文、`Person` / `WebSite` JSON-LD、`LICENSE`、robots、sitemap 与 7 条静态作品页 | 搜索抓取看到正文；`/work/*.html` 直接 200 |
@@ -137,7 +137,7 @@ flowchart LR
   Data[("profileConfig.ts<br/>projects.json")] --> App
   Data --> Gen["build-work-pages.mjs"]
   Stage --> Three["Three.js r160<br/>GLTFLoader + DRACO + OrbitControls"]
-  Stage --> Sound["Tone.js<br/>BGM / SFX / TTS"]
+  Stage --> Sound["Tone.js SFX<br/>HTMLAudio music<br/>voice intro"]
   Build["vite build"] --> Gen
   Gen --> Pages["dist/work/*.html<br/>sitemap.xml"]
   Build --> SW["sw.js<br/>manifest.webmanifest"]
@@ -197,10 +197,10 @@ npx vite preview --port 4173
 | 单元测试 | 13 passed（`vitest`） |
 | 端到端 | 3 passed（`playwright`，zh-CN） |
 | 内容 schema | `projects.json OK.`（7 个项目，唯一 slug） |
-| 产物体积 | 10.04 MiB 总量 · 1172 KiB app JS · 613 KiB 最大 chunk · 44 KiB CSS |
+| 产物体积 | 12.69 MiB 总量 · 1172 KiB app JS · 613 KiB 最大 chunk · 45 KiB CSS |
 | 部署 | `Deploy to GitHub Pages` workflow 在 `main` 上自动执行 |
 
-🛡️ 体积预算写死在 `scripts/check-dist-size.mjs`：总量 ≤ 12 MiB、app JS ≤ 1.25 MiB、单 chunk ≤ 0.65 MiB、CSS ≤ 60 KiB。超一点就构建失败，避免“下次再优化”变成永远不优化。
+🛡️ 体积预算写死在 `scripts/check-dist-size.mjs`：总量 ≤ 15 MiB、app JS ≤ 1.25 MiB、单 chunk ≤ 0.65 MiB、CSS ≤ 60 KiB。超一点就构建失败，避免“下次再优化”变成永远不优化。
 
 <a id="content-as-configuration"></a>
 

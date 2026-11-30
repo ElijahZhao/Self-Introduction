@@ -1,21 +1,15 @@
 import * as Tone from 'tone';
-import { PersonaId } from '../types';
 import { resolveAssetUrl } from '../utils/assetUrl';
 
 export type SFXType = 'hover' | 'tap' | 'ripple' | 'dressup' | 'close' | 'mode';
 
 class AudioEngineService {
   private initialized = false;
-  private bgmPlaying = false;
   private sfxEnabled = true;
-  private bgmLoop: Tone.Loop | null = null;
-  private bgmSynth: Tone.PolySynth | null = null;
   private uiSynth: Tone.PolySynth | null = null;
   private chimeSynth: Tone.PolySynth | null = null;
-  private currentPersona: PersonaId = 'explorer';
   private isSpeaking = false;
   private speakingListeners: ((speaking: boolean) => void)[] = [];
-  private bgmListeners: ((playing: boolean) => void)[] = [];
   private sfxListeners: ((enabled: boolean) => void)[] = [];
 
   public async init(): Promise<void> {
@@ -23,13 +17,8 @@ class AudioEngineService {
     try {
       await Tone.start();
 
-      // Soft music-box / electric piano synth for BGM with lush spatial reverb
+      // Lush spatial reverb shared by the UI chimes.
       const reverb = new Tone.Reverb({ decay: 3.5, wet: 0.42 }).toDestination();
-      this.bgmSynth = new Tone.PolySynth(Tone.Synth, {
-        oscillator: { type: 'sine' },
-        envelope: { attack: 0.025, decay: 1.2, sustain: 0.12, release: 2.0 },
-        volume: -15,
-      }).connect(reverb);
 
       // Crisp UI pop/tap synth (inspired by Kenney UI Audio clean pops)
       this.uiSynth = new Tone.PolySynth(Tone.Synth, {
@@ -45,37 +34,10 @@ class AudioEngineService {
         volume: -12,
       }).connect(reverb);
 
-      // Soothing arpeggios tailored per persona
-      const chordsByPersona: Record<PersonaId, string[]> = {
-        explorer: ['C5', 'E5', 'G5', 'B5', 'A4', 'C5', 'E5', 'G5', 'F4', 'A4', 'C5', 'E5', 'G4', 'B4', 'D5', 'G5'],
-        creator: ['D5', 'F5', 'A5', 'C6', 'A4', 'C5', 'E5', 'G5', 'C5', 'E5', 'G5', 'B5', 'G4', 'A4', 'D5', 'F5'],
-        lifestyle: ['F4', 'A4', 'C5', 'E5', 'G4', 'B4', 'D5', 'G5', 'E4', 'G4', 'B4', 'D5', 'A4', 'C5', 'E5', 'A5'],
-      };
-
-      let step = 0;
-      this.bgmLoop = new Tone.Loop((time) => {
-        if (!this.bgmPlaying || !this.bgmSynth) return;
-        const notes = chordsByPersona[this.currentPersona] || chordsByPersona.explorer;
-        const note = notes[step % notes.length];
-        this.bgmSynth.triggerAttackRelease(note, '8n', time);
-        step++;
-      }, '4n');
-
-      Tone.Transport.bpm.value = 86;
-      Tone.Transport.start();
-      this.bgmLoop.start(0);
       this.initialized = true;
     } catch (err) {
       console.warn('Web Audio init deferred:', err);
     }
-  }
-
-  public setPersona(persona: PersonaId): void {
-    this.currentPersona = persona;
-  }
-
-  public getBGMState(): boolean {
-    return this.bgmPlaying;
   }
 
   public getSFXState(): boolean {
@@ -93,13 +55,6 @@ class AudioEngineService {
     };
   }
 
-  public onBGMChange(cb: (playing: boolean) => void): () => void {
-    this.bgmListeners.push(cb);
-    return () => {
-      this.bgmListeners = this.bgmListeners.filter((l) => l !== cb);
-    };
-  }
-
   public onSFXChange(cb: (enabled: boolean) => void): () => void {
     this.sfxListeners.push(cb);
     return () => {
@@ -112,21 +67,9 @@ class AudioEngineService {
     this.speakingListeners.forEach((fn) => fn(speaking));
   }
 
-  private notifyBGM(playing: boolean) {
-    this.bgmPlaying = playing;
-    this.bgmListeners.forEach((fn) => fn(playing));
-  }
-
   private notifySFX(enabled: boolean) {
     this.sfxEnabled = enabled;
     this.sfxListeners.forEach((fn) => fn(enabled));
-  }
-
-  public async toggleBGM(forceState?: boolean): Promise<boolean> {
-    await this.init();
-    const nextState = typeof forceState === 'boolean' ? forceState : !this.bgmPlaying;
-    this.notifyBGM(nextState);
-    return nextState;
   }
 
   public toggleSFX(): boolean {

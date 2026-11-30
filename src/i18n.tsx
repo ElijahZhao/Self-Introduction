@@ -26,10 +26,6 @@ export const UI: Record<string, { zh: string; en: string }> = {
   'header.theme.light': { zh: '明亮展台', en: 'Bright Stage' },
   'header.theme.darkTip': { zh: '切换至沉浸深色太空星轨风', en: 'Switch to dark space theme' },
   'header.theme.lightTip': { zh: '切换至明亮马卡龙白黏土风', en: 'Switch to bright clay theme' },
-  'header.bgm.standby': { zh: '治愈 BGM: 待唤醒', en: 'BGM: tap to start' },
-  'header.bgm.on': { zh: '治愈 BGM: 开', en: 'BGM: On' },
-  'header.bgm.off': { zh: '治愈 BGM: 关', en: 'BGM: Off' },
-  'header.bgm.tip': { zh: '切换轻柔钢琴/八音盒背景音乐', en: 'Toggle gentle music box BGM' },
   'header.sfx.on': { zh: 'UI 音效: 开', en: 'SFX: On' },
   'header.sfx.off': { zh: 'UI 音效: 关', en: 'SFX: Off' },
   'header.sfx.tip': { zh: '切换清脆游戏 UI 音效', en: 'Toggle crisp UI sounds' },
@@ -47,6 +43,17 @@ export const UI: Record<string, { zh: string; en: string }> = {
   'header.lang.zh': { zh: '中', en: '中' },
   'header.lang.en': { zh: 'EN', en: 'EN' },
   'header.lang.tip': { zh: '切换中英文', en: 'Switch language' },
+
+  // Vocal music player (opt-in; never autoplays)
+  'player.label': { zh: '人声背景音乐', en: 'Vocal background music' },
+  'player.tip': {
+    zh: '人声 BGM · 可播放 / 暂停 / 上一首 / 下一首 · 默认不自动播放',
+    en: 'Vocal BGM · play / pause / previous / next · never autoplays',
+  },
+  'player.play': { zh: '播放', en: 'Play' },
+  'player.pause': { zh: '暂停', en: 'Pause' },
+  'player.prev': { zh: '上一首', en: 'Previous track' },
+  'player.next': { zh: '下一首', en: 'Next track' },
 
   // Dock
   'dock.hint': {

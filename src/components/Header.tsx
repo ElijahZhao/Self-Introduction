@@ -7,15 +7,12 @@ interface HeaderProps {
   userName: string;
   currentPersona: PersonaConfig;
   themeMode: ThemeMode;
-  bgmPlaying: boolean;
-  bgmInitialized: boolean;
   sfxEnabled: boolean;
   cursorEnabled: boolean;
   cursorStyle: 'rainbow' | 'star';
   immersive: boolean;
   onToggleFullscreen: () => void;
   onToggleTheme: () => void;
-  onToggleBGM: () => void;
   onToggleSFX: () => void;
   onToggleCursor: () => void;
   onSetCursorStyle: (style: 'rainbow' | 'star') => void;
@@ -25,15 +22,12 @@ export const Header: React.FC<HeaderProps> = ({
   userName,
   currentPersona,
   themeMode,
-  bgmPlaying,
-  bgmInitialized,
   sfxEnabled,
   cursorEnabled,
   cursorStyle,
   immersive,
   onToggleFullscreen,
   onToggleTheme,
-  onToggleBGM,
   onToggleSFX,
   onToggleCursor,
   onSetCursorStyle,
@@ -142,22 +136,6 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <span>{isDark ? '🌙' : '☀️'}</span>
           <span className="hidden sm:inline">{isDark ? t('header.theme.dark') : t('header.theme.light')}</span>
-        </button>
-
-        {/* BGM Toggle */}
-        <button
-          id="btn-bgm-toggle"
-          type="button"
-          onClick={onToggleBGM}
-          className="glass-pill px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer"
-          title={t('header.bgm.tip')}
-        >
-          <span id="bgm-icon">
-            {!bgmInitialized ? '🎵' : bgmPlaying ? '🎶' : '🔇'}
-          </span>
-          <span id="bgm-label" className="hidden sm:inline">
-            {!bgmInitialized ? t('header.bgm.standby') : bgmPlaying ? t('header.bgm.on') : t('header.bgm.off')}
-          </span>
         </button>
 
         {/* UI SFX Toggle */}

@@ -70,7 +70,19 @@
 ## 7. 解码器与音频
 
 - Draco 解码器：本地分发于 `public/draco/`，不依赖 gstatic CDN，大陆网络可访问。解码器本身遵循其上游 Apache-2.0 许可。
-- 语音文件（`public/audio/`）：由仓库作者制作或授权使用，版权归作者所有；未配置时前端回退到浏览器 Web Speech API。
+- 语音文件（`public/audio/voice/`）：由仓库作者制作或授权使用，版权归作者所有；未配置时前端回退到浏览器 Web Speech API。
+
+### 7.1 人声背景音乐（`public/audio/music/`）
+
+三首 HoliznaCC0 的 CC0 1.0 录音，来自 Free Music Archive 的 *Music From The Vault* 专辑；本地截取约 88 秒并做 2 秒淡入/淡出、AAC 80 kbps 压缩。CC0 不要求署名，此处仍保留来源与授权链：
+
+| 文件 | 曲目 | 作者 | 授权 | 来源 |
+|---|---|---|---|---|
+| `georgia.m4a` | Georgia | HoliznaCC0 | CC0 1.0 | [FMA](https://freemusicarchive.org/music/holiznacc0/music-from-the-vault/georgia) |
+| `hard-to-love.m4a` | Hard To Love | HoliznaCC0 | CC0 1.0 | [FMA](https://freemusicarchive.org/music/holiznacc0/music-from-the-vault/hard-to-love) |
+| `golden-woman.m4a` | Golden Woman From A Dream V2 | HoliznaCC0 | CC0 1.0 | [FMA](https://freemusicarchive.org/music/holiznacc0/music-from-the-vault/golden-woman-from-a-dream-v2) |
+
+> 🎧 播放器默认暂停，访问者主动点击后才播放；可播放 / 暂停 / 上一首 / 下一首。若替换为商业歌曲，必须同时取得**公开仓库再分发**与**网站公开播放**授权，不能只凭“非商用”或短视频平台上的使用惯例。替换时同步更新 `src/data/musicPlaylist.ts` 与本表。
 
 ## 授权速查
 
@@ -78,6 +90,7 @@
 |---|---|---|
 | 代码、构建脚本、页面模板 | MIT | 保留版权与许可声明 |
 | 5 个主角模型、语音文件 | 作者所有 | 转载需注明出处；模型版权归作者所有 |
+| `public/audio/music/` 三首人声曲 | CC0 1.0 | 无强制署名；本表保留 HoliznaCC0 / FMA 来源 |
 | Quaternius / Kenney / KayKit 素材 | CC0-1.0 | 无强制署名，本文件仍保留来源 |
 | `Wolf.glb`（vinceyanez） | CC-BY 4.0 | **必须署名 vinceyanez** |
 | Draco 解码器 | Apache-2.0 | 保留上游许可声明 |
