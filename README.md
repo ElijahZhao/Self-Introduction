@@ -82,6 +82,14 @@
   <sub>🖥️ Left: desktop orbit stage and persona dock · 📱 Middle: a separate portrait framing · 📄 Right: a zero-JS project page generated at build time</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/about-card-en.jpg" alt="About card with education, research projects, preprints and internship" width="64%" />
+</p>
+
+<p align="center">
+  <sub>🪐 <strong>About is the CV, not a second résumé</strong> — education, five preprints, an algorithm internship and campus work live inside one scrollable card.</sub>
+</p>
+
 <a id="selected-work"></a>
 
 ## ✨ Selected work

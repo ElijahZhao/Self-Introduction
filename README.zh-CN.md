@@ -81,6 +81,14 @@
   <sub>🖥️ 左：桌面端星轨舞台与底部导航坞 · 📱 中：为竖屏单独取景 · 📄 右：构建时生成、零 JS 的作品详情页</sub>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/about-card-zh.jpg" alt="关于我卡片：教育、研究项目、预印本与实习经历" width="64%" />
+</p>
+
+<p align="center">
+  <sub>🪐 <strong>关于我不是第二份简历</strong>：教育、5 篇预印本、算法实习与校园经历都在这一张可滚动卡片里。</sub>
+</p>
+
 <a id="selected-work"></a>
 
 ## ✨ 精选作品
