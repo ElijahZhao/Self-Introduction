@@ -12,7 +12,6 @@ import {
 import { INITIAL_PROFILE_CONFIG } from './data/profileConfig';
 import { MODEL_PRESETS, MODEL_IDS } from './data/modelsConfig';
 import { audioEngine } from './services/audioEngine';
-import { musicPlayer } from './services/musicPlayer';
 import { track } from './utils/analytics';
 // Three.js is the single heaviest dependency (~1MB min). Code-split it so the
 // first paint is just the UI shell + loading screen; the 3D stage (and all of
@@ -233,12 +232,11 @@ const AppInner: React.FC = () => {
     document.documentElement.style.setProperty('--bg-outer', outer);
   }, [currentPersona, currentPersonaId, themeMode]);
 
-  // Listen for audio engine state changes. The music dock is opt-in; it pauses
-  // while the recorded intro speaks and resumes afterwards only if it was on.
+  // Listen for audio engine state changes. Music is an official NetEase embed,
+  // so there is no local BGM to duck during the recorded intro.
   useEffect(() => {
     const unsubSpeaking = audioEngine.onSpeakingChange((speaking) => {
       setIsSpeaking(speaking);
-      musicPlayer.setVoiceActive(speaking);
     });
     const unsubSFX = audioEngine.onSFXChange(setSfxEnabled);
 

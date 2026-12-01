@@ -113,7 +113,7 @@ Four cases from the seven project pages. Each link opens a zero-JS, crawlable de
 |---|---|---|
 | 🎛️ 3D stage | A Three.js scene with `OrbitControls`; idle breathing driven by `characterPivot`; four interactive objects plus nine decorative ones on concentric orbits | Three canvases (stage, aurora backdrop, fluid cursor) and zero `pageerror` |
 | 🧑‍🚀 Characters | Five GLB characters switched from the bottom dock; the other four are prefetched once the active one is ready | The choice persists in `localStorage`; switching avoids a second network round-trip |
-| 🔊 Sound | Tone.js drives UI SFX; an opt-in HTMLAudio player plays three CC0 vocal tracks with play / pause / previous / next (never autoplay); the recorded intro pauses it, then resumes | Player controls and no-autoplay default verified in headless Chromium; voice-intro ducking is wired through `setVoiceActive` |
+| 🔊 Sound | Tone.js drives UI SFX; a 🎧 **Listen** dock embeds NetEase Cloud Music's official player for **Billie Jean**, **Runaway Baby** and **I Will Survive**. Audio is streamed by NetEase and never bundled into the repo; playback stays opt-in | The dock loads the official iframe only on click; `dist` contains no commercial audio files, and the panel/iframe was verified in headless Chromium |
 | 🛟 Failure | `ErrorBoundary` + `StageFallback` for four reasons (no WebGL2, context lost, model failure, component error), with retry and a text-only entry | WebGL2 disabled, `WEBGL_lose_context`, and model 404 all produce a readable card |
 | 📱 Mobile | A separate portrait framing (`orbitWorld` + 0.6 scale), scroll hint in modals, and the phone back button closes the card instead of leaving the site | Screenshot comparison at 390×844 and 1440×900 |
 | 🔎 Discovery | A visually hidden but crawlable intro in `index.html`, `Person` / `WebSite` JSON-LD, robots, sitemap and seven static project pages | Crawlers see text; `/work/*.html` returns 200 |
@@ -138,7 +138,7 @@ flowchart LR
   Data[("profileConfig.ts<br/>projects.json")] --> App
   Data --> Gen["build-work-pages.mjs"]
   Stage --> Three["Three.js r160<br/>GLTFLoader + DRACO + OrbitControls"]
-  Stage --> Sound["Tone.js SFX<br/>HTMLAudio music<br/>voice intro"]
+  Stage --> Sound["Tone.js SFX<br/>NetEase official<br/>music embeds"]
   Build["vite build"] --> Gen
   Gen --> Pages["dist/work/*.html<br/>sitemap.xml"]
   Build --> SW["sw.js<br/>manifest.webmanifest"]
@@ -198,10 +198,10 @@ npx vite preview --port 4173
 | Unit tests | 13 passed (`vitest`) |
 | End-to-end | 3 passed (`playwright`, zh-CN) |
 | Content schema | `projects.json OK.` (7 projects, unique slugs) |
-| Bundle size | 12.69 MiB total · 1172 KiB app JS · 613 KiB largest chunk · 45 KiB CSS |
+| Bundle size | 10.04 MiB total · 1171 KiB app JS · 613 KiB largest chunk · 46 KiB CSS |
 | Deployment | `Deploy to GitHub Pages` runs automatically on `main` |
 
-🛡️ The budget lives in `scripts/check-dist-size.mjs`: total ≤ 15 MiB, app JS ≤ 1.25 MiB, largest chunk ≤ 0.65 MiB, CSS ≤ 60 KiB. A single overshoot fails the build, so "optimise later" cannot quietly become "never".
+🛡️ The budget lives in `scripts/check-dist-size.mjs`: total ≤ 12 MiB, app JS ≤ 1.25 MiB, largest chunk ≤ 0.65 MiB, CSS ≤ 60 KiB. A single overshoot fails the build, so "optimise later" cannot quietly become "never".
 
 <a id="content-as-configuration"></a>
 
@@ -239,7 +239,7 @@ npx vite preview --port 4173
 ## 🌐 Deployment and offline
 
 - 🚀 **Deployment**: pushing to `main` triggers typecheck → lint → unit → content schema → build → size budget → e2e, then uploads the Pages artifact. See [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
-- 📴 **PWA**: the build emits `manifest.webmanifest` and `sw.js` (a new cache id per build; old caches are removed on activate). Navigations are network-first so an old HTML shell never hides a new deploy; `/assets/`, `/models/`, `/draco/` and `/audio/` are stale-while-revalidate. The Service Worker is registered in production only.
+- 📴 **PWA**: the build emits `manifest.webmanifest` and `sw.js` (a new cache id per build; old caches are removed on activate). Navigations are network-first so an old HTML shell never hides a new deploy; `/assets/`, `/models/`, `/draco/` and `/audio/` are stale-while-revalidate. The Service Worker is registered in production only. The NetEase listening dock is online-only and is not cached locally.
 - 📊 **Analytics (off by default)**: only enabled when `VITE_ANALYTICS_ENDPOINT` is set at build time. The payload contains `event / path / lang / ts / detail` — no cookies, no visitor IDs — and Do Not Track is respected. Events: `page_view`, `module_open`, `persona_switch`, `project_page_open`.
 - 🔗 **Deep links**: `?p=about`, `?p=projects`, `?p=hobbies`, `?p=contact`. `Esc` or the phone back button closes the card without leaving the page.
 

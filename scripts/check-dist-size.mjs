@@ -7,7 +7,7 @@
  * the payload without anyone noticing until a visitor on a phone waits ten
  * seconds. The budget is deliberately a hard ceiling, not a target.
  *
- *   dist total      <= 15 MiB   (currently ~12.7 MiB, GLBs + 3 vocal tracks)
+ *   dist total      <= 12 MiB   (currently ~10 MiB, GLBs dominate)
  *   app JS (assets) <= 1.25 MiB (currently ~1.2 MiB across two chunks)
  *   largest app JS  <= 0.65 MiB
  * (draco/ decoders are runtime payload, counted only in the dist total)
@@ -19,7 +19,7 @@ import { join, extname } from 'node:path';
 const DIST = 'dist';
 
 const BUDGET = {
-  totalBytes: 15 * 1024 * 1024,
+  totalBytes: 12 * 1024 * 1024,
   appJsBytes: 1.25 * 1024 * 1024,
   appChunkBytes: 0.65 * 1024 * 1024,
   cssBytes: 60 * 1024,

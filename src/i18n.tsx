@@ -44,16 +44,26 @@ export const UI: Record<string, { zh: string; en: string }> = {
   'header.lang.en': { zh: 'EN', en: 'EN' },
   'header.lang.tip': { zh: '切换中英文', en: 'Switch language' },
 
-  // Vocal music player (opt-in; never autoplays)
-  'player.label': { zh: '人声背景音乐', en: 'Vocal background music' },
+  // Official NetEase listening dock (audio is never bundled into the repo)
+  'player.label': { zh: '官方音乐试听', en: 'Official music listening' },
   'player.tip': {
-    zh: '人声 BGM · 可播放 / 暂停 / 上一首 / 下一首 · 默认不自动播放',
-    en: 'Vocal BGM · play / pause / previous / next · never autoplays',
+    zh: '三首官方试听 · 网易云外链播放器 · 音频不随仓库分发',
+    en: 'Three official listens · NetEase outchain player · audio is not bundled',
   },
-  'player.play': { zh: '播放', en: 'Play' },
-  'player.pause': { zh: '暂停', en: 'Pause' },
+  'player.open': { zh: '试听', en: 'Listen' },
+  'player.panelTitle': { zh: '官方试听', en: 'Official listening' },
+  'player.panelSub': {
+    zh: '网易云官方播放器 · 仓库不托管音频',
+    en: 'NetEase official player · no audio in this repo',
+  },
+  'player.close': { zh: '关闭', en: 'Close' },
   'player.prev': { zh: '上一首', en: 'Previous track' },
   'player.next': { zh: '下一首', en: 'Next track' },
+  'player.panelNote': {
+    zh: '音频由网易云提供；若遇版权或地区限制，请点右侧链接到网易云打开。',
+    en: 'Audio is streamed by NetEase. If a licence or region block appears, open it on NetEase.',
+  },
+  'player.openIn': { zh: '在网易云打开', en: 'Open in NetEase' },
 
   // Dock
   'dock.hint': {
