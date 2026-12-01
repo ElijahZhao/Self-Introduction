@@ -31,6 +31,7 @@ const readSavedIndex = (): number => {
 export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }) => {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState(readSavedIndex);
   const rootRef = useRef<HTMLDivElement>(null);
   const isDark = themeMode === 'dark';
@@ -43,6 +44,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
       /* optional */
     }
   }, [active]);
+
 
   useEffect(() => {
     if (!open) return;
@@ -66,6 +68,16 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
     setActive((index + OFFICIAL_TRACKS.length) % OFFICIAL_TRACKS.length);
   };
 
+  const openPanel = () => {
+    setMounted(true);
+    setOpen(true);
+  };
+
+  const togglePanel = () => {
+    if (open) setOpen(false);
+    else openPanel();
+  };
+
   const navButton = `w-7 h-7 rounded-full flex items-center justify-center text-[11px] transition cursor-pointer ${
     isDark
       ? 'text-slate-300 hover:bg-white/10 hover:text-white'
@@ -79,13 +91,15 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
         immersive ? 'opacity-0 pointer-events-none' : ''
       }`}
     >
-      {open && (
-        <div
-          id="official-music-panel"
-          className={`absolute bottom-full right-0 mb-2 w-[calc(100vw-1.5rem)] max-w-[360px] glass-panel rounded-2xl shadow-2xl overflow-hidden ${
-            isDark ? 'text-slate-100' : 'text-slate-800'
-          }`}
-        >
+      <div
+        id="official-music-panel"
+        aria-hidden={!open}
+        className={`absolute bottom-full right-0 mb-2 w-[calc(100vw-1.5rem)] max-w-[360px] glass-panel rounded-2xl shadow-2xl overflow-hidden transition-all duration-200 ${
+          isDark ? 'text-slate-100' : 'text-slate-800'
+        } ${
+          open ? 'opacity-100 translate-y-0' : 'opacity-0 pointer-events-none translate-y-1'
+        }`}
+      >
           <div className="flex items-start justify-between px-3 pt-2.5 pb-1.5">
             <div>
               <div className="text-xs font-bold">🎧 {t('player.panelTitle')}</div>
@@ -159,16 +173,18 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
           </div>
 
           <div className="px-2 pb-1">
-            <iframe
-              key={track.id}
-              src={neteaseEmbedUrl(track)}
-              title={`${track.title} — ${track.artist} (NetEase official player)`}
-              width="100%"
-              height={66}
-              frameBorder="0"
-              allow="autoplay; encrypted-media"
-              className="w-full rounded-lg"
-            />
+            {mounted && (
+              <iframe
+                key={track.id}
+                src={neteaseEmbedUrl(track)}
+                title={`${track.title} — ${track.artist} (NetEase official player)`}
+                width="100%"
+                height={66}
+                frameBorder="0"
+                allow="autoplay; encrypted-media"
+                className="w-full rounded-lg"
+              />
+            )}
           </div>
 
           <div className={`px-3 pb-2.5 text-[9px] leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
@@ -183,12 +199,11 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
             </a>
           </div>
         </div>
-      )}
 
       <button
         id="btn-music-open"
         type="button"
-        onClick={() => setOpen((value) => !value)}
+        onClick={togglePanel}
         aria-expanded={open}
         aria-label={t('player.open')}
         title={t('player.tip')}
