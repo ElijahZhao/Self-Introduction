@@ -78,8 +78,8 @@
 
 | 曲目 | 艺人 | 网易云 ID | 官方播放器 |
 |---|---|---|---|
-| Billie Jean | Michael Jackson | `21178262` | [Outchain](https://music.163.com/outchain/player?type=2&id=21178262&auto=0&height=66) |
-| Runaway Baby | Bruno Mars | `25657277` | [Outchain](https://music.163.com/outchain/player?type=2&id=25657277&auto=0&height=66) |
+| Billie Jean | Michael Jackson | `1697567` | [Outchain](https://music.163.com/outchain/player?type=2&id=1697567&auto=0&height=66) |
+| Runaway Baby | Bruno Mars | `27600462` | [Outchain](https://music.163.com/outchain/player?type=2&id=27600462&auto=0&height=66) |
 | I Will Survive | Gloria Gaynor | `1431908755` | [Outchain](https://music.163.com/outchain/player?type=2&id=1431908755&auto=0&height=66) |
 
 > 🎧 这三首是商业版权录音，**不进入仓库、不做站内 BGM、不做离线缓存**。播放/暂停、地区限制与版权校验由网易云播放器处理；若某地区无法播放，卡片提供“在网易云打开”外链。不要把外链替换成下载文件或第三方镜像。

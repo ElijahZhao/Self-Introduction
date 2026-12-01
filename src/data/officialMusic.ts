@@ -6,6 +6,8 @@
  * Music's official outchain player, so the audio is streamed and controlled by
  * NetEase. The repo only stores song IDs and official URLs.
  *
+ * IDs are chosen from playable official NetEase versions in the target region;
+ * the original album editions of Billie Jean / Runaway Baby are VIP-locked.
  * Do not replace `neteaseId` with a downloaded file or a third-party mirror:
  * that would turn a link into public redistribution. See `docs/ASSETS.md`.
  */
@@ -23,13 +25,13 @@ export const OFFICIAL_TRACKS: OfficialTrack[] = [
     id: 'billie-jean',
     title: 'Billie Jean',
     artist: 'Michael Jackson',
-    neteaseId: 21178262,
+    neteaseId: 1697567,
   },
   {
     id: 'runaway-baby',
     title: 'Runaway Baby',
     artist: 'Bruno Mars',
-    neteaseId: 25657277,
+    neteaseId: 27600462,
   },
   {
     id: 'i-will-survive',

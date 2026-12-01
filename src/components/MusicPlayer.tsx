@@ -167,7 +167,6 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
               height={66}
               frameBorder="0"
               allow="autoplay; encrypted-media"
-              loading="lazy"
               className="w-full rounded-lg"
             />
           </div>
