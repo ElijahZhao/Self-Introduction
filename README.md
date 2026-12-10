@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>✨ A hand-crafted 3D portfolio that turns a résumé into a star-orbit stage.</strong><br />
-  🧭 Four shareable sections · 🌍 bilingual UI · 🛟 graceful WebGL2 fallback<br />
+  🧭 Four shareable sections · 🌍 trilingual UI (中文 / EN / ES) · 🛟 graceful WebGL2 fallback<br />
   📴 PWA offline shell · ⚡ zero backend
 </p>
 
@@ -57,8 +57,8 @@
 🎬 A 3D portfolio you can open, drag and click through. Instead of another wall of text, it is a star-orbit stage: five chibi characters make a staggered entrance, Saturn, a paper plane, Earth & Moon and an energy orb orbit the stage, and opening any orbiting object reveals the matching section.
 
 - 🧭 **Four sections** — About, Projects, Skills, Contact — each with its own shareable URL (`?p=about`, etc.).
-- 🗂️ **Seven project pages** — beyond the in-scene cards, the build generates a static, crawlable page per project at `/work/<slug>.html`.
-- 🌍 **Two languages** — Chinese and English switch at runtime, and `<html lang>` follows.
+- 🗂️ **Seven project pages, three languages** — beyond the in-scene cards, the build generates a static, crawlable page per project at `/work/<slug>.html` (Chinese), `/work/en/<slug>.html` (English) and `/work/es/<slug>.html` (Spanish).
+- 🌍 **Three languages** — Chinese, English and Spanish switch at runtime, `<html lang>` follows, and every static project page carries localized `lang` / `hreflang` metadata.
 - ⚡ **No backend** — no server, database or third-party UI service; the build output is static and hosted on GitHub Pages.
 
 👀 It is for developers who want to see how a 3D interaction is engineered, and for anyone who wants the short version of the author's background without reading a long document.
@@ -83,11 +83,19 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/about-card-en.jpg" alt="About card with education, research projects, preprints and internship" width="64%" />
+  <img src="docs/screenshots/about-card-en.jpg" alt="About card: undergraduate exploration, projects, preprints and internship" width="64%" />
 </p>
 
 <p align="center">
   <sub>🪐 <strong>About is the CV, not a second résumé</strong> — education, five preprints, an algorithm internship and campus work live inside one scrollable card.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/about-card-es.jpg" alt="Spanish About card: undergraduate exploration, projects, preprints and internship" width="64%" />
+</p>
+
+<p align="center">
+  <sub>🇪🇸 The same card in Spanish — the interface, three-persona copy and static project pages all switch without leaving the stage.</sub>
 </p>
 
 <a id="selected-work"></a>
@@ -98,10 +106,10 @@ Four cases from the seven project pages. Each link opens a zero-JS, crawlable de
 
 | Project | One-line | Case page |
 |---|---|---|
-| 🎬 **CineRec** | Multimodal movie recommender; eight models under one protocol on MovieLens 100K and Amazon Video_Games | [Open →](https://elijahzhao.github.io/Self-Introduction/work/cinerec.html) |
-| ✈️ **AeroRec** | Travel recommendation platform with Oracle ground truth and IPS/SNIPS evaluation | [Open →](https://elijahzhao.github.io/Self-Introduction/work/aerorec.html) |
-| 🥗 **MetaNutri** | Precision-nutrition digital twin with PPGR glucose prediction and conformal intervals | [Open →](https://elijahzhao.github.io/Self-Introduction/work/metanutri.html) |
-| 🖼️ **PixelForge** | Super-resolution and low-light restoration pipeline with paired evaluation | [Open →](https://elijahzhao.github.io/Self-Introduction/work/pixelforge.html) |
+| 🎬 **CineRec** | Multimodal movie recommender; eight models under one protocol on MovieLens 100K and Amazon Video_Games | [Open →](https://elijahzhao.github.io/Self-Introduction/work/en/cinerec.html) |
+| ✈️ **AeroRec** | Travel recommendation platform with Oracle ground truth and IPS/SNIPS evaluation | [Open →](https://elijahzhao.github.io/Self-Introduction/work/en/aerorec.html) |
+| 🥗 **MetaNutri** | Precision-nutrition digital twin with PPGR glucose prediction and conformal intervals | [Open →](https://elijahzhao.github.io/Self-Introduction/work/en/metanutri.html) |
+| 🖼️ **PixelForge** | Super-resolution and low-light restoration pipeline with paired evaluation | [Open →](https://elijahzhao.github.io/Self-Introduction/work/en/pixelforge.html) |
 
 🔎 [See all seven project pages →](https://elijahzhao.github.io/Self-Introduction/?p=projects)
 
@@ -116,7 +124,7 @@ Four cases from the seven project pages. Each link opens a zero-JS, crawlable de
 | 🔊 Sound | Tone.js drives UI SFX; a 🎧 **Listen** dock embeds NetEase Cloud Music's official player for **Billie Jean**, **Runaway Baby** and **I Will Survive**. Audio is streamed by NetEase and never bundled into the repo; playback stays opt-in | The dock loads the official iframe only on click; `dist` contains no commercial audio files, and the panel/iframe was verified in headless Chromium |
 | 🛟 Failure | `ErrorBoundary` + `StageFallback` for four reasons (no WebGL2, context lost, model failure, component error), with retry and a text-only entry | WebGL2 disabled, `WEBGL_lose_context`, and model 404 all produce a readable card |
 | 📱 Mobile | A separate portrait framing (`orbitWorld` + 0.6 scale), scroll hint in modals, and the phone back button closes the card instead of leaving the site | Screenshot comparison at 390×844 and 1440×900 |
-| 🔎 Discovery | A visually hidden but crawlable intro in `index.html`, `Person` / `WebSite` JSON-LD, robots, sitemap and seven static project pages | Crawlers see text; `/work/*.html` returns 200 |
+| 🔎 Discovery | A visually hidden but crawlable intro in `index.html`, `Person` / `WebSite` JSON-LD, robots, sitemap and seven static project pages in Chinese, English and Spanish | Crawlers see text; all `/work/**/*.html` variants return 200 |
 | 📡 Offline | Manifest plus a hand-written Service Worker; analytics stay silent until `VITE_ANALYTICS_ENDPOINT` is set, with no cookies and DNT respected | Offline reload of the home and project pages returns 200; the default build contains no endpoint string |
 
 <a id="architecture"></a>
@@ -140,7 +148,7 @@ flowchart LR
   Stage --> Three["Three.js r160<br/>GLTFLoader + DRACO + OrbitControls"]
   Stage --> Sound["Tone.js SFX<br/>NetEase official<br/>music embeds"]
   Build["vite build"] --> Gen
-  Gen --> Pages["dist/work/*.html<br/>sitemap.xml"]
+  Gen --> Pages["dist/work/{,en/,es/}*.html<br/>sitemap.xml"]
   Build --> SW["sw.js<br/>manifest.webmanifest"]
 ```
 
@@ -181,7 +189,7 @@ npx vite preview --port 4173
 | `npm run typecheck` | `tsc --noEmit` only |
 | `npm run lint` | ESLint with `--max-warnings 0` |
 | `npm run test` | Vitest unit tests for pure logic |
-| `npm run test:e2e` | Playwright smoke: stage, deep link, back button, theme, language |
+| `npm run test:e2e` | Playwright smoke: stage, deep link, back button, theme, ZH/EN/ES language and localized static pages |
 | `npm run check:content` | Validate `projects.json` schema and unique slugs |
 | `npm run check:size` | Bundle-size budget; fails when exceeded |
 
@@ -230,7 +238,7 @@ npx vite preview --port 4173
 }
 ```
 
-- 🔗 `slug` is unique (kebab-case) and defines the static page URL `/work/<slug>.html`. Editing this one file rebuilds the detail pages and `sitemap.xml`.
+- 🔗 `slug` is unique (kebab-case) and defines the static page URLs `/work/<slug>.html`, `/work/en/<slug>.html` and `/work/es/<slug>.html`. Editing this one file rebuilds all detail pages and `sitemap.xml`.
 - 📝 Optional `papers` renders a “Preprint” entry and adds the DOI to the page's `CreativeWork` `citation`.
 - 🧪 `npm run check:content` runs before the build in CI; a bad field, duplicate slug or invalid URL fails the deploy.
 

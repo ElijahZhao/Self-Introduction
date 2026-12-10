@@ -177,7 +177,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
               <iframe
                 key={track.id}
                 src={neteaseEmbedUrl(track)}
-                title={`${track.title} — ${track.artist} (NetEase official player)`}
+                title={`${track.title} — ${track.artist} · ${t('player.iframe')}`}
                 width="100%"
                 height={66}
                 frameBorder="0"

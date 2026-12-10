@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -195,7 +195,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   const releasedRef = useRef(false);
   const releaseTimerRef = useRef<number | null>(null);
   const perfFrameRef = useRef(0);
-  const { pick } = useLang();
+  const { pick, t, lang } = useLang();
   // Current character path, readable from the loading orchestration callbacks
   // (force-release fallback must wait for the protagonist, never release an
   // empty pedestal ahead of it).
@@ -221,25 +221,51 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     onFatalError,
   });
 
-  // ── Particle text carousel (ZH/EN mixed, drone-formation re-shuffle) ──
-  const PARTICLE_TEXTS = [
-    '欢迎来访者',
-    '代码写得好，头发掉得少',
-    'There are 10 types of people...',
-    'debug 到凌晨，bug 说你好',
-    'I would tell you a UDP joke, but you might not get it.',
-    '愿你今天的 commit 都一次通过',
-    '404: 灵感未找到',
-    'Hello World 是一切的开始',
-    'A SQL query walks into a bar...',
-    'while(true) { keepCoding(); }',
-    '人生苦短，我用 Python',
-    'It works on my machine',
-    '山川湖海，皆入代码',
-    '星光不问赶路人',
-    'const life = code + coffee;',
-    '在吗？帮我改个 bug',
-  ];
+  // ── Particle text carousel (drone-formation re-shuffle) ──
+  // Spanish gets its own carousel; Chinese/English keep the original mix so
+  // existing behaviour is unchanged.
+  const PARTICLE_TEXTS = useMemo(() => {
+    if (lang === 'es') {
+      return [
+        'Bienvenido, visitante',
+        'Escribe buen código y conserva el pelo',
+        'Hay 10 tipos de personas...',
+        'Depurando hasta el amanecer; el bug te saluda',
+        'Te contaría un chiste UDP, pero quizá no lo captes.',
+        'Que cada commit pase a la primera',
+        '404: inspiración no encontrada',
+        'Hello World es donde todo empieza',
+        'Una consulta SQL entra en un bar...',
+        'while(true) { keepCoding(); }',
+        'La vida es corta; uso Python',
+        'Funciona en mi máquina',
+        'Montañas, lagos y mares, todo en código',
+        'La luz de las estrellas no apura al viajero',
+        'const life = code + coffee;',
+        '¿Estás ahí? Ayúdame a arreglar un bug',
+      ];
+    }
+    // Chinese and English keep the original mixed-language carousel.
+    return [
+      '欢迎来访者',
+      '代码写得好，头发掉得少',
+      'There are 10 types of people...',
+      'debug 到凌晨，bug 说你好',
+      'I would tell you a UDP joke, but you might not get it.',
+      '愿你今天的 commit 都一次通过',
+      '404: 灵感未找到',
+      'Hello World 是一切的开始',
+      'A SQL query walks into a bar...',
+      'while(true) { keepCoding(); }',
+      '人生苦短，我用 Python',
+      'It works on my machine',
+      '山川湖海，皆入代码',
+      '星光不问赶路人',
+      'const life = code + coffee;',
+      '在吗？帮我改个 bug',
+    ];
+  }, [lang]);
+  const particleTextsRef = useRef(PARTICLE_TEXTS);
   const MAX_TEXT_PARTICLES = 4000;
 
   const setTextMessage = (msg: string) => {
@@ -285,16 +311,23 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     }
   };
 
+  // Language switch: re-form the current particle text in the new language.
+  useEffect(() => {
+    particleTextsRef.current = PARTICLE_TEXTS;
+    textIndexRef.current = 0;
+    if (textPointsRef.current) setTextMessage(particleTextsRef.current[0]);
+    // setTextMessage is intentionally omitted: it is a render-local helper.
+  }, [PARTICLE_TEXTS]);
+
   // Auto-rotate particle text every 10 seconds (drone formation re-shuffle)
   useEffect(() => {
     const interval = setInterval(() => {
-      textIndexRef.current = (textIndexRef.current + 1) % PARTICLE_TEXTS.length;
-      setTextMessage(PARTICLE_TEXTS[textIndexRef.current]);
+      textIndexRef.current = (textIndexRef.current + 1) % particleTextsRef.current.length;
+      setTextMessage(particleTextsRef.current[textIndexRef.current]);
     }, 10000);
     return () => clearInterval(interval);
-    // PARTICLE_TEXTS is a module-level constant: its identity never changes, so
-    // listing it only invites the rule to re-judge the interval forever.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // The carousel reads the latest language-specific array through a ref, so
+    // the interval does not need to restart on every language change.
   }, []);
 
   useEffect(() => {
@@ -328,8 +361,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         : false;
     const pct = Math.min(95, Math.round(15 + (done / total) * 80));
     const text = criticalDone
-      ? pick(`正在补缀环绕装饰 (${done}/${total})…`, `Finishing decorations (${done}/${total})…`)
-      : pick(`正在构筑展台 (${done}/${total})…`, `Building stage (${done}/${total})…`);
+      ? pick(`正在补缀环绕装饰 (${done}/${total})…`, `Finishing decorations (${done}/${total})…`, `Terminando las decoraciones orbitales (${done}/${total})…`)
+      : pick(`正在构筑展台 (${done}/${total})…`, `Building stage (${done}/${total})…`, `Construyendo el escenario (${done}/${total})…`);
     callbacksRef.current.onLoadProgress?.(pct, text);
     if (criticalDone && !releasedRef.current) {
       releasedRef.current = true;
@@ -337,7 +370,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       if (releaseTimerRef.current) window.clearTimeout(releaseTimerRef.current);
       // LoadingScreen fades out only at displayPercent >= 100, so push to 100
       // on release; decorations keep streaming in underneath.
-      callbacksRef.current.onLoadProgress?.(100, pick('展台就绪，正在补缀环绕细节…','Stage ready, finishing details…'));
+      callbacksRef.current.onLoadProgress?.(100, pick('展台就绪，正在补缀环绕细节…', 'Stage ready, finishing details…', 'Escenario listo, terminando los detalles…'));
       callbacksRef.current.onLoadComplete?.();
     }
   };
@@ -350,7 +383,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     // arrived yet, skip — reportModelArrived() re-checks on arrival.
     if (!loadedModelsRef.current.has(characterPathRef.current)) return;
     releasedRef.current = true;
-    callbacksRef.current.onLoadProgress?.(100, pick('展台就绪','Ready'));
+    callbacksRef.current.onLoadProgress?.(100, pick('展台就绪', 'Ready', 'Listo'));
     callbacksRef.current.onLoadComplete?.();
   };
 
@@ -1057,7 +1090,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     registerItem(planetGroup, {
       id: 'about',
       emoji: '🪐',
-      label: '关于我',
+      label: 'about',
       radius: 2.15,
       angle: 2.3,
       speed: 0.22,
@@ -1106,7 +1139,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     registerItem(planeGroup, {
       id: 'projects',
       emoji: '✈️',
-      label: '代表作品',
+      label: 'projects',
       radius: 3.82,
       angle: 0.45,
       speed: 0.32,
@@ -1153,7 +1186,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     registerItem(contactGroup, {
       id: 'contact',
       emoji: '🎧',
-      label: '联络交流',
+      label: 'contact',
       radius: 4.55,
       angle: 2.2,
       speed: 0.16,
@@ -1591,7 +1624,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     registerItem(glowSphereGroup, {
       id: 'hobbies',
       emoji: '🔮',
-      label: '技能图谱',
+      label: 'hobbies',
       radius: 3.6,
       angle: 4.4,
       speed: 0.22,
@@ -1637,7 +1670,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       // Initial message — particles form immediately (no fly-in from far away,
       // which was getting frustum-culled / invisible). Carousel transitions
       // still lerp between formations.
-      setTextMessage(PARTICLE_TEXTS[0]);
+      setTextMessage(particleTextsRef.current[0]);
       positions.set(targetPositions);
 
       // Invisible collider for hover/click interaction on the particle text
@@ -1810,8 +1843,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
           spawn3DShockwave(hitP, 0x4da6ff);
           audioEngine.playSFX('tap');
           // Tap cycles to the next carousel message
-          textIndexRef.current = (textIndexRef.current + 1) % PARTICLE_TEXTS.length;
-          setTextMessage(PARTICLE_TEXTS[textIndexRef.current]);
+          textIndexRef.current = (textIndexRef.current + 1) % particleTextsRef.current.length;
+          setTextMessage(particleTextsRef.current[textIndexRef.current]);
           callbacksRef.current.onWelcomeInteract?.();
           return;
         }
@@ -2281,10 +2314,10 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   useEffect(() => {
     // Candidate URLs and Model Meta resolution
     const preset = MODEL_PRESETS.find((p) => p.id === activeModelId) || MODEL_PRESETS[0];
-    const modelDisplayName = pick(preset.name, preset.nameEn || preset.name);
+    const modelDisplayName = pick(preset.name, preset.nameEn || preset.name, preset.nameEs);
     const candidateUrls = getModelCandidateUrls(preset.path);
 
-    callbacksRef.current.onModelLoadedMessage?.(pick(`正在载入 3D 模型【${modelDisplayName}】...`, `Loading 3D model [${modelDisplayName}]...`));
+    callbacksRef.current.onModelLoadedMessage?.(pick(`正在载入 3D 模型【${modelDisplayName}】...`, `Loading 3D model [${modelDisplayName}]...`, `Cargando el modelo 3D [${modelDisplayName}]...`));
 
     let isCancelled = false;
     const loader = new GLTFLoader();
@@ -2303,7 +2336,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         // the very first load there is nothing on the pedestal — a 2.8s toast
         // would hide the real problem, so escalate to a persistent fallback.
         if (externalModelRef.current) {
-          callbacksRef.current.onModelLoadedMessage?.(pick(`载入【${modelDisplayName}】失败，已保留当前角色`,`Failed to load [${modelDisplayName}], keeping current`));
+          callbacksRef.current.onModelLoadedMessage?.(pick(`载入【${modelDisplayName}】失败，已保留当前角色`, `Failed to load [${modelDisplayName}], keeping current`, `No se pudo cargar [${modelDisplayName}]; se mantiene el personaje actual`));
         } else {
           callbacksRef.current.onFatalError?.('assets');
         }
@@ -2410,7 +2443,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
           });
 
           audioEngine.playSFX('dressup');
-          callbacksRef.current.onModelLoadedMessage?.(pick(`已载入：${modelDisplayName}`,`Loaded: ${modelDisplayName}`));
+          callbacksRef.current.onModelLoadedMessage?.(pick(`已载入：${modelDisplayName}`, `Loaded: ${modelDisplayName}`, `Cargado: ${modelDisplayName}`));
           // Report arrival into the aggregated loader; the loading screen is
           // released once all critical models (character + interactive orbit
           // GLBs) are in, with an 8s fallback timer that never runs ahead of
@@ -2428,11 +2461,11 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
           if (xhr.lengthComputable && xhr.total > 0) {
             const raw = Math.round((xhr.loaded / xhr.total) * 100);
             const mapped = Math.min(98, Math.max(28, Math.round(28 + raw * 0.7)));
-            callbacksRef.current.onLoadProgress?.(mapped, pick(`正在加载 3D 角色 (${mapped}%)...`,`Loading 3D character (${mapped}%)...`));
+            callbacksRef.current.onLoadProgress?.(mapped, pick(`正在加载 3D 角色 (${mapped}%)...`, `Loading 3D character (${mapped}%)...`, `Cargando el personaje 3D (${mapped}%)...`));
           } else if (xhr.loaded > 0) {
             const approxTotal = 1.0 * 1024 * 1024;
             const approx = Math.min(95, Math.max(28, Math.round(28 + (xhr.loaded / approxTotal) * 68)));
-            callbacksRef.current.onLoadProgress?.(approx, pick(`正在传输 3D 资产数据...`,`Transferring 3D assets...`));
+            callbacksRef.current.onLoadProgress?.(approx, pick(`正在传输 3D 资产数据...`, `Transferring 3D assets...`, `Transfiriendo los recursos 3D...`));
           }
         },
         (err) => {
@@ -2455,5 +2488,5 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeModelId]);
 
-  return <div id="canvas-container" ref={containerRef} aria-label="3D 角色与星轨交互画布" />;
+  return <div id="canvas-container" ref={containerRef} aria-label={t('canvas.aria')} />;
 };

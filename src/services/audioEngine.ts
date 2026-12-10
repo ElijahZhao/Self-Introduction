@@ -144,7 +144,8 @@ class AudioEngineService {
   public playVoiceIntro(
     textToRead: string,
     voiceKey?: string,
-    onFallbackError?: (msg: string) => void
+    onFallbackError?: (msg: string) => void,
+    speechLang: 'zh' | 'en' | 'es' = 'zh'
   ): void {
     this.playSFX('tap');
     if (this.isSpeaking) {
@@ -157,10 +158,10 @@ class AudioEngineService {
       const audio = this.ensureVoiceElement(voiceKey);
       const fallback = () => {
         if (audio) audio.pause();
-        this.speakViaSynthesis(textToRead, onFallbackError);
+        this.speakViaSynthesis(textToRead, onFallbackError, speechLang);
       };
       if (!audio) {
-        this.speakViaSynthesis(textToRead, onFallbackError);
+        this.speakViaSynthesis(textToRead, onFallbackError, speechLang);
         return;
       }
       const onError = () => {
@@ -179,27 +180,27 @@ class AudioEngineService {
       return;
     }
 
-    this.speakViaSynthesis(textToRead, onFallbackError);
+    this.speakViaSynthesis(textToRead, onFallbackError, speechLang);
   }
 
   private speakViaSynthesis(
     textToRead: string,
-    onFallbackError?: (msg: string) => void
+    onFallbackError?: (msg: string) => void,
+    speechLang: 'zh' | 'en' | 'es' = 'zh'
   ): void {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(textToRead);
-      utter.lang = 'zh-CN';
+      const languageTag = speechLang === 'es' ? 'es-ES' : speechLang === 'en' ? 'en-US' : 'zh-CN';
+      utter.lang = languageTag;
       utter.rate = 1.02;
       utter.pitch = 1.08;
 
-      // Select natural Chinese voice if available
+      // Prefer a matching browser voice; keep Chinese as the legacy fallback.
       const voices = window.speechSynthesis.getVoices();
-      const zhVoice = voices.find(
-        (v) => v.lang.startsWith('zh') || v.name.includes('Chinese') || v.name.includes('Xiaoxiao')
-      );
-      if (zhVoice) {
-        utter.voice = zhVoice;
+      const voice = voices.find((v) => v.lang.toLowerCase().startsWith(speechLang));
+      if (voice) {
+        utter.voice = voice;
       }
 
       utter.onstart = () => this.notifySpeaking(true);
@@ -209,7 +210,13 @@ class AudioEngineService {
       window.speechSynthesis.speak(utter);
     } else {
       if (onFallbackError) {
-        onFallbackError('当前浏览器环境暂不支持语音合成，可在右上角上传真人录音文件');
+        onFallbackError(
+          speechLang === 'es'
+            ? 'Este navegador no es compatible con la síntesis de voz; puedes subir una grabación de voz desde la esquina superior derecha.'
+            : speechLang === 'en'
+            ? 'Speech synthesis is unavailable in this browser; you can upload a recorded voice file from the top-right corner.'
+            : '当前浏览器环境暂不支持语音合成，可在右上角上传真人录音文件'
+        );
       }
     }
   }

@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>✨ 把手办角色、星轨环绕物和语音讲解放进一个纯前端的 3D 作品集。</strong><br />
-  🧭 四个板块可深链分享 · 🌍 中英双语 · 🛟 WebGL2 失败可降级 · 📴 PWA 离线壳 · ⚡ 零后端
+  🧭 四个板块可深链分享 · 🌍 中英西三语 · 🛟 WebGL2 失败可降级 · 📴 PWA 离线壳 · ⚡ 零后端
 </p>
 
 <p align="center">
@@ -56,8 +56,8 @@
 🎬 一个可以直接打开、拖拽、点开的 3D 个人主页。它不把经历排成又一篇纯文本简历，而是做成一座绕轴运行的「星轨展台」：五个手办角色依次出场，土星、纸飞机、地月与能量球沿轨道运行，点开任一环绕物就进入对应板块。
 
 - 🧭 **四个板块**：关于我、代表作品、技能图谱、联络交流，每个都能单独分享（`?p=about` 等）。
-- 🗂️ **七个作品档案**：项目卡之外，构建时会为每个项目生成一条可被搜索引擎读取的静态详情页（`/work/<slug>.html`）。
-- 🌍 **两种语言**：界面文案中英切换，`<html lang>` 同步更新。
+- 🗂️ **七个作品档案、三种语言**：项目卡之外，构建时会为每个项目生成可被搜索引擎读取的静态详情页：中文 `/work/<slug>.html`、英文 `/work/en/<slug>.html`、西语 `/work/es/<slug>.html`。
+- 🌍 **三种语言**：界面文案中英西切换，`<html lang>` 同步更新；每个静态作品页都带本地化 `lang` / `hreflang` 标记。
 - ⚡ **零后端**：没有服务器、数据库或第三方 UI 依赖；构建产物直接托管在 GitHub Pages。
 
 👀 适合想看「3D 交互怎么落地」的开发者，也适合只想快速了解作者经历、不想读长文的人。
@@ -82,11 +82,19 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/about-card-zh.jpg" alt="关于我卡片：教育、研究项目、预印本与实习经历" width="64%" />
+  <img src="docs/screenshots/about-card-zh.jpg" alt="关于我卡片：本科探索、项目、预印本与实习经历" width="64%" />
 </p>
 
 <p align="center">
   <sub>🪐 <strong>关于我不是第二份简历</strong>：教育、5 篇预印本、算法实习与校园经历都在这一张可滚动卡片里。</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/about-card-es.jpg" alt="西语关于我卡片：本科探索、项目、预印本与实习经历" width="64%" />
+</p>
+
+<p align="center">
+  <sub>🇪🇸 同一张卡片的西语版——界面、三位 persona 文案与静态作品页都能在不离开展台的情况下切换。</sub>
 </p>
 
 <a id="selected-work"></a>
@@ -115,7 +123,7 @@
 | 🔊 声音 | Tone.js 只负责 UI 音效；🎧 **试听** 坞嵌入网易云官方播放器，收录 **Billie Jean**、**Runaway Baby**、**I Will Survive**。音频由网易云提供，仓库不打包任何商业音频；默认不自动播放 | 点击后才加载官方 iframe；`dist` 中没有这三首歌的音频文件，且已在无头 Chromium 验证面板与播放器加载 |
 | 🛟 失败兜底 | `ErrorBoundary` + `StageFallback` 四种原因（无 WebGL2 / 上下文丢失 / 模型失败 / 组件异常），带重试与文字介绍入口 | 禁用 WebGL2、注入 `WEBGL_lose_context`、模型 404 三种场景均有可读卡片 |
 | 📱 移动端 | 竖屏单独缩放取景（`orbitWorld` + 0.6 缩放）；弹窗正文滚动提示；手机返回键关闭卡片而不是退出站点 | 390×844 与 1440×900 两档截图比对 |
-| 🔎 可发现 | `index.html` 内置视觉隐藏但可爬取的中英正文、`Person` / `WebSite` JSON-LD、`LICENSE`、robots、sitemap 与 7 条静态作品页 | 搜索抓取看到正文；`/work/*.html` 直接 200 |
+| 🔎 可发现 | `index.html` 内置视觉隐藏但可爬取的正文、`Person` / `WebSite` JSON-LD、`LICENSE`、robots、sitemap，以及 7 个作品的中/英/西三语静态页 | 搜索抓取看到正文；`/work/**/*.html` 全部直接 200 |
 | 📡 离线 / 统计 | manifest + 手写 Service Worker；统计默认静默，配置 `VITE_ANALYTICS_ENDPOINT` 后才发送，无 Cookie、尊重 DNT | 断网重载首页与作品页均 200；未配置时产物中 0 处上报端点 |
 
 <a id="architecture"></a>
@@ -139,7 +147,7 @@ flowchart LR
   Stage --> Three["Three.js r160<br/>GLTFLoader + DRACO + OrbitControls"]
   Stage --> Sound["Tone.js SFX<br/>NetEase official<br/>music embeds"]
   Build["vite build"] --> Gen
-  Gen --> Pages["dist/work/*.html<br/>sitemap.xml"]
+  Gen --> Pages["dist/work/{,en/,es/}*.html<br/>sitemap.xml"]
   Build --> SW["sw.js<br/>manifest.webmanifest"]
 ```
 
@@ -180,7 +188,7 @@ npx vite preview --port 4173
 | `npm run typecheck` | 仅 `tsc --noEmit` |
 | `npm run lint` | ESLint，`--max-warnings 0` |
 | `npm run test` | Vitest 单元测试（纯逻辑） |
-| `npm run test:e2e` | Playwright 冒烟：舞台、深链、返回键、主题、语言 |
+| `npm run test:e2e` | Playwright 冒烟：舞台、深链、返回键、主题、中英西语言与三语静态页 |
 | `npm run check:content` | 校验 `projects.json` 的 schema 与唯一 slug |
 | `npm run check:size` | 产物体积预算，超限即失败 |
 
@@ -229,7 +237,7 @@ npx vite preview --port 4173
 }
 ```
 
-- 🔗 `slug` 唯一（kebab-case），同时决定静态页地址 `/work/<slug>.html`；改一个文件，详情页与 `sitemap.xml` 自动重建。
+- 🔗 `slug` 唯一（kebab-case），同时决定静态页地址 `/work/<slug>.html`、`/work/en/<slug>.html`、`/work/es/<slug>.html`；改一个文件，三语详情页与 `sitemap.xml` 自动重建。
 - 📝 可选 `papers` 会渲染成「预印本」入口，并把 DOI 写进详情页 `CreativeWork` 的 `citation`。
 - 🧪 `npm run check:content` 在 CI 构建前执行；字段写错、slug 重复、URL 非法都会直接拦住部署。
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Build static, JS-free detail pages for every project:
+ * Build static, JS-free detail pages for every project in three languages:
  *
- *   dist/work/<slug>.html
+ *   dist/work/<slug>.html          (Chinese, with English summary)
+ *   dist/work/en/<slug>.html       (English)
+ *   dist/work/es/<slug>.html       (Spanish)
  *
  * Why this exists: the stage is a canvas app, so a crawler (or a link preview,
  * or someone with JS off) sees no project content at all. These pages are plain
@@ -38,31 +40,154 @@ const clip = (value, max = 160) => {
   return text.length <= max ? text : `${text.slice(0, max - 1)}…`;
 };
 
-const page = (project) => {
-  const title = `${project.name} · ${project.tagline} — Elijah Zhao`;
-  const description = clip(project.desc);
+const LOCALES = {
+  zh: {
+    key: 'zh',
+    dir: '',
+    htmlLang: 'zh-CN',
+    ogLocale: 'zh_CN',
+    label: '中文',
+    aria: '语言版本',
+    kicker: '作品档案 · Elijah Zhao',
+    back: '← 返回 3D 展台',
+    backHref: '../',
+    favicon: '../favicon.svg',
+    intro: '项目简介',
+    tech: '技术栈',
+    highlights: '关键结果',
+    papers: '预印本',
+    liveDemo: '在线 Demo',
+    researchDemo: '研究 Demo',
+    source: '源码仓库',
+    preprint: '预印本',
+    enSummary: 'English summary',
+    esSummary: 'Resumen en español',
+    footer: '本页是静态摘要，完整交互体验请返回',
+    footerStage: '3D 星轨展台',
+    updated: '更新于',
+    name: (p) => p.name,
+    tagline: (p) => p.tagline,
+    desc: (p) => p.desc,
+    techList: (p) => p.tech,
+    highlightsList: (p) => p.highlights,
+    alternateName: (p) => p.nameEn,
+    summary: (p) => p.descEn || p.desc,
+    summaryList: (p) => p.highlightsEn || [],
+  },
+  en: {
+    key: 'en',
+    dir: 'en',
+    htmlLang: 'en',
+    ogLocale: 'en_US',
+    label: 'English',
+    aria: 'Languages',
+    kicker: 'Work archive · Elijah Zhao',
+    back: '← Back to the 3D portfolio',
+    backHref: '../../?lang=en',
+    favicon: '../../favicon.svg',
+    intro: 'Overview',
+    tech: 'Tech stack',
+    highlights: 'Key results',
+    papers: 'Preprints',
+    liveDemo: 'Live demo',
+    researchDemo: 'Research demo',
+    source: 'Source code',
+    preprint: 'Preprint',
+    enSummary: 'English summary',
+    esSummary: 'Resumen en español',
+    footer: 'This page is a static summary. Return to the',
+    footerStage: '3D orbital portfolio',
+    updated: 'Updated',
+    name: (p) => p.nameEn || p.name,
+    tagline: (p) => p.taglineEn || p.tagline,
+    desc: (p) => p.descEn || p.desc,
+    techList: (p) => p.techEn || p.tech,
+    highlightsList: (p) => p.highlightsEn || p.highlights,
+    alternateName: (p) => p.name,
+    summary: (p) => p.descEs || p.desc,
+    summaryList: (p) => p.highlightsEs || p.highlights,
+  },
+  es: {
+    key: 'es',
+    dir: 'es',
+    htmlLang: 'es',
+    ogLocale: 'es_ES',
+    label: 'Español',
+    aria: 'Idiomas',
+    kicker: 'Archivo de proyectos · Elijah Zhao',
+    back: '← Volver al portafolio 3D',
+    backHref: '../../?lang=es',
+    favicon: '../../favicon.svg',
+    intro: 'Resumen',
+    tech: 'Stack tecnológico',
+    highlights: 'Resultados clave',
+    papers: 'Preprints',
+    liveDemo: 'Demo en vivo',
+    researchDemo: 'Demo de investigación',
+    source: 'Código fuente',
+    preprint: 'Preprint',
+    enSummary: 'English summary',
+    esSummary: 'Resumen en español',
+    footer: 'Esta página es un resumen estático. Vuelve al',
+    footerStage: 'portafolio orbital 3D',
+    updated: 'Actualizado',
+    name: (p) => p.nameEs || p.nameEn || p.name,
+    tagline: (p) => p.taglineEs || p.taglineEn || p.tagline,
+    desc: (p) => p.descEs || p.descEn || p.desc,
+    techList: (p) => p.techEs || p.techEn || p.tech,
+    highlightsList: (p) => p.highlightsEs || p.highlightsEn || p.highlights,
+    alternateName: (p) => p.nameEn || p.name,
+    summary: (p) => p.descEn || p.desc,
+    summaryList: (p) => p.highlightsEn || [],
+  },
+};
+
+const PAGE_LOCALES = Object.values(LOCALES);
+
+const pagePath = (locale, slug) =>
+  locale.dir ? `/work/${locale.dir}/${slug}.html` : `/work/${slug}.html`;
+
+const pageHref = (current, target, slug) => {
+  if (target.key === current.key) return `${slug}.html`;
+  if (target.dir === '') return current.dir ? `../${slug}.html` : `${slug}.html`;
+  return current.dir ? `../${target.dir}/${slug}.html` : `${target.dir}/${slug}.html`;
+};
+
+const page = (project, locale) => {
+  const localized = {
+    name: locale.name(project),
+    tagline: locale.tagline(project),
+    desc: locale.desc(project),
+    tech: locale.techList(project),
+    highlights: locale.highlightsList(project),
+  };
+  const title = `${localized.name} · ${localized.tagline} — Elijah Zhao`;
+  const description = clip(localized.desc);
   const accent = project.accent || '#5ba8ff';
-  const chips = project.tech.map((item) => `<li>${escape(item)}</li>`).join('');
-  const highlights = project.highlights.map((item) => `<li>${escape(item)}</li>`).join('');
+  const chips = localized.tech.map((item) => `<li>${escape(item)}</li>`).join('');
+  const highlights = localized.highlights.map((item) => `<li>${escape(item)}</li>`).join('');
   const enHighlights = (project.highlightsEn || [])
     .map((item) => `<li>${escape(item)}</li>`)
     .join('');
+  const esHighlights = (project.highlightsEs || [])
+    .map((item) => `<li>${escape(item)}</li>`)
+    .join('');
   const demo = project.demoUrl
-    ? `<a class="btn" href="${escape(project.demoUrl)}" target="_blank" rel="noopener noreferrer">在线 Demo</a>`
+    ? `<a class="btn" href="${escape(project.demoUrl)}" target="_blank" rel="noopener noreferrer">${locale.liveDemo}</a>`
     : '';
   const demo2 = project.demoUrl2
-    ? `<a class="btn ghost" href="${escape(project.demoUrl2)}" target="_blank" rel="noopener noreferrer">研究 Demo</a>`
+    ? `<a class="btn ghost" href="${escape(project.demoUrl2)}" target="_blank" rel="noopener noreferrer">${locale.researchDemo}</a>`
     : '';
-  const repo = `<a class="btn ghost" href="${escape(project.repoUrl)}" target="_blank" rel="noopener noreferrer">源码仓库</a>`;
+  const repo = `<a class="btn ghost" href="${escape(project.repoUrl)}" target="_blank" rel="noopener noreferrer">${locale.source}</a>`;
   const papers = (project.papers || [])
     .map(
       (paper, pi) =>
-        `<a class="btn ghost" href="${escape(paper.url)}" target="_blank" rel="noopener noreferrer">预印本${project.papers.length > 1 ? ` ${pi + 1}` : ''}</a>`
+        `<a class="btn ghost" href="${escape(paper.url)}" target="_blank" rel="noopener noreferrer">${locale.preprint}${project.papers.length > 1 ? ` ${pi + 1}` : ''}</a>`
     )
     .join('');
   const papersSection =
     project.papers && project.papers.length > 0
-      ? `<h2>预印本 / Preprints</h2>
+      ? `<h2>${locale.papers}</h2>
   <ul class="papers">${project.papers
     .map(
       (paper) =>
@@ -71,14 +196,27 @@ const page = (project) => {
     .join('')}</ul>`
       : '';
 
+  const canonical = `${SITE}${pagePath(locale, project.slug)}`;
+  const alternateLinks = PAGE_LOCALES.map(
+    (alt) =>
+      `<link rel="alternate" hreflang="${alt.key === 'zh' ? 'zh-CN' : alt.key}" href="${SITE}${pagePath(alt, project.slug)}" />`
+  ).join('\n  ');
+  const altLocaleLinks = PAGE_LOCALES.filter((alt) => alt.key !== locale.key)
+    .map((alt) => `<meta property="og:locale:alternate" content="${alt.ogLocale}" />`)
+    .join('\n  ');
+  const languageNav = PAGE_LOCALES.map(
+    (alt) => `<a href="${pageHref(locale, alt, project.slug)}"${alt.key === locale.key ? ' aria-current="page"' : ''}>${alt.label}</a>`
+  ).join('');
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: project.name,
-    alternateName: project.nameEn,
-    description: project.descEn || project.desc,
-    url: `${SITE}/work/${project.slug}.html`,
-    keywords: project.tech.join(', '),
+    name: localized.name,
+    alternateName: locale.alternateName(project),
+    description: localized.desc,
+    url: canonical,
+    inLanguage: locale.htmlLang,
+    keywords: localized.tech.join(', '),
     codeRepository: project.repoUrl,
     ...(project.papers && project.papers.length > 0
       ? { citation: project.papers.map((paper) => paper.url) }
@@ -92,34 +230,55 @@ const page = (project) => {
     dateModified: updatedAt,
   };
 
+  const extraSummary = locale.key === 'zh'
+    ? `<section class="en" lang="en">
+    <h2>${locale.enSummary}</h2>
+    <p>${escape(project.descEn || project.desc)}</p>
+    ${enHighlights ? `<ul class="facts" style="margin-top:14px">${enHighlights}</ul>` : ''}
+  </section>
+  <section class="en" lang="es">
+    <h2>${locale.esSummary}</h2>
+    <p>${escape(project.descEs || project.descEn || project.desc)}</p>
+    ${esHighlights ? `<ul class="facts" style="margin-top:14px">${esHighlights}</ul>` : ''}
+  </section>`
+    : '';
+
   return `<!doctype html>
-<html lang="zh-CN">
+<html lang="${locale.htmlLang}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${escape(title)}</title>
 <meta name="description" content="${escape(description)}" />
-<link rel="canonical" href="${SITE}/work/${project.slug}.html" />
-<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="canonical" href="${canonical}" />
+${alternateLinks}
+<link rel="alternate" hreflang="x-default" href="${SITE}/work/${project.slug}.html" />
+<link rel="icon" type="image/svg+xml" href="${locale.favicon}" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="${escape(title)}" />
 <meta property="og:description" content="${escape(description)}" />
 <meta property="og:image" content="${SITE}/og-image.jpg" />
-<meta property="og:url" content="${SITE}/work/${project.slug}.html" />
+<meta property="og:url" content="${canonical}" />
+<meta property="og:locale" content="${locale.ogLocale}" />
+  ${altLocaleLinks}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0d1220" media="(prefers-color-scheme: dark)" />
-<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}</script>
 <style>
   :root { --accent: ${accent}; --bg: #f4f6fb; --card: rgba(255,255,255,.92); --ink: #1f2937; --muted: #5b6577; --line: rgba(31,41,55,.1); }
   @media (prefers-color-scheme: dark) { :root { --bg: #0d1220; --card: rgba(20,27,43,.92); --ink: #e8edf7; --muted: #9aa7bd; --line: rgba(255,255,255,.12); } }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; padding: clamp(16px, 4vw, 56px); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  body { margin: 0; min-height: 100vh; padding: clamp(16px, 4vw, 56px); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', 'Noto Sans', 'Microsoft YaHei', sans-serif;
          color: var(--ink); background: radial-gradient(1200px 600px at 20% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent), var(--bg); }
   .card { max-width: 720px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(20px, 4vw, 44px);
           box-shadow: 0 26px 65px -30px rgba(28,42,72,.35); backdrop-filter: blur(18px); }
-  .back { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 26px; }
+  .back { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 18px; }
   .back:hover { color: var(--accent); }
+  .langs { display: flex; gap: 6px; margin: 0 0 22px; font-size: 12px; }
+  .langs a { padding: 3px 8px; border-radius: 999px; color: var(--muted); text-decoration: none; border: 1px solid transparent; }
+  .langs a:hover { color: var(--accent); }
+  .langs a[aria-current="page"] { color: var(--ink); border-color: var(--line); background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .kicker { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   h1 { margin: 0; font-size: clamp(26px, 5vw, 40px); letter-spacing: -.02em; }
   .tagline { margin: 8px 0 0; font-size: clamp(14px, 2.4vw, 17px); font-weight: 600; color: var(--accent); }
@@ -144,33 +303,30 @@ const page = (project) => {
 </head>
 <body>
 <main class="card">
-  <a class="back" href="../">← 返回 3D 展台</a>
-  <p class="kicker">作品档案 · Elijah Zhao</p>
-  <h1>${escape(project.name)}</h1>
-  <p class="tagline">${escape(project.tagline)}</p>
+  <a class="back" href="${locale.backHref}">${locale.back}</a>
+  <nav class="langs" aria-label="${locale.aria}">${languageNav}</nav>
+  <p class="kicker">${locale.kicker}</p>
+  <h1>${escape(localized.name)}</h1>
+  <p class="tagline">${escape(localized.tagline)}</p>
 
-  <h2>项目简介</h2>
-  <p>${escape(project.desc)}</p>
+  <h2>${locale.intro}</h2>
+  <p>${escape(localized.desc)}</p>
 
-  <h2>技术栈</h2>
+  <h2>${locale.tech}</h2>
   <ul class="chips">${chips}</ul>
 
-  <h2>关键结果</h2>
+  <h2>${locale.highlights}</h2>
   <ul class="facts">${highlights}</ul>
 
   ${papersSection}
 
   <div class="links">${demo}${demo2}${repo}${papers}</div>
 
-  <section class="en" lang="en">
-    <h2>English summary</h2>
-    <p>${escape(project.descEn || project.desc)}</p>
-    ${enHighlights ? `<ul class="facts" style="margin-top:14px">${enHighlights}</ul>` : ''}
-  </section>
+  ${extraSummary}
 
   <footer>
-    本页是静态摘要，完整交互体验请返回 <a href="../">3D 星轨展台</a>。<br />
-    数据来自 <code>src/data/projects.json</code>，更新于 ${updatedAt}。
+    ${locale.footer} <a href="${locale.backHref}">${locale.footerStage}</a>.<br />
+    ${locale.updated} ${updatedAt} · <code>src/data/projects.json</code>.
   </footer>
 </main>
 </body>
@@ -179,21 +335,29 @@ const page = (project) => {
 };
 
 mkdirSync(OUT, { recursive: true });
-for (const project of projects) {
-  writeFileSync(join(OUT, `${project.slug}.html`), page(project), 'utf8');
+for (const locale of PAGE_LOCALES) {
+  const outDir = locale.dir ? join(OUT, locale.dir) : OUT;
+  mkdirSync(outDir, { recursive: true });
+  for (const project of projects) {
+    writeFileSync(join(outDir, `${project.slug}.html`), page(project, locale), 'utf8');
+  }
 }
 
-const urls = [
+const sitemapEntries = [
   `  <url><loc>${SITE}/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>`,
-  ...projects.map(
-    (project) =>
-      `  <url><loc>${SITE}/work/${project.slug}.html</loc><lastmod>${updatedAt}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`
+  ...PAGE_LOCALES.flatMap((locale) =>
+    projects.map(
+      (project) =>
+        `  <url><loc>${SITE}${pagePath(locale, project.slug)}</loc><lastmod>${updatedAt}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>`
+    )
   ),
 ];
 writeFileSync(
   join('dist', 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`,
   'utf8'
 );
 
-console.log(`work pages: ${projects.length} generated → dist/work/, sitemap updated.`);
+console.log(
+  `work pages: ${projects.length * PAGE_LOCALES.length} generated (zh/en/es) → dist/work/, sitemap updated.`
+);

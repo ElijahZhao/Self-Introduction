@@ -33,7 +33,7 @@ export const Header: React.FC<HeaderProps> = ({
   onSetCursorStyle,
 }) => {
   const isDark = themeMode === 'dark';
-  const { t, pick, lang, toggleLang } = useLang();
+  const { t, pick, lang, setLang } = useLang();
   const identityRef = useRef<HTMLDivElement>(null);
   const controlsRef = useRef<HTMLDivElement>(null);
   const [cursorMenuOpen, setCursorMenuOpen] = useState(false);
@@ -110,14 +110,14 @@ export const Header: React.FC<HeaderProps> = ({
               id="header-persona-tag"
               className={`text-[11px] font-medium px-2 py-0.5 rounded-full transition-colors duration-300 ${currentPersona.badgeClass}`}
             >
-              {pick(currentPersona.name, currentPersona.nameEn || currentPersona.name)}
+              {pick(currentPersona.name, currentPersona.nameEn || currentPersona.name, currentPersona.nameEs)}
             </span>
           </div>
           <p
             id="header-persona-desc"
             className={`text-[11px] mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}
           >
-            {pick(currentPersona.desc, currentPersona.descEn || currentPersona.desc)}
+            {pick(currentPersona.desc, currentPersona.descEn || currentPersona.desc, currentPersona.descEs)}
           </p>
         </div>
       </div>
@@ -200,16 +200,35 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
 
-        {/* Language Toggle */}
-        <button
-          id="btn-lang"
-          type="button"
-          onClick={toggleLang}
-          className="glass-pill px-3 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 transition flex items-center gap-1 cursor-pointer"
-          title={t('header.lang.tip')}
+        {/* Language Selector: three explicit states, not a blind toggle. */}
+        <div
+          id="language-selector"
+          role="group"
+          aria-label={t('header.lang.tip')}
+          className="glass-pill p-0.5 rounded-xl flex items-center gap-0.5 text-xs font-bold text-slate-700"
         >
-          🌐 {lang === 'zh' ? 'EN' : '中'}
-        </button>
+          {(['zh', 'en', 'es'] as const).map((code) => {
+            const active = lang === code;
+            return (
+              <button
+                key={code}
+                id={`btn-lang-${code}`}
+                type="button"
+                onClick={() => setLang(code)}
+                aria-pressed={active}
+                aria-label={t(`header.lang.${code}Name`)}
+                className={`px-2 sm:px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
+                  active
+                    ? 'bg-sky-500 text-white shadow-sm'
+                    : 'hover:bg-white/80 hover:text-slate-900'
+                }`}
+                title={t(`header.lang.${code}`)}
+              >
+                {code === 'zh' ? '中' : code.toUpperCase()}
+              </button>
+            );
+          })}
+        </div>
 
         {/* Immersive Fullscreen Toggle */}
         <button
@@ -220,7 +239,7 @@ export const Header: React.FC<HeaderProps> = ({
           title={t('header.fullscreen.tip')}
         >
           <span>⛶</span>
-          <span className="hidden sm:inline">全屏</span>
+          <span className="hidden sm:inline">{t('header.fullscreen')}</span>
         </button>
       </div>
     </header>

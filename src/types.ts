@@ -5,6 +5,7 @@ export type ThemeMode = 'light' | 'dark';
 export interface ActionLink {
   label: string;
   labelEn?: string;
+  labelEs?: string;
   actionPersona?: PersonaId;
   copyText?: string;
 }
@@ -14,14 +15,19 @@ export interface ProjectItem {
   slug: string;
   name: string;
   nameEn?: string;
+  nameEs?: string;
   tagline: string;
   taglineEn?: string;
+  taglineEs?: string;
   desc: string;
   descEn?: string;
+  descEs?: string;
   tech: string[];
   techEn?: string[];
+  techEs?: string[];
   highlights: string[];
   highlightsEn?: string[];
+  highlightsEs?: string[];
   demoUrl?: string;
   demoUrl2?: string;
   papers?: { title: string; url: string }[];
@@ -31,18 +37,23 @@ export interface ProjectItem {
 
 export interface OtherRepo {
   name: string;
+  nameEs?: string;
   url: string;
 }
 
 export interface ModuleData {
   title: string;
   titleEn?: string;
+  titleEs?: string;
   subtitle: string;
   subtitleEn?: string;
+  subtitleEs?: string;
   text: string;
   textEn?: string;
+  textEs?: string;
   tags: string[];
   tagsEn?: string[];
+  tagsEs?: string[];
   links: ActionLink[];
   projectList?: ProjectItem[];
   otherRepos?: OtherRepo[];
@@ -65,6 +76,7 @@ export interface PersonaConfig {
   id: PersonaId;
   name: string;
   nameEn?: string;
+  nameEs?: string;
   emoji: string;
   badgeClass: string;
   accentHex: string;
@@ -75,6 +87,7 @@ export interface PersonaConfig {
   bgOuterDark: string;
   desc: string;
   descEn?: string;
+  descEs?: string;
   outfit: OutfitConfig;
   modules: Record<OrbitModuleId, ModuleData>;
 }
@@ -118,10 +131,12 @@ export interface ModelPreset {
   id: BuiltinModelId;
   name: string;
   nameEn?: string;
+  nameEs?: string;
   source: string;
   path: string;
   desc: string;
   descEn?: string;
+  descEs?: string;
   emoji: string;
   hasAnimations?: boolean;
 }

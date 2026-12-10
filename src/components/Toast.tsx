@@ -1,10 +1,12 @@
 import React from 'react';
+import { useLang } from '../i18n';
 
 interface ToastProps {
   message: string | null;
 }
 
 export const Toast: React.FC<ToastProps> = ({ message }) => {
+  const { t } = useLang();
   return (
     <div
       id="toast-msg"
@@ -12,7 +14,7 @@ export const Toast: React.FC<ToastProps> = ({ message }) => {
         message ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
       }`}
     >
-      {message || '提示信息'}
+      {message || t('toast.placeholder')}
     </div>
   );
 };

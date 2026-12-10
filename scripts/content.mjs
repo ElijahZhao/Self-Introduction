@@ -40,7 +40,7 @@ export const validateContent = (doc) => {
     } else {
       seen.add(project.slug);
     }
-    for (const field of ['name', 'tagline', 'desc', 'repoUrl']) {
+    for (const field of ['name', 'nameEs', 'tagline', 'taglineEs', 'desc', 'descEs', 'repoUrl']) {
       if (typeof project?.[field] !== 'string' || project[field].trim() === '') {
         problems.push(`${at}: ${field} is required`);
       }
@@ -65,11 +65,10 @@ export const validateContent = (doc) => {
         });
       }
     }
-    if (!Array.isArray(project?.tech) || project.tech.length === 0) {
-      problems.push(`${at}: tech must be a non-empty array`);
-    }
-    if (!Array.isArray(project?.highlights) || project.highlights.length === 0) {
-      problems.push(`${at}: highlights must be a non-empty array`);
+    for (const field of ['tech', 'techEs', 'highlights', 'highlightsEs']) {
+      if (!Array.isArray(project?.[field]) || project[field].length === 0) {
+        problems.push(`${at}: ${field} must be a non-empty array`);
+      }
     }
   });
 

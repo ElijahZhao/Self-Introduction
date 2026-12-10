@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScreenCoord } from '../types';
+import { useLang } from '../i18n';
 
 interface OrbitHoverTooltipProps {
   hoverData: {
@@ -10,7 +11,9 @@ interface OrbitHoverTooltipProps {
 }
 
 export const OrbitHoverTooltip: React.FC<OrbitHoverTooltipProps> = ({ hoverData }) => {
+  const { t } = useLang();
   const visible = Boolean(hoverData);
+  const label = hoverData?.label ? t(`dock.module.${hoverData.label}`) : t('orbit.hover.default');
 
   return (
     <div
@@ -28,8 +31,8 @@ export const OrbitHoverTooltip: React.FC<OrbitHoverTooltipProps> = ({ hoverData 
       }
     >
       <span id="tooltip-emoji">{hoverData?.emoji || '🪐'}</span>
-      <span id="tooltip-title">{hoverData?.label || '关于我'}</span>
-      <span className="text-[10px] text-slate-400">点击探索</span>
+      <span id="tooltip-title">{label}</span>
+      <span className="text-[10px] text-slate-400">{t('orbit.hover.cta')}</span>
     </div>
   );
 };

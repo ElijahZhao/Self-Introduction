@@ -175,7 +175,7 @@ const AppInner: React.FC = () => {
   // 3D Model Loading Progress State
   const [loadingProgress, setLoadingProgress] = useState(15);
   const [loadingStatusText, setLoadingStatusText] = useState(
-    pick('正在初始化 3D 展台与渲染引擎...', 'Initializing the 3D stage...')
+    pick('正在初始化 3D 展台与渲染引擎...', 'Initializing the 3D stage...', 'Inicializando el escenario 3D...')
   );
   const [isLoadingComplete, setIsLoadingComplete] = useState(false);
 
@@ -203,8 +203,8 @@ const AppInner: React.FC = () => {
       setIsLoadingComplete(true);
       setLoadingStatusText(
         webglSupported
-          ? pick('3D 展台已暂停，已切换文字模式', 'Stage paused — switched to text mode')
-          : pick('当前设备不支持 WebGL2，已切换文字模式', 'WebGL2 unavailable — switched to text mode')
+          ? pick('3D 展台已暂停，已切换文字模式', 'Stage paused — switched to text mode', 'Escenario en pausa: se cambió al modo de texto')
+          : pick('当前设备不支持 WebGL2，已切换文字模式', 'WebGL2 unavailable — switched to text mode', 'WebGL2 no está disponible: se cambió al modo de texto')
       );
     }
   }, [webglSupported, stageFailure, pick]);
@@ -256,8 +256,8 @@ const AppInner: React.FC = () => {
     audioEngine.playSFX('mode');
     showToast(
       nextTheme === 'dark'
-        ? pick('已切换至沉浸深色星轨模式 🌙', 'Switched to the dark starfield 🌙')
-        : pick('已切换至明亮轻拟态展台 ☀️', 'Switched to the bright stage ☀️')
+        ? pick('已切换至沉浸深色星轨模式 🌙', 'Switched to the dark starfield 🌙', 'Cambiado al campo estelar oscuro 🌙')
+        : pick('已切换至明亮轻拟态展台 ☀️', 'Switched to the bright stage ☀️', 'Cambiado al escenario claro ☀️')
     );
   };
 
@@ -273,7 +273,7 @@ const AppInner: React.FC = () => {
       localStorage.setItem('avatar_portfolio_cursor_enabled', next ? '1' : '0');
     } catch {}
     audioEngine.playSFX('tap');
-    showToast(next ? pick('流体光标已开启 ✨', 'Fluid cursor on ✨') : pick('流体光标已关闭', 'Fluid cursor off'));
+    showToast(next ? pick('流体光标已开启 ✨', 'Fluid cursor on ✨', 'Cursor fluido activado ✨') : pick('流体光标已关闭', 'Fluid cursor off', 'Cursor fluido desactivado'));
   };
 
   const handleSetCursorStyle = (style: 'rainbow' | 'star') => {
@@ -284,8 +284,8 @@ const AppInner: React.FC = () => {
     audioEngine.playSFX('tap');
     showToast(
       style === 'rainbow'
-        ? pick('光标样式：彩虹流体 🌈', 'Cursor: rainbow fluid 🌈')
-        : pick('光标样式：星夜流光 ✨', 'Cursor: star trail ✨')
+        ? pick('光标样式：彩虹流体 🌈', 'Cursor: rainbow fluid 🌈', 'Cursor: arcoíris fluido 🌈')
+        : pick('光标样式：星夜流光 ✨', 'Cursor: star trail ✨', 'Cursor: estela estelar ✨')
     );
   };
 
@@ -299,7 +299,7 @@ const AppInner: React.FC = () => {
     const preset = MODEL_PRESETS.find((p) => p.id === id);
     if (preset) {
       showToast(
-        `${pick('已召唤主角：', 'Character summoned: ')}${pick(preset.name, preset.nameEn || preset.name)} ${preset.emoji}`
+        `${pick('已召唤主角：', 'Character summoned: ', 'Personaje invocado: ')}${pick(preset.name, preset.nameEn || preset.name, preset.nameEs)} ${preset.emoji}`
       );
     }
   };
@@ -320,7 +320,7 @@ const AppInner: React.FC = () => {
     setHairColor(newPersona.outfit.hairColor);
 
     showToast(
-      `${pick('已切换身份：', 'Persona switched: ')}${pick(newPersona.name, newPersona.nameEn || newPersona.name)}`
+      `${pick('已切换身份：', 'Persona switched: ', 'Identidad cambiada: ')}${pick(newPersona.name, newPersona.nameEn || newPersona.name, newPersona.nameEs)}`
     );
   };
 
@@ -334,7 +334,9 @@ const AppInner: React.FC = () => {
     setIsModalOpen(true);
     if (options?.push === false || inUrl === moduleId) return;
     try {
-      window.history.pushState({ module: moduleId }, '', `?p=${moduleId}`);
+      const url = new URL(window.location.href);
+      url.searchParams.set('p', moduleId);
+      window.history.pushState({ module: moduleId }, '', `${url.pathname}${url.search}${url.hash}`);
       pushedByModalRef.current = true;
     } catch {}
   };
@@ -350,9 +352,12 @@ const AppInner: React.FC = () => {
       } catch {}
       return;
     }
-    // Direct deep-link entry: drop the query instead of leaving the page.
+    // Direct deep-link entry: drop only ?p, keeping ?lang=es|en so a reload
+    // does not silently change the visitor's language.
     try {
-      window.history.replaceState(null, '', window.location.pathname);
+      const url = new URL(window.location.href);
+      url.searchParams.delete('p');
+      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
     } catch {}
   };
 
@@ -404,8 +409,9 @@ const AppInner: React.FC = () => {
     } else {
       audioEngine.playVoiceIntro(
         text,
-        voiceKey ? `${voiceKey}-${lang}` : undefined,
-        (msg) => showToast(msg)
+        lang === 'es' ? undefined : voiceKey ? `${voiceKey}-${lang}` : undefined,
+        (msg) => showToast(msg),
+        lang
       );
     }
   };
@@ -413,12 +419,12 @@ const AppInner: React.FC = () => {
   const handleCopyText = (text: string) => {
     navigator.clipboard?.writeText(text);
     audioEngine.playSFX('tap');
-    showToast(pick('已成功复制到剪贴板！', 'Copied to clipboard!'));
+    showToast(pick('已成功复制到剪贴板！', 'Copied to clipboard!', 'Copiado al portapapeles.'));
   };
 
   const handleWelcomeInteract = () => {
     audioEngine.playSFX('ripple');
-    showToast(pick('切换了一条粒子文字', 'Particle message switched'));
+    showToast(pick('切换了一条粒子文字', 'Particle message switched', 'Mensaje de partículas cambiado'));
   };
 
   return (

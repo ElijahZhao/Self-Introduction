@@ -31,7 +31,9 @@ test.describe('stage and deep links', () => {
 });
 
 test.describe('history', () => {
-  test('opening from the dock pushes an entry, the back button closes the card', async ({ page }) => {
+  test('opening from the dock pushes an entry, the back button closes the card', async ({
+    page,
+  }) => {
     await page.goto('/');
     await overlayReleased(page);
 
@@ -62,7 +64,45 @@ test.describe('preferences', () => {
     await expect(page.locator('body')).toHaveClass(/dark/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
 
-    await page.getByRole('button', { name: /EN|English/i }).first().click();
+    await page.locator('#btn-lang-en').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+    await page.locator('#btn-lang-es').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  });
+});
+
+test.describe('language routing', () => {
+  test('switching language updates ?lang and survives a reload', async ({ page }) => {
+    await page.goto('/?lang=es', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+
+    await page.locator('#btn-lang-en').evaluate((el) => (el as HTMLButtonElement).click());
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect.poll(() => page.url()).toContain('lang=en');
+
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+});
+
+test.describe('localized static pages', () => {
+  test('Spanish project page is Spanish and links back to the Spanish SPA', async ({ page }) => {
+    await page.goto('/work/es/cinerec.html');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('h1')).toHaveText('CineRec');
+    await expect(page.locator('.tagline')).toContainText('Recomendación de películas multimodal');
+    await expect(page.locator('.back')).toHaveAttribute('href', '../../?lang=es');
+    await expect(page.locator('nav.langs a[aria-current="page"]')).toHaveText('Español');
+  });
+
+  test('English project page is English and has a Spanish alternate', async ({ page }) => {
+    await page.goto('/work/en/aerorec.html');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('nav.langs a[aria-current="page"]')).toHaveText('English');
+    await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute(
+      'href',
+      /work\/es\/aerorec\.html$/
+    );
   });
 });

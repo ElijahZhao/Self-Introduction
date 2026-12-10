@@ -27,10 +27,10 @@ export const PortfolioDock: React.FC<PortfolioDockProps> = ({
   const { t, pick } = useLang();
 
   const navItems: { id: OrbitModuleId; emoji: string; title: string; hint: string }[] = [
-    { id: 'about', emoji: '🪐', title: pick('关于我','About'), hint: pick('土星 · 个人画像','Saturn · Profile') },
-    { id: 'projects', emoji: '✈️', title: pick('代表作品','Projects'), hint: pick('纸飞机 · 经历作品','Plane · Work') },
-    { id: 'hobbies', emoji: '🔮', title: pick('技能图谱','Skills'), hint: pick('能量球 · 技术栈','Orb · Stack') },
-    { id: 'contact', emoji: '🎧', title: pick('联络交流','Contact'), hint: pick('地月 · 社交渠道','Moon · Channels') },
+    { id: 'about', emoji: '🪐', title: t('dock.module.about'), hint: t('dock.hint.about') },
+    { id: 'projects', emoji: '✈️', title: t('dock.module.projects'), hint: t('dock.hint.projects') },
+    { id: 'hobbies', emoji: '🔮', title: t('dock.module.hobbies'), hint: t('dock.hint.hobbies') },
+    { id: 'contact', emoji: '🎧', title: t('dock.module.contact'), hint: t('dock.hint.contact') },
   ];
 
   return (
@@ -45,10 +45,7 @@ export const PortfolioDock: React.FC<PortfolioDockProps> = ({
           {t('dock.hint')}
         </span>
         <span className={`sm:hidden ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-          {pick(
-            '点击下方板块查看详情 · 单指拖动可环绕展台',
-            'Tap a section below · drag to orbit the stage'
-          )}
+          {t('dock.hint.mobile')}
         </span>
       </div>}
 
@@ -57,7 +54,7 @@ export const PortfolioDock: React.FC<PortfolioDockProps> = ({
           hidden behind the horizontal scroll edge. */}
       <div className="glass-panel rounded-2xl sm:rounded-full px-3.5 py-1.5 sm:py-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-1 sm:gap-2.5 pointer-events-auto shadow-md max-w-full overflow-x-auto">
         {/* Module Triggers */}
-        <div className="flex items-center justify-between gap-1 sm:gap-1.5 shrink-0">
+        <div className="flex flex-wrap items-center justify-center gap-1 sm:flex-nowrap sm:justify-between sm:gap-1.5 shrink-0">
           {navItems.map((item) => {
             const isActive = activeOrbitModuleId === item.id;
             return (
@@ -65,7 +62,7 @@ export const PortfolioDock: React.FC<PortfolioDockProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectModule(item.id)}
-                className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                className={`px-1.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-xs font-medium transition flex items-center gap-1 sm:gap-1.5 cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'bg-sky-500 text-white shadow-sm font-semibold'
                     : isDark
@@ -75,7 +72,7 @@ export const PortfolioDock: React.FC<PortfolioDockProps> = ({
                 title={item.hint}
               >
                 <span className="text-sm">{item.emoji}</span>
-                <span className="text-[11px] sm:text-xs">{item.title}</span>
+                <span className="text-[10px] sm:text-xs">{item.title}</span>
               </button>
             );
           })}
@@ -101,10 +98,10 @@ export const PortfolioDock: React.FC<PortfolioDockProps> = ({
                     ? 'text-slate-400 hover:bg-white/10 hover:text-white border border-transparent'
                     : 'text-slate-500 hover:bg-white/70 hover:text-slate-900 border border-transparent'
                 }`}
-                title={pick(`${model.name} · ${model.desc}`, `${model.nameEn || model.name} · ${model.descEn || model.desc}`)}
+                title={pick(`${model.name} · ${model.desc}`, `${model.nameEn || model.name} · ${model.descEn || model.desc}`, `${model.nameEs || model.nameEn || model.name} · ${model.descEs || model.descEn || model.desc}`)}
               >
                 <span className="text-sm">{model.emoji}</span>
-                <span className="hidden min-[480px]:inline text-[11px]">{pick(model.name.replace(/版$/, ''), model.nameEn || model.name)}</span>
+                <span className="hidden min-[480px]:inline text-[11px]">{pick(model.name.replace(/版$/, ''), model.nameEn || model.name, model.nameEs)}</span>
               </button>
             );
           })}

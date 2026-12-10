@@ -13,8 +13,8 @@ interface StageFallbackProps {
  * Readable stand-in for the 3D stage when it cannot run.
  *
  * Before this existed, a missing WebGL2 context left the visitor staring at the
- * loading overlay forever (progress stuck at 15%) with nothing to click. The
- * card sits below the header and above the dock so every other entry point
+ * loading overlay forever (progress stuck at 15%) with nothing to click.
+ * The card sits below the header and above the dock so every other entry point
  * (About / Projects / Skills / Contact) keeps working.
  */
 export const StageFallback: React.FC<StageFallbackProps> = ({ reason, onRetry, onViewText }) => {
@@ -22,39 +22,56 @@ export const StageFallback: React.FC<StageFallbackProps> = ({ reason, onRetry, o
 
   const copy = {
     unsupported: {
-      title: pick('当前浏览器未启用 WebGL2', 'WebGL2 is unavailable'),
+      title: pick('当前浏览器未启用 WebGL2', 'WebGL2 is unavailable', 'WebGL2 no está disponible'),
       desc: pick(
         '3D 展台需要 WebGL2 才能渲染。你的浏览器或显卡驱动没有提供该能力，这里已切换为文字模式，个人介绍、项目与联系方式仍然完整可用。',
-        'The 3D stage needs WebGL2 to render. Your browser or GPU driver did not provide it, so the stage switched to a text-only mode — profile, projects and contact stay fully accessible.'
+        'The 3D stage needs WebGL2 to render. Your browser or GPU driver did not provide it, so the stage switched to a text-only mode — profile, projects and contact stay fully accessible.',
+        'El escenario 3D necesita WebGL2 para renderizar. Tu navegador o controlador gráfico no lo ofrece, así que se cambió al modo de solo texto: el perfil, los proyectos y el contacto siguen disponibles.'
       ),
       hint: pick(
         '建议在 Chrome / Edge / Safari 中开启硬件加速后重新加载。',
-        'Try enabling hardware acceleration in Chrome / Edge / Safari, then reload.'
+        'Try enabling hardware acceleration in Chrome / Edge / Safari, then reload.',
+        'Prueba a activar la aceleración por hardware en Chrome / Edge / Safari y vuelve a cargar.'
       ),
     },
     'context-lost': {
-      title: pick('3D 展台已暂停', 'The 3D stage is paused'),
+      title: pick('3D 展台已暂停', 'The 3D stage is paused', 'El escenario 3D está en pausa'),
       desc: pick(
         '显卡上下文丢失，常见于切换独立显卡、系统休眠唤醒或显存不足。展台已安全退出，其余内容不受影响。',
-        'The GPU context was lost — usually after switching GPUs, waking from sleep, or running out of video memory. The stage exited safely; everything else is intact.'
+        'The GPU context was lost — usually after switching GPUs, waking from sleep, or running out of video memory. The stage exited safely; everything else is intact.',
+        'Se perdió el contexto de la GPU, algo habitual al cambiar de tarjeta gráfica, despertar del reposo o quedarse sin memoria de video. El escenario se cerró de forma segura; el resto sigue intacto.'
       ),
-      hint: pick('重新加载展台即可恢复。', 'Reloading the stage restores it.'),
+      hint: pick(
+        '重新加载展台即可恢复。',
+        'Reloading the stage restores it.',
+        'Vuelve a cargar el escenario para restaurarlo.'
+      ),
     },
     assets: {
-      title: pick('3D 角色资源未能加载', 'The 3D character failed to load'),
+      title: pick('3D 角色资源未能加载', 'The 3D character failed to load', 'No se pudo cargar el personaje 3D'),
       desc: pick(
         '主角模型没有取到（可能被网络拦截、CDN 不可达或部署产物缺失）。展台已降级为文字模式，所有介绍、项目与联系方式仍可正常浏览。',
-        'The protagonist model could not be fetched — blocked network, unreachable CDN, or a missing deploy artifact. The stage degraded to text mode; profile, projects and contact remain available.'
+        'The protagonist model could not be fetched — blocked network, unreachable CDN, or a missing deploy artifact. The stage degraded to text mode; profile, projects and contact remain available.',
+        'No se pudo obtener el modelo del protagonista: puede que la red lo bloquee, que la CDN no esté accesible o que falte un archivo del despliegue. El escenario pasó al modo de texto; el perfil, los proyectos y el contacto siguen disponibles.'
       ),
-      hint: pick('检查网络后点击「重新加载展台」即可恢复。', 'Check your network, then reload the stage.'),
+      hint: pick(
+        '检查网络后点击「重新加载展台」即可恢复。',
+        'Check your network, then reload the stage.',
+        'Revisa la red y vuelve a cargar el escenario.'
+      ),
     },
     crash: {
-      title: pick('3D 展台遇到异常', 'The 3D stage hit an error'),
+      title: pick('3D 展台遇到异常', 'The 3D stage hit an error', 'El escenario 3D encontró un error'),
       desc: pick(
         '渲染过程抛出了未预期的错误，已为你降级到文字模式，避免整页白屏。',
-        'The renderer threw an unexpected error. We degraded to text mode instead of leaving a blank page.'
+        'The renderer threw an unexpected error. We degraded to text mode instead of leaving a blank page.',
+        'El renderizador lanzó un error inesperado. Se cambió al modo de texto para evitar una página en blanco.'
       ),
-      hint: pick('可以尝试重新加载；若反复出现，请把浏览器版本反馈给我。', 'Try reloading — if it keeps happening, tell me your browser version.'),
+      hint: pick(
+        '可以尝试重新加载；若反复出现，请把浏览器版本反馈给我。',
+        'Try reloading — if it keeps happening, tell me your browser version.',
+        'Prueba a recargar; si vuelve a ocurrir, indícame la versión de tu navegador.'
+      ),
     },
   }[reason];
 
@@ -74,7 +91,7 @@ export const StageFallback: React.FC<StageFallbackProps> = ({ reason, onRetry, o
               onClick={onRetry}
               className="px-4 py-2 rounded-full text-sm font-medium bg-sky-500 text-white hover:bg-sky-600 transition-colors"
             >
-              {pick('重新加载展台', 'Reload the stage')}
+              {pick('重新加载展台', 'Reload the stage', 'Recargar el escenario')}
             </button>
           )}
           <button
@@ -82,7 +99,7 @@ export const StageFallback: React.FC<StageFallbackProps> = ({ reason, onRetry, o
             onClick={onViewText}
             className="px-4 py-2 rounded-full text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors dark:bg-slate-700/70 dark:text-slate-100 dark:hover:bg-slate-700"
           >
-            {pick('查看文字介绍', 'Read the text version')}
+            {pick('查看文字介绍', 'Read the text version', 'Leer la versión de texto')}
           </button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-11-26",
+  "updatedAt": "2026-12-10",
   "projects": [
     {
       "slug": "self-introduction",
@@ -8,8 +8,8 @@
       "nameEn": "Self-Introduction",
       "tagline": "3D 互动个人展台（本站）",
       "taglineEn": "Interactive 3D Portfolio (this site)",
-      "desc": "以「星轨展台」为灵感的沉浸式 3D 个人主页，5 个可切换角色、环绕物交互、流体光标、无人机粒子文字、中英双语与全屏模式。",
-      "descEn": "An immersive 3D portfolio inspired by orbit showcases — 5 switchable characters, orbiting interactives, fluid cursor, drone particle text, bilingual UI and fullscreen mode.",
+      "desc": "以「星轨展台」为灵感的沉浸式 3D 个人主页，5 个可切换角色、环绕物交互、流体光标、无人机粒子文字、中英西三语与全屏模式。",
+      "descEn": "An immersive 3D portfolio inspired by orbit showcases — 5 switchable characters, orbiting interactives, fluid cursor, drone particle text, trilingual UI and fullscreen mode.",
       "tech": [
         "React 18",
         "TypeScript",
@@ -39,7 +39,24 @@
         "Zero-cost GitHub Pages deploy"
       ],
       "repoUrl": "https://github.com/ElijahZhao/Self-Introduction",
-      "accent": "#5ba8ff"
+      "accent": "#5ba8ff",
+      "nameEs": "Self-Introduction",
+      "taglineEs": "Portafolio personal 3D interactivo (este sitio)",
+      "descEs": "Un portafolio 3D inmersivo inspirado en una galería orbital: 5 personajes intercambiables, objetos interactivos en órbita, cursor fluido, texto de partículas con drones, interfaz trilingüe y modo de pantalla completa.",
+      "techEs": [
+        "React 18",
+        "TypeScript",
+        "Three.js",
+        "Web Audio",
+        "GSAP",
+        "Vite"
+      ],
+      "highlightsEs": [
+        "5 animaciones de entrada aleatorias para los personajes",
+        "Precarga de modelos + calentamiento de GPU",
+        "OrbitControls para arrastrar y orbitar",
+        "Despliegue gratuito en GitHub Pages"
+      ]
     },
     {
       "slug": "cinerec",
@@ -86,6 +103,23 @@
           "title": "CineRec: A Practical Multi-Modal Recommender Study with Cross-Dataset Validation and Published-Baseline Comparison",
           "url": "https://doi.org/10.20944/preprints202610.2504.v1"
         }
+      ],
+      "nameEs": "CineRec",
+      "taglineEs": "Recomendación de películas multimodal",
+      "descEs": "Ocho sistemas de recomendación comparados bajo un mismo protocolo en MovieLens 100K y Amazon Video_Games; una torre de contenido fusiona texto Sentence-BERT, imágenes ResNet-50 y características de género, con ablación de modalidades y experimentos de arranque en frío.",
+      "techEs": [
+        "Python 3.10",
+        "PyTorch 2.13",
+        "FastAPI",
+        "SQLite",
+        "Streamlit"
+      ],
+      "highlightsEs": [
+        "8 modelos / 2 datasets bajo un protocolo: HR, NDCG, Recall + múltiples semillas",
+        "MultiModalNCF HR@10 0.3650 / NDCG@10 0.0859",
+        "Torre de contenido Sentence-BERT + ResNet-50 + géneros",
+        "Ablación de modalidades + arranque en frío para aislar la contribución real del contenido",
+        "Demos FastAPI + Streamlit, con preprint"
       ]
     },
     {
@@ -130,6 +164,22 @@
           "title": "Bias Propagation and Effective Boundaries of Debiasing in Recommender Systems: An Oracle-Based Diagnosis Study",
           "url": "https://doi.org/10.20944/preprints202610.2582.v2"
         }
+      ],
+      "nameEs": "AeroRec",
+      "taglineEs": "Middleware de recomendación de viajes",
+      "descEs": "Reproducción completa del pipeline de recomendación + estudio de diagnóstico de sesgo: un entorno Oracle con verdad fundamental y propensiones conocidas separa recall, ranking y mezcla, compara naive con IPS/SNIPS y explora el límite efectivo mediante barridos de parámetros y bootstrap.",
+      "techEs": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Streamlit"
+      ],
+      "highlightsEs": [
+        "Entorno Oracle: verdad fundamental y propensiones exactas; naive vs IPS/SNIPS",
+        "Recall de cuatro vías: Two-Tower + ItemCF + reglas",
+        "Ranking CTR DeepFM (FM+DNN) + mezcla multiobjetivo + fallback",
+        "Barridos de parámetros + bootstrap para mapear el límite efectivo del debiasing",
+        "Inferencia en línea P50 0.7 ms / P99 1 ms, panel bilingüe"
       ]
     },
     {
@@ -181,6 +231,23 @@
           "title": "NutriQA: A Traceable RAG Question-Answering Benchmark and Empirical Study on Official Chinese Nutrition Data",
           "url": "https://doi.org/10.21203/rs.3.rs-11565315/v1"
         }
+      ],
+      "nameEs": "MetaNutri",
+      "taglineEs": "Gemelo digital de nutrición de precisión (con PPGR)",
+      "descEs": "Plataforma full-stack + módulo de investigación independiente. Validación LOPO en 45 participantes y validación externa en 16: comparación de predictores de media, Ridge y XGBoost, con intervalos conformal, descomposición de varianza y modelos de efectos mixtos; además, un benchmark RAG de 200 preguntas y una app de QA con trazabilidad de citas.",
+      "techEs": [
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "Python",
+        "XGBoost"
+      ],
+      "highlightsEs": [
+        "43 endpoints REST / 8 datasets / informe técnico de 17 páginas",
+        "LOPO en 45 + validación externa en 16; AUC 2-h r=0.890 (desayuno) / 0.838 (todas las comidas)",
+        "Intervalos conformal + descomposición de varianza + modelos de efectos mixtos",
+        "Benchmark RAG de 200 preguntas: jueces por reglas + revisión manual + atribución de errores de 3 modelos",
+        "Modelo exportado a JSON, sin stack de entrenamiento en runtime"
       ]
     },
     {
@@ -227,6 +294,23 @@
           "title": "The Protocol is the Result: How Evaluation Choices Flip the Verdict on Lightweight Image Restoration",
           "url": "https://doi.org/10.20944/preprints202611.0550.v1"
         }
+      ],
+      "nameEs": "PixelForge",
+      "taglineEs": "Superresolución de imagen y mejora de baja luz",
+      "descEs": "Pipeline de restauración de extremo a extremo escrito desde cero: SRCNN ×2, SRResNet ×4 y una U-Net para baja luz, entrenados en DIV2K / LOL con pérdida perceptual Charbonnier + VGG, annealing coseno y precisión mixta; exportado a TorchScript y servido con FastAPI, Streamlit y Docker.",
+      "techEs": [
+        "Python",
+        "PyTorch",
+        "TorchScript",
+        "FastAPI",
+        "Docker"
+      ],
+      "highlightsEs": [
+        "SR×4 PSNR 27.47 (+0.77 dB vs bicúbica)",
+        "SR×2 PSNR 32.35 / baja luz PSNR 18.32",
+        "Pérdida perceptual Charbonnier + VGG / Adam / annealing coseno / AMP",
+        "DIV2K + LOL, baselines bicúbica y no-op unificadas",
+        "TorchScript + FastAPI + Streamlit + Docker/CI con fallback clásico"
       ]
     },
     {
@@ -265,7 +349,23 @@
       ],
       "demoUrl": "https://travel-footprint-d8em6aa6331d820-1495478913.tcloudbaseapp.com/",
       "repoUrl": "https://github.com/ElijahZhao/travel-footprint-map",
-      "accent": "#f59e0b"
+      "accent": "#f59e0b",
+      "nameEs": "Travel Footprint",
+      "taglineEs": "Mapa y cronología de huellas de viaje",
+      "descEs": "App personal de huellas de viaje estilo móvil: check-in en el mapa + lista de deseos + cronología + estadísticas + tarjetas para compartir. Sin backend independiente: PostgreSQL directo vía Tencent CloudBase + RLS.",
+      "techEs": [
+        "TypeScript",
+        "Tencent CloudBase",
+        "PostgreSQL",
+        "Seguridad a nivel de fila (RLS)",
+        "Object Storage"
+      ],
+      "highlightsEs": [
+        "Líneas de ruta y animación en el mapa",
+        "Lista de deseos convertida en check-in con un clic",
+        "Estadísticas agregadas por rpc en la nube (provincia/punto más lejano del año)",
+        "Modo invitado + sincronización en la nube con email/Google"
+      ]
     },
     {
       "slug": "holo-card-studio",
@@ -303,7 +403,23 @@
       ],
       "demoUrl": "https://Elijah-Lin-Dancer.github.io/Holo-Card-Studio/",
       "repoUrl": "https://github.com/Elijah-Lin-Dancer/Holo-Card-Studio",
-      "accent": "#ec4899"
+      "accent": "#ec4899",
+      "nameEs": "Holo-Card-Studio",
+      "taglineEs": "Pipeline AIGC de tarjetas holográficas",
+      "descEs": "Pipeline AIGC de extremo a extremo: una frase → tarjeta coleccionable holográfica 3D interactiva → galería estática sin backend. Arte AI en 4 capas + Blender 3D + renderizado de lámina arcoíris en tiempo real con Three.js.",
+      "techEs": [
+        "JavaScript nativo",
+        "Three.js",
+        "GLSL",
+        "Blender",
+        "GitHub Pages"
+      ],
+      "highlightsEs": [
+        "80 tarjetas / 8 idiomas (Yin-Shang 29 en chino)",
+        "Doble pipeline de render: estándar + simulación física Premium Optics",
+        "Pipeline de 5 pasos: texto→arte por capas→3D→composición en tiempo real→publicación",
+        "Control de calidad CI (34 pruebas unitarias + verificación de 80 tarjetas)"
+      ]
     }
   ]
 }

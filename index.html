@@ -3,23 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>3D 互动换装个人星轨展台 · Interactive 3D Avatar Portfolio</title>
-  <meta name="description" content="3D 互动换装个人星轨展台 (Interactive 3D Avatar Portfolio) - 纯前端游戏化 3D 个人展台，支持角色拖拽旋转、身份联动换装、同心星轨环绕物交互与声波涟漪、Tone.js 治愈 BGM 与真人/TTS 语音介绍。" />
-  <meta property="og:title" content="3D 互动换装个人星轨展台 · Interactive 3D Avatar Portfolio" />
-  <meta property="og:description" content="3D 互动换装个人星轨展台 (Interactive 3D Avatar Portfolio) - 纯前端游戏化 3D 个人展台，支持角色拖拽旋转、身份联动换装、同心星轨环绕物交互与声波涟漪、Tone.js 治愈 BGM 与真人/TTS 语音介绍。" />
+  <title>3D 互动换装个人星轨展台 · Interactive 3D Avatar Portfolio · Portafolio 3D</title>
+  <meta name="description" content="3D 互动换装个人星轨展台 (Interactive 3D Avatar Portfolio) - 纯前端游戏化 3D 个人展台，支持中/英/西三语、角色拖拽旋转、身份联动换装、同心星轨环绕物交互与声波涟漪、可切换的 BGM 与真人/TTS 语音介绍。" />
+  <meta property="og:title" content="3D 互动换装个人星轨展台 · Interactive 3D Avatar Portfolio · Portafolio 3D" />
+  <meta property="og:description" content="3D 互动换装个人星轨展台 (Interactive 3D Avatar Portfolio) - 纯前端游戏化 3D 个人展台，支持中/英/西三语、角色拖拽旋转、身份联动换装、同心星轨环绕物交互与声波涟漪、可切换的 BGM 与真人/TTS 语音介绍。" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="es_ES" />
   <meta property="og:image" content="https://elijahzhao.github.io/Self-Introduction/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://elijahzhao.github.io/Self-Introduction/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://elijahzhao.github.io/Self-Introduction/?lang=zh" />
+  <link rel="alternate" hreflang="en" href="https://elijahzhao.github.io/Self-Introduction/?lang=en" />
+  <link rel="alternate" hreflang="es" href="https://elijahzhao.github.io/Self-Introduction/?lang=es" />
+  <link rel="alternate" hreflang="x-default" href="https://elijahzhao.github.io/Self-Introduction/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="author" content="Elijah Zhao" />
   <meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0d1220" media="(prefers-color-scheme: dark)" />
-  <meta name="keywords" content="Elijah Zhao,3D portfolio,Three.js,React,TypeScript,AI,个人作品集" />
+  <meta name="keywords" content="Elijah Zhao,3D portfolio,Three.js,React,TypeScript,AI,个人作品集,portafolio 3D" />
   <!-- Fonts are intentionally local: index.css declares a system stack for Latin
        + CJK, so this page makes no third-party font request at all. Pulling
        Inter/Noto Sans SC from a foreign font CDN produced a slow FOUT on
@@ -38,9 +45,9 @@
         "name": "Elijah Zhao",
         "alternateName": "Yulin Zhao",
         "url": "https://elijahzhao.github.io/Self-Introduction/",
-        "jobTitle": "人工智能专业本科生 · 推荐系统与计算机视觉研究",
+        "jobTitle": "人工智能专业本科生 · 多方向探索阶段",
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "河南财经政法大学" },
-        "knowsAbout": ["推荐系统", "计算机视觉", "PyTorch", "XGBoost", "RAG", "Three.js", "React", "TypeScript", "数据可视化"],
+        "knowsAbout": ["人工智能", "推荐系统", "计算机视觉", "多模态学习", "RAG", "3D 交互与可视化", "PyTorch", "XGBoost", "Three.js", "React", "TypeScript"],
         "award": [
           "2026 华智·大学生人工智能竞赛二等奖",
           "2025 全国大学生技术创新创业大赛智能智造赛道二等奖",
@@ -56,7 +63,7 @@
         "@id": "https://elijahzhao.github.io/Self-Introduction/#website",
         "url": "https://elijahzhao.github.io/Self-Introduction/",
         "name": "3D 互动换装个人星轨展台",
-        "inLanguage": "zh-CN",
+        "inLanguage": ["zh-CN", "en", "es"],
         "author": { "@id": "https://elijahzhao.github.io/Self-Introduction/#person" }
       }
     ]
@@ -70,15 +77,18 @@
     <h1>Elijah Zhao（Yulin Zhao）· 3D 互动个人星轨展台</h1>
     <p>
       我是 Yulin Zhao（Elijah Zhao），河南财经政法大学人工智能专业本科生（2023.09–2027.07，
-      平均分 88.08/100），关注推荐系统、计算机视觉与前端三维可视化。已完成 4 个开源研究项目
-      （CineRec、AeroRec、MetaNutri、PixelForge 等）与 5 篇预印本，并有北京神州鲲泰算法工程师
-      实习经历（南航 APP 推荐算法落地）。这个展台用手办角色、星轨环绕物和语音讲解来介绍我的
-      经历与项目，全部为纯前端实现，可直接在浏览器中运行。
+      平均分 88.08/100），目前处于本科阶段的广泛探索期，尚未把自己固定在某一个单一研究方向。
+      我做过推荐系统、计算机视觉、多模态学习、RAG 与 3D 交互可视化等不同方向的探索；其中推荐
+      系统和计算机视觉是目前项目里做得最多的样本，但它们是探索样本，不是已经定型的研究标签。
+      我已持续完成 7 个开源项目（CineRec、AeroRec、MetaNutri、PixelForge、Travel Footprint、
+      Holo Card Studio 与本展台）与 5 篇预印本，并有北京神州鲲泰算法工程师实习经历（南航 APP
+      推荐算法落地）。这个展台用手办角色、星轨环绕物和语音讲解来介绍我的经历与项目，全部为
+      纯前端实现，可直接在浏览器中运行。
     </p>
     <h2>展台板块</h2>
     <ul>
-      <li><a href="?p=about">关于我</a>：教育背景、公开可查的经历与专注方向。</li>
-      <li><a href="?p=projects">代表作品</a>：开源项目与实习中的工程实践。</li>
+      <li><a href="?p=about">关于我</a>：教育背景、公开可查的经历与当前探索方向。</li>
+      <li><a href="?p=projects">代表作品</a>：7 个开源项目与实习中的工程实践。</li>
       <li><a href="?p=hobbies">技能图谱</a>：技术栈与工具链。</li>
       <li><a href="?p=contact">联络交流</a>：GitHub 与邮件联系方式。</li>
     </ul>

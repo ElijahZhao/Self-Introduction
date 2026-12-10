@@ -42,7 +42,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
     }
   }, [isComplete, displayPercent]);
 
-  const { pick, t } = useLang();
+  const { t } = useLang();
   const isDark = themeMode === 'dark';
 
   if (!shouldRender) return null;
@@ -64,7 +64,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
       }}
-      aria-label="3D 资产加载进度"
+      aria-label={t('loading.aria')}
       role="progressbar"
       aria-valuenow={displayPercent}
       aria-valuemin={0}
@@ -154,7 +154,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
               isDark ? 'text-slate-100' : 'text-slate-800'
             }`}
           >
-            {pick('Elijah Zhao · 3D 个人展台', t('loading.title'))}
+            {t('loading.title')}
           </h3>
           <p
             className={`text-xs font-medium ${
