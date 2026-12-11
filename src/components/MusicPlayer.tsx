@@ -125,7 +125,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
                 key={item.id}
                 type="button"
                 onClick={() => setTrack(index)}
-                className={`rounded-lg px-1.5 py-1.5 text-left transition cursor-pointer ${
+                className={`rounded-lg px-1.5 py-1.5 text-start transition cursor-pointer ${
                   index === active
                     ? 'bg-sky-500 text-white shadow-sm'
                     : isDark

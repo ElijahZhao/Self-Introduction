@@ -245,6 +245,66 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         '¿Estás ahí? Ayúdame a arreglar un bug',
       ];
     }
+    if (lang === 'de') {
+      return [
+        'Willkommen, Besucher',
+        'Schreib guten Code und behalte deine Haare',
+        'Es gibt 10 Arten von Menschen...',
+        'Debuggen bis zum Morgengrauen; der Bug grüßt',
+        'Ich würde dir einen UDP-Witz erzählen, aber du bekommst ihn vielleicht nicht.',
+        'Möge jeder Commit beim ersten Mal grün sein',
+        '404: Inspiration nicht gefunden',
+        'Hello World ist, wo alles beginnt',
+        'Eine SQL-Abfrage geht in eine Bar...',
+        'while(true) { keepCoding(); }',
+        'Das Leben ist kurz; ich nehme Python',
+        'Läuft auf meiner Maschine',
+        'Berge, Seen und Meere, alles in Code',
+        'Das Sternenlicht drängt den Reisenden nicht',
+        'const life = code + coffee;',
+        'Bist du da? Hilf mir, einen Bug zu fixen',
+      ];
+    }
+    if (lang === 'fr') {
+      return [
+        'Bienvenue, visiteur',
+        'Écris du bon code et garde tes cheveux',
+        'Il existe 10 types de personnes...',
+        'Déboguer jusqu’à l’aube ; le bug te salue',
+        'Je te raconterais bien une blague UDP, mais tu risques de ne pas la recevoir.',
+        'Que chaque commit passe du premier coup',
+        '404 : inspiration introuvable',
+        'Hello World, c’est là que tout commence',
+        'Une requête SQL entre dans un bar...',
+        'while(true) { keepCoding(); }',
+        'La vie est courte ; j’utilise Python',
+        'Ça marche sur ma machine',
+        'Montagnes, lacs et mers, tout en code',
+        'La lumière des étoiles ne presse pas le voyageur',
+        'const life = code + coffee;',
+        'T’es là ? Aide-moi à corriger un bug',
+      ];
+    }
+    if (lang === 'ar') {
+      return [
+        'مرحبًا بك أيها الزائر',
+        'اكتب شيفرة جيدة واحتفظ بشعرك',
+        'هناك 10 أنواع من الناس...',
+        'نصحّح الأخطاء حتى الفجر؛ والخطأ يحيّيك',
+        'كنت سأروي لك نكتة UDP، لكن قد لا تصلك.',
+        'ليكن كل commit ناجحًا من المرة الأولى',
+        '404: الإلهام غير موجود',
+        'Hello World هي حيث يبدأ كل شيء',
+        'استعلام SQL يدخل إلى حانة...',
+        'while(true) { keepCoding(); }',
+        'الحياة قصيرة؛ أستخدم Python',
+        'تعمل على جهازي',
+        'جبال وبحيرات وبحار، كلها في الشيفرة',
+        'ضوء النجوم لا يستعجل المسافر',
+        'const life = code + coffee;',
+        'هل أنت هناك؟ ساعدني في إصلاح خطأ',
+      ];
+    }
     // Chinese and English keep the original mixed-language carousel.
     return [
       '欢迎来访者',
@@ -281,11 +341,11 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     // Probe a large font first, then scale down so the whole line fits inside
     // the 640px canvas with margin (long ZH/EN strings were getting clipped).
     const probeSize = charLen > 14 ? 56 : charLen > 10 ? 68 : charLen > 7 ? 80 : 96;
-    ctx.font = `900 ${probeSize}px "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `900 ${probeSize}px "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Noto Naskh Arabic", "Geeza Pro", "Tahoma", sans-serif`;
     const measured = ctx.measureText(msg).width;
     const SAFE_WIDTH = 600;
     const fontSize = Math.max(24, Math.min(probeSize, (probeSize * SAFE_WIDTH) / Math.max(1, measured)));
-    ctx.font = `900 ${fontSize}px "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif`;
+    ctx.font = `900 ${fontSize}px "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Noto Naskh Arabic", "Geeza Pro", "Tahoma", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
@@ -361,8 +421,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         : false;
     const pct = Math.min(95, Math.round(15 + (done / total) * 80));
     const text = criticalDone
-      ? pick(`正在补缀环绕装饰 (${done}/${total})…`, `Finishing decorations (${done}/${total})…`, `Terminando las decoraciones orbitales (${done}/${total})…`)
-      : pick(`正在构筑展台 (${done}/${total})…`, `Building stage (${done}/${total})…`, `Construyendo el escenario (${done}/${total})…`);
+      ? pick(`正在补缀环绕装饰 (${done}/${total})…`, `Finishing decorations (${done}/${total})…`, `Terminando las decoraciones orbitales (${done}/${total})…`, `Deko wird ergänzt (${done}/${total})…`, `Finitions des décors (${done}/${total})…`, `جارٍ إكمال الزخارف (${done}/${total})…`)
+      : pick(`正在构筑展台 (${done}/${total})…`, `Building stage (${done}/${total})…`, `Construyendo el escenario (${done}/${total})…`, `Bühne wird aufgebaut (${done}/${total})…`, `Construction de la scène (${done}/${total})…`, `جارٍ بناء المنصة (${done}/${total})…`);
     callbacksRef.current.onLoadProgress?.(pct, text);
     if (criticalDone && !releasedRef.current) {
       releasedRef.current = true;
@@ -370,7 +430,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       if (releaseTimerRef.current) window.clearTimeout(releaseTimerRef.current);
       // LoadingScreen fades out only at displayPercent >= 100, so push to 100
       // on release; decorations keep streaming in underneath.
-      callbacksRef.current.onLoadProgress?.(100, pick('展台就绪，正在补缀环绕细节…', 'Stage ready, finishing details…', 'Escenario listo, terminando los detalles…'));
+      callbacksRef.current.onLoadProgress?.(100, pick('展台就绪，正在补缀环绕细节…', 'Stage ready, finishing details…', 'Escenario listo, terminando los detalles…', 'Bühne bereit, Details folgen…', 'Scène prête, finitions en cours…', 'المنصة جاهزة، جارٍ إكمال التفاصيل…'));
       callbacksRef.current.onLoadComplete?.();
     }
   };
@@ -383,7 +443,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     // arrived yet, skip — reportModelArrived() re-checks on arrival.
     if (!loadedModelsRef.current.has(characterPathRef.current)) return;
     releasedRef.current = true;
-    callbacksRef.current.onLoadProgress?.(100, pick('展台就绪', 'Ready', 'Listo'));
+    callbacksRef.current.onLoadProgress?.(100, pick('展台就绪', 'Ready', 'Listo', 'Bereit', 'Prêt', 'جاهز'));
     callbacksRef.current.onLoadComplete?.();
   };
 
@@ -2314,10 +2374,10 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   useEffect(() => {
     // Candidate URLs and Model Meta resolution
     const preset = MODEL_PRESETS.find((p) => p.id === activeModelId) || MODEL_PRESETS[0];
-    const modelDisplayName = pick(preset.name, preset.nameEn || preset.name, preset.nameEs);
+    const modelDisplayName = pick(preset.name, preset.nameEn || preset.name, preset.nameEs, preset.nameDe, preset.nameFr, preset.nameAr);
     const candidateUrls = getModelCandidateUrls(preset.path);
 
-    callbacksRef.current.onModelLoadedMessage?.(pick(`正在载入 3D 模型【${modelDisplayName}】...`, `Loading 3D model [${modelDisplayName}]...`, `Cargando el modelo 3D [${modelDisplayName}]...`));
+    callbacksRef.current.onModelLoadedMessage?.(pick(`正在载入 3D 模型【${modelDisplayName}】...`, `Loading 3D model [${modelDisplayName}]...`, `Cargando el modelo 3D [${modelDisplayName}]...`, `3D-Modell wird geladen [${modelDisplayName}]...`, `Chargement du modèle 3D [${modelDisplayName}]...`, `جارٍ تحميل النموذج ثلاثي الأبعاد [${modelDisplayName}]...`));
 
     let isCancelled = false;
     const loader = new GLTFLoader();
@@ -2336,7 +2396,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         // the very first load there is nothing on the pedestal — a 2.8s toast
         // would hide the real problem, so escalate to a persistent fallback.
         if (externalModelRef.current) {
-          callbacksRef.current.onModelLoadedMessage?.(pick(`载入【${modelDisplayName}】失败，已保留当前角色`, `Failed to load [${modelDisplayName}], keeping current`, `No se pudo cargar [${modelDisplayName}]; se mantiene el personaje actual`));
+          callbacksRef.current.onModelLoadedMessage?.(pick(`载入【${modelDisplayName}】失败，已保留当前角色`, `Failed to load [${modelDisplayName}], keeping current`, `No se pudo cargar [${modelDisplayName}]; se mantiene el personaje actual`, `[${modelDisplayName}] konnte nicht geladen werden, aktuelles Modell bleibt`, `Échec du chargement de [${modelDisplayName}], le personnage actuel est conservé`, `تعذّر تحميل [${modelDisplayName}]، وتم الاحتفاظ بالشخصية الحالية`));
         } else {
           callbacksRef.current.onFatalError?.('assets');
         }
@@ -2443,7 +2503,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
           });
 
           audioEngine.playSFX('dressup');
-          callbacksRef.current.onModelLoadedMessage?.(pick(`已载入：${modelDisplayName}`, `Loaded: ${modelDisplayName}`, `Cargado: ${modelDisplayName}`));
+          callbacksRef.current.onModelLoadedMessage?.(pick(`已载入：${modelDisplayName}`, `Loaded: ${modelDisplayName}`, `Cargado: ${modelDisplayName}`, `Geladen: ${modelDisplayName}`, `Chargé : ${modelDisplayName}`, `تم التحميل: ${modelDisplayName}`));
           // Report arrival into the aggregated loader; the loading screen is
           // released once all critical models (character + interactive orbit
           // GLBs) are in, with an 8s fallback timer that never runs ahead of
@@ -2461,11 +2521,11 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
           if (xhr.lengthComputable && xhr.total > 0) {
             const raw = Math.round((xhr.loaded / xhr.total) * 100);
             const mapped = Math.min(98, Math.max(28, Math.round(28 + raw * 0.7)));
-            callbacksRef.current.onLoadProgress?.(mapped, pick(`正在加载 3D 角色 (${mapped}%)...`, `Loading 3D character (${mapped}%)...`, `Cargando el personaje 3D (${mapped}%)...`));
+            callbacksRef.current.onLoadProgress?.(mapped, pick(`正在加载 3D 角色 (${mapped}%)...`, `Loading 3D character (${mapped}%)...`, `Cargando el personaje 3D (${mapped}%)...`, `3D-Figur wird geladen (${mapped}%)...`, `Chargement du personnage 3D (${mapped}%)...`, `جارٍ تحميل الشخصية ثلاثية الأبعاد (${mapped}%)...`));
           } else if (xhr.loaded > 0) {
             const approxTotal = 1.0 * 1024 * 1024;
             const approx = Math.min(95, Math.max(28, Math.round(28 + (xhr.loaded / approxTotal) * 68)));
-            callbacksRef.current.onLoadProgress?.(approx, pick(`正在传输 3D 资产数据...`, `Transferring 3D assets...`, `Transfiriendo los recursos 3D...`));
+            callbacksRef.current.onLoadProgress?.(approx, pick(`正在传输 3D 资产数据...`, `Transferring 3D assets...`, `Transfiriendo los recursos 3D...`, `3D-Assets werden übertragen...`, `Transfert des ressources 3D...`, `جارٍ نقل الأصول ثلاثية الأبعاد...`));
           }
         },
         (err) => {

@@ -175,7 +175,7 @@ const AppInner: React.FC = () => {
   // 3D Model Loading Progress State
   const [loadingProgress, setLoadingProgress] = useState(15);
   const [loadingStatusText, setLoadingStatusText] = useState(
-    pick('正在初始化 3D 展台与渲染引擎...', 'Initializing the 3D stage...', 'Inicializando el escenario 3D...')
+    pick('正在初始化 3D 展台与渲染引擎...', 'Initializing the 3D stage...', 'Inicializando el escenario 3D...', '3D-Bühne und Render-Engine werden initialisiert...', 'Initialisation de la scène 3D...', 'جارٍ تهيئة المنصة ثلاثية الأبعاد...')
   );
   const [isLoadingComplete, setIsLoadingComplete] = useState(false);
 
@@ -203,8 +203,8 @@ const AppInner: React.FC = () => {
       setIsLoadingComplete(true);
       setLoadingStatusText(
         webglSupported
-          ? pick('3D 展台已暂停，已切换文字模式', 'Stage paused — switched to text mode', 'Escenario en pausa: se cambió al modo de texto')
-          : pick('当前设备不支持 WebGL2，已切换文字模式', 'WebGL2 unavailable — switched to text mode', 'WebGL2 no está disponible: se cambió al modo de texto')
+          ? pick('3D 展台已暂停，已切换文字模式', 'Stage paused — switched to text mode', 'Escenario en pausa: se cambió al modo de texto', '3D-Bühne pausiert — Textmodus aktiv', 'Scène 3D en pause — mode texte activé', 'تم إيقاف المنصة ثلاثية الأبعاد — تم التبديل إلى وضع النص')
+          : pick('当前设备不支持 WebGL2，已切换文字模式', 'WebGL2 unavailable — switched to text mode', 'WebGL2 no está disponible: se cambió al modo de texto', 'WebGL2 nicht verfügbar — Textmodus aktiv', 'WebGL2 indisponible — mode texte activé', 'WebGL2 غير متاح — تم التبديل إلى وضع النص')
       );
     }
   }, [webglSupported, stageFailure, pick]);
@@ -256,8 +256,8 @@ const AppInner: React.FC = () => {
     audioEngine.playSFX('mode');
     showToast(
       nextTheme === 'dark'
-        ? pick('已切换至沉浸深色星轨模式 🌙', 'Switched to the dark starfield 🌙', 'Cambiado al campo estelar oscuro 🌙')
-        : pick('已切换至明亮轻拟态展台 ☀️', 'Switched to the bright stage ☀️', 'Cambiado al escenario claro ☀️')
+        ? pick('已切换至沉浸深色星轨模式 🌙', 'Switched to the dark starfield 🌙', 'Cambiado al campo estelar oscuro 🌙', 'Zum dunklen Sternenfeld gewechselt 🌙', 'Passé au champ étoilé sombre 🌙', 'تم التبديل إلى حقل النجوم الداكن 🌙')
+        : pick('已切换至明亮轻拟态展台 ☀️', 'Switched to the bright stage ☀️', 'Cambiado al escenario claro ☀️', 'Zur hellen Bühne gewechselt ☀️', 'Passé à la scène claire ☀️', 'تم التبديل إلى المنصة الفاتحة ☀️')
     );
   };
 
@@ -273,7 +273,7 @@ const AppInner: React.FC = () => {
       localStorage.setItem('avatar_portfolio_cursor_enabled', next ? '1' : '0');
     } catch {}
     audioEngine.playSFX('tap');
-    showToast(next ? pick('流体光标已开启 ✨', 'Fluid cursor on ✨', 'Cursor fluido activado ✨') : pick('流体光标已关闭', 'Fluid cursor off', 'Cursor fluido desactivado'));
+    showToast(next ? pick('流体光标已开启 ✨', 'Fluid cursor on ✨', 'Cursor fluido activado ✨', 'Fluid-Cursor an ✨', 'Curseur fluide activé ✨', 'تم تشغيل المؤشر السائل ✨') : pick('流体光标已关闭', 'Fluid cursor off', 'Cursor fluido desactivado', 'Fluid-Cursor aus', 'Curseur fluide désactivé', 'تم إيقاف المؤشر السائل'));
   };
 
   const handleSetCursorStyle = (style: 'rainbow' | 'star') => {
@@ -284,8 +284,8 @@ const AppInner: React.FC = () => {
     audioEngine.playSFX('tap');
     showToast(
       style === 'rainbow'
-        ? pick('光标样式：彩虹流体 🌈', 'Cursor: rainbow fluid 🌈', 'Cursor: arcoíris fluido 🌈')
-        : pick('光标样式：星夜流光 ✨', 'Cursor: star trail ✨', 'Cursor: estela estelar ✨')
+        ? pick('光标样式：彩虹流体 🌈', 'Cursor: rainbow fluid 🌈', 'Cursor: arcoíris fluido 🌈', 'Cursor: Regenbogen-Fluid 🌈', 'Curseur : fluide arc-en-ciel 🌈', 'المؤشر: سائل قوس قزح 🌈')
+        : pick('光标样式：星夜流光 ✨', 'Cursor: star trail ✨', 'Cursor: estela estelar ✨', 'Cursor: Sternenpfad ✨', 'Curseur : traînée d’étoiles ✨', 'المؤشر: أثر النجوم ✨')
     );
   };
 
@@ -299,7 +299,7 @@ const AppInner: React.FC = () => {
     const preset = MODEL_PRESETS.find((p) => p.id === id);
     if (preset) {
       showToast(
-        `${pick('已召唤主角：', 'Character summoned: ', 'Personaje invocado: ')}${pick(preset.name, preset.nameEn || preset.name, preset.nameEs)} ${preset.emoji}`
+        `${pick('已召唤主角：', 'Character summoned: ', 'Personaje invocado: ', 'Figur beschworen: ', 'Personnage invoqué : ', 'تم استدعاء الشخصية: ')}${pick(preset.name, preset.nameEn || preset.name, preset.nameEs, preset.nameDe, preset.nameFr, preset.nameAr)} ${preset.emoji}`
       );
     }
   };
@@ -320,7 +320,7 @@ const AppInner: React.FC = () => {
     setHairColor(newPersona.outfit.hairColor);
 
     showToast(
-      `${pick('已切换身份：', 'Persona switched: ', 'Identidad cambiada: ')}${pick(newPersona.name, newPersona.nameEn || newPersona.name, newPersona.nameEs)}`
+      `${pick('已切换身份：', 'Persona switched: ', 'Identidad cambiada: ', 'Identität gewechselt: ', 'Identité changée : ', 'تم تغيير الهوية: ')}${pick(newPersona.name, newPersona.nameEn || newPersona.name, newPersona.nameEs, newPersona.nameDe, newPersona.nameFr, newPersona.nameAr)}`
     );
   };
 
@@ -419,12 +419,12 @@ const AppInner: React.FC = () => {
   const handleCopyText = (text: string) => {
     navigator.clipboard?.writeText(text);
     audioEngine.playSFX('tap');
-    showToast(pick('已成功复制到剪贴板！', 'Copied to clipboard!', 'Copiado al portapapeles.'));
+    showToast(pick('已成功复制到剪贴板！', 'Copied to clipboard!', 'Copiado al portapapeles.', 'In die Zwischenablage kopiert!', 'Copié dans le presse-papiers !', 'تم النسخ إلى الحافظة!'));
   };
 
   const handleWelcomeInteract = () => {
     audioEngine.playSFX('ripple');
-    showToast(pick('切换了一条粒子文字', 'Particle message switched', 'Mensaje de partículas cambiado'));
+    showToast(pick('切换了一条粒子文字', 'Particle message switched', 'Mensaje de partículas cambiado', 'Particlext gewechselt', 'Message de particules changé', 'تم تبديل نص الجزيئات'));
   };
 
   return (

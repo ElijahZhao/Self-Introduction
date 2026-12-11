@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>✨ A hand-crafted 3D portfolio that turns a résumé into a star-orbit stage.</strong><br />
-  🧭 Four shareable sections · 🌍 trilingual UI (中文 / EN / ES) · 🛟 graceful WebGL2 fallback<br />
+  🧭 Four shareable sections · 🌍 six languages (中 / EN / ES / DE / FR / AR) · 🛟 graceful WebGL2 fallback<br />
   📴 PWA offline shell · ⚡ zero backend
 </p>
 
@@ -197,16 +197,16 @@ npx vite preview --port 4173
 
 ## ✅ Quality gates
 
-📊 Numbers below are from the 2026-11-26 build. CI re-runs every step:
+📊 Numbers below are from the 2026-12-11 build. CI re-runs every step:
 
 | 🚦 Gate | 📈 Current result |
 |---|---|
 | TypeScript | `tsc --noEmit` passes |
 | ESLint | 0 errors / 0 warnings (`--max-warnings 0`) |
 | Unit tests | 13 passed (`vitest`) |
-| End-to-end | 3 passed (`playwright`, zh-CN) |
+| End-to-end | 8 passed (`playwright`, zh-CN) |
 | Content schema | `projects.json OK.` (7 projects, unique slugs) |
-| Bundle size | 10.04 MiB total · 1171 KiB app JS · 613 KiB largest chunk · 46 KiB CSS |
+| Bundle size | 10.50 MiB total · 1262 KiB app JS · 644 KiB largest chunk · 47 KiB CSS |
 | Deployment | `Deploy to GitHub Pages` runs automatically on `main` |
 
 🛡️ The budget lives in `scripts/check-dist-size.mjs`: total ≤ 12 MiB, app JS ≤ 1.25 MiB, largest chunk ≤ 0.65 MiB, CSS ≤ 60 KiB. A single overshoot fails the build, so "optimise later" cannot quietly become "never".

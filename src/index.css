@@ -213,3 +213,20 @@ body.dark .wave-bar {
   background: rgba(100, 116, 139, 0.25);
   border-radius: 999px;
 }
+
+/* ---- Right-to-left (Arabic) -------------------------------------------------
+   Most of the shell is flex/grid with no physical left/right offsets, so it
+   mirrors itself once <html dir="rtl"> is set. Two things still need help:
+   negative tracking breaks the joins in Arabic script, and the custom cursor
+   layers assume a left edge. */
+html[dir='rtl'] .tracking-tight,
+html[dir='rtl'] .tracking-wide,
+html[dir='rtl'] .tracking-wider,
+html[dir='rtl'] .tracking-widest {
+  letter-spacing: 0;
+}
+
+html[dir='rtl'] body {
+  /* Arabic numerals and Latin fragments inside RTL copy stay upright. */
+  font-feature-settings: 'kern' 1;
+}

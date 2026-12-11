@@ -99,7 +99,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
 
   const handleSpeakerClick = () => {
     onPlayVoice(
-      `${pick(mod.title, mod.titleEn || mod.title, mod.titleEs)}${pick('。', '. ', '. ')}${pick(mod.text, mod.textEn || mod.text, mod.textEs)}`,
+      `${pick(mod.title, mod.titleEn || mod.title, mod.titleEs, mod.titleDe, mod.titleFr, mod.titleAr)}${pick('。', '. ', '. ', '. ', '. ', '. ')}${pick(mod.text, mod.textEn || mod.text, mod.textEs, mod.textDe, mod.textFr, mod.textAr)}`,
       `${currentPersona.id}-${moduleId}`
     );
   };
@@ -135,13 +135,13 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               ? 'text-slate-400 hover:text-slate-100 hover:bg-white/10'
               : 'text-slate-500 hover:text-slate-800 hover:bg-white/60'
           }`}
-          aria-label={pick('关闭弹窗', 'Close', 'Cerrar el diálogo')}
+          aria-label={pick('关闭弹窗', 'Close', 'Cerrar el diálogo', 'Dialog schließen', 'Fermer la boîte de dialogue', 'إغلاق النافذة')}
         >
           ✕
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-2.5 mb-3 pr-8">
+        <div className="flex items-center gap-2.5 mb-3 pe-8">
           <span id="modal-icon" className="text-xl">
             {emojiMap[moduleId]}
           </span>
@@ -151,17 +151,17 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 id="modal-title"
                 className={`text-lg font-bold tracking-tight ${isDark ? 'text-slate-100' : 'text-slate-800'}`}
               >
-                {pick(mod.title, mod.titleEn || mod.title, mod.titleEs)}
+                {pick(mod.title, mod.titleEn || mod.title, mod.titleEs, mod.titleDe, mod.titleFr, mod.titleAr)}
               </h2>
               <span
                 id="modal-persona-badge"
                 className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${currentPersona.badgeClass}`}
               >
-                {pick(currentPersona.name, currentPersona.nameEn || currentPersona.name, currentPersona.nameEs)}
+                {pick(currentPersona.name, currentPersona.nameEn || currentPersona.name, currentPersona.nameEs, currentPersona.nameDe, currentPersona.nameFr, currentPersona.nameAr)}
               </span>
             </div>
             <p id="modal-subtitle" className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-              {pick(mod.subtitle, mod.subtitleEn || mod.subtitle, mod.subtitleEs)}
+              {pick(mod.subtitle, mod.subtitleEn || mod.subtitle, mod.subtitleEs, mod.subtitleDe, mod.subtitleFr, mod.subtitleAr)}
             </p>
           </div>
         </div>
@@ -171,12 +171,12 @@ export const InfoModal: React.FC<InfoModalProps> = ({
         <div
           id="modal-body"
           ref={bodyRef}
-          className={`text-sm leading-relaxed space-y-2.5 pr-10 max-h-[46vh] sm:max-h-[52vh] overflow-y-auto ${
+          className={`text-sm leading-relaxed space-y-2.5 pe-10 max-h-[46vh] sm:max-h-[52vh] overflow-y-auto ${
             isDark ? 'text-slate-200' : 'text-slate-700'
           }`}
         >
           <p id="modal-text-main" className="whitespace-pre-line">
-            {pick(mod.text, mod.textEn || mod.text, mod.textEs)}
+            {pick(mod.text, mod.textEn || mod.text, mod.textEs, mod.textDe, mod.textFr, mod.textAr)}
           </p>
 
           {/* Project Cards (projects module only) */}
@@ -185,7 +185,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               {mod.projectList.map((proj, idx) => (
                 <div
                   key={idx}
-                  className={`rounded-xl p-3.5 border-l-4 shadow-xs ${
+                  className={`rounded-xl p-3.5 border-s-4 shadow-xs ${
                     isDark ? 'bg-slate-800/60 border-slate-700' : 'bg-white/70 border-slate-200'
                   }`}
                   style={{ borderLeftColor: proj.accent || '#5ba8ff' }}
@@ -193,25 +193,25 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h3 className={`text-sm font-bold ${isDark ? 'text-slate-100' : 'text-slate-800'}`}>
-                        {pick(proj.name, proj.nameEn || proj.name, proj.nameEs)}
+                        {pick(proj.name, proj.nameEn || proj.name, proj.nameEs, proj.nameDe, proj.nameFr, proj.nameAr)}
                       </h3>
                       <p className="text-[11px] font-medium mt-0.5" style={{ color: proj.accent || '#5ba8ff' }}>
-                        {pick(proj.tagline, proj.taglineEn || proj.tagline, proj.taglineEs)}
+                        {pick(proj.tagline, proj.taglineEn || proj.tagline, proj.taglineEs, proj.taglineDe, proj.taglineFr, proj.taglineAr)}
                       </p>
                     </div>
                   </div>
                   <p className={`text-xs mt-2 leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-                    {pick(proj.desc, proj.descEn || proj.desc, proj.descEs)}
+                    {pick(proj.desc, proj.descEn || proj.desc, proj.descEs, proj.descDe, proj.descFr, proj.descAr)}
                   </p>
                   <div className="flex flex-wrap gap-1 mt-2">
-                    {(pickList(proj.tech, proj.techEn, proj.techEs)).map((t, i) => (
+                    {(pickList(proj.tech, proj.techEn, proj.techEs, proj.techDe, proj.techFr, proj.techAr)).map((t, i) => (
                       <span key={i} className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
                         isDark ? 'bg-slate-700/80 text-slate-300' : 'bg-slate-100 text-slate-600'
                       }`}>{t}</span>
                     ))}
                   </div>
                   <ul className="mt-2 space-y-0.5">
-                    {(pickList(proj.highlights, proj.highlightsEn, proj.highlightsEs)).map((h, i) => (
+                    {(pickList(proj.highlights, proj.highlightsEn, proj.highlightsEs, proj.highlightsDe, proj.highlightsFr, proj.highlightsAr)).map((h, i) => (
                       <li key={i} className={`text-[11px] flex gap-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                         <span style={{ color: proj.accent || '#5ba8ff' }}>▸</span>
                         <span>{h}</span>
@@ -223,21 +223,21 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                       <a href={proj.demoUrl} target="_blank" rel="noopener noreferrer"
                         className="px-2.5 py-1 rounded-lg text-[11px] font-medium text-white transition hover:opacity-90 cursor-pointer"
                         style={{ background: proj.accent || '#5ba8ff' }}>
-                        🔗 {pick('在线 Demo', 'Live Demo', 'Demo en vivo')}
+                        🔗 {pick('在线 Demo', 'Live Demo', 'Demo en vivo', 'Live-Demo', 'Démo en ligne', 'عرض حي')}
                       </a>
                     )}
                     {proj.demoUrl2 && (
                       <a href={proj.demoUrl2} target="_blank" rel="noopener noreferrer"
                         className="px-2.5 py-1 rounded-lg text-[11px] font-medium text-white transition hover:opacity-90 cursor-pointer"
                         style={{ background: proj.accent || '#5ba8ff', opacity: 0.85 }}>
-                        🔬 {pick('研究 Demo', 'Research Demo', 'Demo de investigación')}
+                        🔬 {pick('研究 Demo', 'Research Demo', 'Demo de investigación', 'Forschungs-Demo', 'Démo de recherche', 'عرض بحثي')}
                       </a>
                     )}
                     <a href={proj.repoUrl} target="_blank" rel="noopener noreferrer"
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
                         isDark ? 'bg-slate-700 text-slate-200 hover:bg-slate-600' : 'bg-slate-800 text-white hover:bg-slate-700'
                       }`}>
-                      🐙 {pick('源码', 'Source', 'Código fuente')}
+                      🐙 {pick('源码', 'Source', 'Código fuente', 'Quellcode', 'Code source', 'الشيفرة')}
                     </a>
                     {(proj.papers || []).map((paper, pi) => (
                       <a
@@ -252,7 +252,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                             : 'bg-amber-50 text-amber-700 border border-amber-200 hover:border-amber-300'
                         }`}
                       >
-                        📄 {pick('预印本', 'Preprint', 'Preprint')}
+                        📄 {pick('预印本', 'Preprint', 'Preprint', 'Preprint', 'Preprint', 'مسودة بحثية')}
                         {proj.papers && proj.papers.length > 1 ? ` ${pi + 1}` : ''}
                       </a>
                     ))}
@@ -267,7 +267,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                           : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      📄 {pick('详情页', 'Project page', 'Página del proyecto')}
+                      📄 {pick('详情页', 'Project page', 'Página del proyecto', 'Projektseite', 'Page du projet', 'صفحة المشروع')}
                     </a>
                   </div>
                 </div>
@@ -275,13 +275,13 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               {mod.otherRepos && mod.otherRepos.length > 0 && (
                 <div className={`rounded-xl p-3 mt-1 ${isDark ? 'bg-slate-800/40' : 'bg-slate-50/80'}`}>
                   <p className={`text-[11px] font-semibold mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                    {pick('📦 其他仓库…', '📦 Other repositories…', '📦 Otros repositorios…')}
+                    {pick('📦 其他仓库…', '📦 Other repositories…', '📦 Otros repositorios…', '📦 Weitere Repositories…', '📦 Autres dépôts…', '📦 مستودعات أخرى…')}
                   </p>
                   <div className="flex flex-wrap gap-x-3 gap-y-1">
                     {mod.otherRepos.map((r, i) => (
                       <a key={i} href={r.url} target="_blank" rel="noopener noreferrer"
                         className={`text-[11px] underline-offset-2 hover:underline cursor-pointer ${isDark ? 'text-slate-400 hover:text-sky-300' : 'text-slate-500 hover:text-sky-600'}`}>
-                        {pick(r.name, r.name, r.nameEs)}
+                        {pick(r.name, r.name, r.nameEs, r.nameDe, r.nameFr, r.nameAr)}
                       </a>
                     ))}
                   </div>
@@ -293,7 +293,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
           {/* Tags */}
           {mod.tags && mod.tags.length > 0 && (
             <div id="modal-tags" className="flex flex-wrap gap-1.5 pt-1">
-              {(pickList(mod.tags, mod.tagsEn, mod.tagsEs)).map((tag, idx) => (
+              {(pickList(mod.tags, mod.tagsEn, mod.tagsEs, mod.tagsDe, mod.tagsFr, mod.tagsAr)).map((tag, idx) => (
                 <span
                   key={idx}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium border shadow-2xs ${
@@ -328,7 +328,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                       : 'bg-slate-800/90 hover:bg-slate-900 text-white'
                   }`}
                 >
-                  {pick(lnk.label, lnk.labelEn || lnk.label, lnk.labelEs)}
+                  {pick(lnk.label, lnk.labelEn || lnk.label, lnk.labelEs, lnk.labelDe, lnk.labelFr, lnk.labelAr)}
                 </button>
               ))}
             </div>
@@ -347,7 +347,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 isDark ? 'text-sky-300/90' : 'text-sky-600/90'
               }`}
             >
-              {pick('↓ 下滑查看全部内容', '↓ Scroll for the rest', '↓ Desplázate para ver el resto')}
+              {pick('↓ 下滑查看全部内容', '↓ Scroll for the rest', '↓ Desplázate para ver el resto', '↓ Für den Rest scrollen', '↓ Faites défiler pour la suite', '↓ مرّر لعرض بقية المحتوى')}
             </span>
           </div>
         )}
@@ -372,8 +372,8 @@ export const InfoModal: React.FC<InfoModalProps> = ({
             />
             <span id="voice-status-text">
               {isSpeaking
-                ? pick('正在为你语音朗读卡片介绍...', 'Reading this card aloud...', 'Leyendo esta tarjeta en voz alta...')
-                : pick('点击右侧喇叭收听语音介绍', 'Click the speaker to listen', 'Haz clic en el altavoz para escuchar')}
+                ? pick('正在为你语音朗读卡片介绍...', 'Reading this card aloud...', 'Leyendo esta tarjeta en voz alta...', 'Karte wird vorgelesen...', 'Lecture de la carte en cours...', 'جارٍ قراءة البطاقة بصوت عالٍ...')
+                : pick('点击右侧喇叭收听语音介绍', 'Click the speaker to listen', 'Haz clic en el altavoz para escuchar', 'Lautsprecher rechts antippen zum Anhören', 'Cliquez sur le haut-parleur pour écouter', 'انقر على السماعة للاستماع')}
             </span>
           </div>
 
@@ -386,7 +386,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 ? 'bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200'
                 : 'bg-white/85 hover:bg-white border border-white text-slate-700'
             } ${isSpeaking ? 'ring-2 ring-sky-400 bg-sky-500/20' : ''}`}
-            title={pick('播放语音介绍 / 朗读', 'Play voice intro', 'Reproducir la introducción de voz')}
+            title={pick('播放语音介绍 / 朗读', 'Play voice intro', 'Reproducir la introducción de voz', 'Sprachintro abspielen / vorlesen', 'Lire l’introduction vocale', 'تشغيل المقدمة الصوتية')}
           >
             <svg
               id="speaker-svg"

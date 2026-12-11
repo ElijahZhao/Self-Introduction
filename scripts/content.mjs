@@ -40,9 +40,13 @@ export const validateContent = (doc) => {
     } else {
       seen.add(project.slug);
     }
-    for (const field of ['name', 'nameEs', 'tagline', 'taglineEs', 'desc', 'descEs', 'repoUrl']) {
-      if (typeof project?.[field] !== 'string' || project[field].trim() === '') {
-        problems.push(`${at}: ${field} is required`);
+    const TEXT_FIELDS = ['name', 'tagline', 'desc', 'repoUrl'];
+    for (const lang of ['', 'Es', 'De', 'Fr', 'Ar']) {
+      for (const base of TEXT_FIELDS) {
+        const field = base === 'repoUrl' ? base : `${base}${lang}`;
+        if (typeof project?.[field] !== 'string' || project[field].trim() === '') {
+          problems.push(`${at}: ${field} is required`);
+        }
       }
     }
     if (typeof project?.repoUrl === 'string' && !URL.test(project.repoUrl)) {
@@ -65,9 +69,13 @@ export const validateContent = (doc) => {
         });
       }
     }
-    for (const field of ['tech', 'techEs', 'highlights', 'highlightsEs']) {
-      if (!Array.isArray(project?.[field]) || project[field].length === 0) {
-        problems.push(`${at}: ${field} must be a non-empty array`);
+    const LIST_FIELDS = ['tech', 'highlights'];
+    for (const lang of ['', 'Es', 'De', 'Fr', 'Ar']) {
+      for (const base of LIST_FIELDS) {
+        const field = `${base}${lang}`;
+        if (!Array.isArray(project?.[field]) || project[field].length === 0) {
+          problems.push(`${at}: ${field} must be a non-empty array`);
+        }
       }
     }
   });

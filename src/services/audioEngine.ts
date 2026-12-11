@@ -145,7 +145,7 @@ class AudioEngineService {
     textToRead: string,
     voiceKey?: string,
     onFallbackError?: (msg: string) => void,
-    speechLang: 'zh' | 'en' | 'es' = 'zh'
+    speechLang: 'zh' | 'en' | 'es' | 'de' | 'fr' | 'ar' = 'zh'
   ): void {
     this.playSFX('tap');
     if (this.isSpeaking) {
@@ -186,12 +186,20 @@ class AudioEngineService {
   private speakViaSynthesis(
     textToRead: string,
     onFallbackError?: (msg: string) => void,
-    speechLang: 'zh' | 'en' | 'es' = 'zh'
+    speechLang: 'zh' | 'en' | 'es' | 'de' | 'fr' | 'ar' = 'zh'
   ): void {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(textToRead);
-      const languageTag = speechLang === 'es' ? 'es-ES' : speechLang === 'en' ? 'en-US' : 'zh-CN';
+      const LANGUAGE_TAGS: Record<typeof speechLang, string> = {
+        zh: 'zh-CN',
+        en: 'en-US',
+        es: 'es-ES',
+        de: 'de-DE',
+        fr: 'fr-FR',
+        ar: 'ar-SA',
+      };
+      const languageTag = LANGUAGE_TAGS[speechLang];
       utter.lang = languageTag;
       utter.rate = 1.02;
       utter.pitch = 1.08;
@@ -210,13 +218,15 @@ class AudioEngineService {
       window.speechSynthesis.speak(utter);
     } else {
       if (onFallbackError) {
-        onFallbackError(
-          speechLang === 'es'
-            ? 'Este navegador no es compatible con la síntesis de voz; puedes subir una grabación de voz desde la esquina superior derecha.'
-            : speechLang === 'en'
-            ? 'Speech synthesis is unavailable in this browser; you can upload a recorded voice file from the top-right corner.'
-            : '当前浏览器环境暂不支持语音合成，可在右上角上传真人录音文件'
-        );
+        const FALLBACK: Record<typeof speechLang, string> = {
+          zh: '当前浏览器环境暂不支持语音合成，可在右上角上传真人录音文件',
+          en: 'Speech synthesis is unavailable in this browser; you can upload a recorded voice file from the top-right corner.',
+          es: 'Este navegador no es compatible con la síntesis de voz; puedes subir una grabación de voz desde la esquina superior derecha.',
+          de: 'Sprachsynthese ist in diesem Browser nicht verfügbar; du kannst oben rechts eine Sprachaufnahme hochladen.',
+          fr: 'La synthèse vocale n’est pas disponible dans ce navigateur ; vous pouvez importer un enregistrement vocal en haut à droite.',
+          ar: 'تركيب الكلام غير متاح في هذا المتصفح؛ يمكنك رفع تسجيل صوتي من الزاوية العلوية.',
+        };
+        onFallbackError(FALLBACK[speechLang]);
       }
     }
   }

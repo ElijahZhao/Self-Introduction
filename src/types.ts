@@ -6,6 +6,9 @@ export interface ActionLink {
   label: string;
   labelEn?: string;
   labelEs?: string;
+  labelDe?: string;
+  labelFr?: string;
+  labelAr?: string;
   actionPersona?: PersonaId;
   copyText?: string;
 }
@@ -16,18 +19,33 @@ export interface ProjectItem {
   name: string;
   nameEn?: string;
   nameEs?: string;
+  nameDe?: string;
+  nameFr?: string;
+  nameAr?: string;
   tagline: string;
   taglineEn?: string;
   taglineEs?: string;
+  taglineDe?: string;
+  taglineFr?: string;
+  taglineAr?: string;
   desc: string;
   descEn?: string;
   descEs?: string;
+  descDe?: string;
+  descFr?: string;
+  descAr?: string;
   tech: string[];
   techEn?: string[];
   techEs?: string[];
+  techDe?: string[];
+  techFr?: string[];
+  techAr?: string[];
   highlights: string[];
   highlightsEn?: string[];
   highlightsEs?: string[];
+  highlightsDe?: string[];
+  highlightsFr?: string[];
+  highlightsAr?: string[];
   demoUrl?: string;
   demoUrl2?: string;
   papers?: { title: string; url: string }[];
@@ -38,6 +56,9 @@ export interface ProjectItem {
 export interface OtherRepo {
   name: string;
   nameEs?: string;
+  nameDe?: string;
+  nameFr?: string;
+  nameAr?: string;
   url: string;
 }
 
@@ -45,15 +66,27 @@ export interface ModuleData {
   title: string;
   titleEn?: string;
   titleEs?: string;
+  titleDe?: string;
+  titleFr?: string;
+  titleAr?: string;
   subtitle: string;
   subtitleEn?: string;
   subtitleEs?: string;
+  subtitleDe?: string;
+  subtitleFr?: string;
+  subtitleAr?: string;
   text: string;
   textEn?: string;
   textEs?: string;
+  textDe?: string;
+  textFr?: string;
+  textAr?: string;
   tags: string[];
   tagsEn?: string[];
   tagsEs?: string[];
+  tagsDe?: string[];
+  tagsFr?: string[];
+  tagsAr?: string[];
   links: ActionLink[];
   projectList?: ProjectItem[];
   otherRepos?: OtherRepo[];
@@ -77,6 +110,9 @@ export interface PersonaConfig {
   name: string;
   nameEn?: string;
   nameEs?: string;
+  nameDe?: string;
+  nameFr?: string;
+  nameAr?: string;
   emoji: string;
   badgeClass: string;
   accentHex: string;
@@ -88,6 +124,9 @@ export interface PersonaConfig {
   desc: string;
   descEn?: string;
   descEs?: string;
+  descDe?: string;
+  descFr?: string;
+  descAr?: string;
   outfit: OutfitConfig;
   modules: Record<OrbitModuleId, ModuleData>;
 }
@@ -132,11 +171,17 @@ export interface ModelPreset {
   name: string;
   nameEn?: string;
   nameEs?: string;
+  nameDe?: string;
+  nameFr?: string;
+  nameAr?: string;
   source: string;
   path: string;
   desc: string;
   descEn?: string;
   descEs?: string;
+  descDe?: string;
+  descFr?: string;
+  descAr?: string;
   emoji: string;
   hasAnimations?: boolean;
 }

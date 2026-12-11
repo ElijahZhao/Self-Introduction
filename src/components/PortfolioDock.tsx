@@ -98,10 +98,10 @@ export const PortfolioDock: React.FC<PortfolioDockProps> = ({
                     ? 'text-slate-400 hover:bg-white/10 hover:text-white border border-transparent'
                     : 'text-slate-500 hover:bg-white/70 hover:text-slate-900 border border-transparent'
                 }`}
-                title={pick(`${model.name} · ${model.desc}`, `${model.nameEn || model.name} · ${model.descEn || model.desc}`, `${model.nameEs || model.nameEn || model.name} · ${model.descEs || model.descEn || model.desc}`)}
+                title={pick(`${model.name} · ${model.desc}`, `${model.nameEn || model.name} · ${model.descEn || model.desc}`, `${model.nameEs || model.nameEn || model.name} · ${model.descEs || model.descEn || model.desc}`, `${model.nameDe || model.nameEn || model.name} · ${model.descDe || model.descEn || model.desc}`, `${model.nameFr || model.nameEn || model.name} · ${model.descFr || model.descEn || model.desc}`, `${model.nameAr || model.nameEn || model.name} · ${model.descAr || model.descEn || model.desc}`)}
               >
                 <span className="text-sm">{model.emoji}</span>
-                <span className="hidden min-[480px]:inline text-[11px]">{pick(model.name.replace(/版$/, ''), model.nameEn || model.name, model.nameEs)}</span>
+                <span className="hidden min-[480px]:inline text-[11px]">{pick(model.name.replace(/版$/, ''), model.nameEn || model.name, model.nameEs, model.nameDe, model.nameFr, model.nameAr)}</span>
               </button>
             );
           })}

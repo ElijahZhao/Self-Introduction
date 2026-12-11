@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 /**
- * Build static, JS-free detail pages for every project in three languages:
+ * Build static, JS-free detail pages for every project in six languages:
  *
- *   dist/work/<slug>.html          (Chinese, with English summary)
+ *   dist/work/<slug>.html          (Chinese, with English + Spanish summary)
  *   dist/work/en/<slug>.html       (English)
  *   dist/work/es/<slug>.html       (Spanish)
+ *   dist/work/de/<slug>.html       (German)
+ *   dist/work/fr/<slug>.html       (French)
+ *   dist/work/ar/<slug>.html       (Arabic, right-to-left)
  *
  * Why this exists: the stage is a canvas app, so a crawler (or a link preview,
  * or someone with JS off) sees no project content at all. These pages are plain
@@ -140,6 +143,106 @@ const LOCALES = {
     summary: (p) => p.descEn || p.desc,
     summaryList: (p) => p.highlightsEn || [],
   },
+  de: {
+    key: 'de',
+    dir: 'de',
+    htmlLang: 'de',
+    ogLocale: 'de_DE',
+    label: 'Deutsch',
+    aria: 'Sprachen',
+    kicker: 'Werkarchiv · Elijah Zhao',
+    back: '← Zurück zum 3D-Portfolio',
+    backHref: '../../?lang=de',
+    favicon: '../../favicon.svg',
+    intro: 'Überblick',
+    tech: 'Tech-Stack',
+    highlights: 'Kernergebnisse',
+    papers: 'Preprints',
+    liveDemo: 'Live-Demo',
+    researchDemo: 'Forschungs-Demo',
+    source: 'Quellcode',
+    preprint: 'Preprint',
+    enSummary: 'English summary',
+    esSummary: 'Resumen en español',
+    footer: 'Diese Seite ist eine statische Zusammenfassung. Zurück zum',
+    footerStage: '3D-Orbit-Portfolio',
+    updated: 'Aktualisiert',
+    name: (p) => p.nameDe || p.nameEn || p.name,
+    tagline: (p) => p.taglineDe || p.taglineEn || p.tagline,
+    desc: (p) => p.descDe || p.descEn || p.desc,
+    techList: (p) => p.techDe || p.techEn || p.tech,
+    highlightsList: (p) => p.highlightsDe || p.highlightsEn || p.highlights,
+    alternateName: (p) => p.nameEn || p.name,
+    summary: (p) => p.descEn || p.desc,
+    summaryList: (p) => p.highlightsEn || [],
+  },
+  fr: {
+    key: 'fr',
+    dir: 'fr',
+    htmlLang: 'fr',
+    ogLocale: 'fr_FR',
+    label: 'Français',
+    aria: 'Langues',
+    kicker: 'Archive des projets · Elijah Zhao',
+    back: '← Retour au portfolio 3D',
+    backHref: '../../?lang=fr',
+    favicon: '../../favicon.svg',
+    intro: 'Aperçu',
+    tech: 'Stack technique',
+    highlights: 'Résultats clés',
+    papers: 'Preprints',
+    liveDemo: 'Démo en ligne',
+    researchDemo: 'Démo de recherche',
+    source: 'Code source',
+    preprint: 'Preprint',
+    enSummary: 'English summary',
+    esSummary: 'Resumen en español',
+    footer: 'Cette page est un résumé statique. Retour au',
+    footerStage: 'portfolio orbital 3D',
+    updated: 'Mis à jour',
+    name: (p) => p.nameFr || p.nameEn || p.name,
+    tagline: (p) => p.taglineFr || p.taglineEn || p.tagline,
+    desc: (p) => p.descFr || p.descEn || p.desc,
+    techList: (p) => p.techFr || p.techEn || p.tech,
+    highlightsList: (p) => p.highlightsFr || p.highlightsEn || p.highlights,
+    alternateName: (p) => p.nameEn || p.name,
+    summary: (p) => p.descEn || p.desc,
+    summaryList: (p) => p.highlightsEn || [],
+  },
+  ar: {
+    key: 'ar',
+    dir: 'ar',
+    htmlLang: 'ar',
+    rtl: true,
+    ogLocale: 'ar_AR',
+    label: 'العربية',
+    aria: 'اللغات',
+    kicker: 'أرشيف الأعمال · Elijah Zhao',
+    back: '→ العودة إلى المعرض ثلاثي الأبعاد',
+    backHref: '../../?lang=ar',
+    favicon: '../../favicon.svg',
+    intro: 'نظرة عامة',
+    tech: 'التقنيات',
+    highlights: 'النتائج الرئيسية',
+    papers: 'المسودات البحثية',
+    liveDemo: 'عرض حي',
+    researchDemo: 'عرض بحثي',
+    source: 'الشيفرة المصدرية',
+    preprint: 'مسودة بحثية',
+    enSummary: 'English summary',
+    esSummary: 'Resumen en español',
+    footer: 'هذه الصفحة ملخص ثابت. عُد إلى',
+    footerStage: 'المعرض المداري ثلاثي الأبعاد',
+    updated: 'آخر تحديث',
+    name: (p) => p.nameAr || p.nameEn || p.name,
+    tagline: (p) => p.taglineAr || p.taglineEn || p.tagline,
+    desc: (p) => p.descAr || p.descEn || p.desc,
+    techList: (p) => p.techAr || p.techEn || p.tech,
+    highlightsList: (p) => p.highlightsAr || p.highlightsEn || p.highlights,
+    alternateName: (p) => p.nameEn || p.name,
+    summary: (p) => p.descEn || p.desc,
+    summaryList: (p) => p.highlightsEn || [],
+  },
 };
 
 const PAGE_LOCALES = Object.values(LOCALES);
@@ -230,21 +333,25 @@ const page = (project, locale) => {
     dateModified: updatedAt,
   };
 
-  const extraSummary = locale.key === 'zh'
-    ? `<section class="en" lang="en">
+  const enSummaryBlock = `<section class="en" lang="en">
     <h2>${locale.enSummary}</h2>
     <p>${escape(project.descEn || project.desc)}</p>
     ${enHighlights ? `<ul class="facts" style="margin-top:14px">${enHighlights}</ul>` : ''}
-  </section>
-  <section class="en" lang="es">
+  </section>`;
+  const esSummaryBlock = `<section class="en" lang="es">
     <h2>${locale.esSummary}</h2>
     <p>${escape(project.descEs || project.descEn || project.desc)}</p>
     ${esHighlights ? `<ul class="facts" style="margin-top:14px">${esHighlights}</ul>` : ''}
-  </section>`
-    : '';
+  </section>`;
+  // The Chinese default page carries both fallbacks; every localized page
+  // carries one English block so a crawler always gets a Latin-script summary.
+  const extraSummary =
+    locale.key === 'zh' ? enSummaryBlock + '\n  ' + esSummaryBlock
+    : locale.key === 'en' ? esSummaryBlock
+    : enSummaryBlock;
 
   return `<!doctype html>
-<html lang="${locale.htmlLang}">
+<html lang="${locale.htmlLang}" dir="${locale.rtl ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -299,6 +406,10 @@ ${alternateLinks}
   .en { margin-top: 34px; padding-top: 18px; border-top: 1px dashed var(--line); }
   footer { margin-top: 34px; font-size: 12px; line-height: 1.7; color: var(--muted); }
   footer a { color: var(--accent); }
+  /* Arabic is cursive: letter-spacing breaks the joins between letters, and
+     uppercase has no meaning. Flip the bullet and keep spacing at zero. */
+  [dir="rtl"] .kicker, [dir="rtl"] h2 { letter-spacing: 0; text-transform: none; }
+  [dir="rtl"] .facts li::before { content: '◂'; }
 </style>
 </head>
 <body>
@@ -359,5 +470,5 @@ writeFileSync(
 );
 
 console.log(
-  `work pages: ${projects.length * PAGE_LOCALES.length} generated (zh/en/es) → dist/work/, sitemap updated.`
+  `work pages: ${projects.length * PAGE_LOCALES.length} generated (zh/en/es/de/fr/ar) → dist/work/, sitemap updated.`
 );

@@ -64,9 +64,13 @@ test.describe('preferences', () => {
     await expect(page.locator('body')).toHaveClass(/dark/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
 
+    // Languages live in a dropdown now that there are six of them.
+    await page.locator('#btn-lang-menu').click();
     await page.locator('#btn-lang-en').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
 
+    await page.locator('#btn-lang-menu').click();
     await page.locator('#btn-lang-es').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   });
@@ -77,7 +81,10 @@ test.describe('language routing', () => {
     await page.goto('/?lang=es', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 
-    await page.locator('#btn-lang-en').evaluate((el) => (el as HTMLButtonElement).click());
+    await page.locator('#btn-lang-menu').evaluate((el) => (el as HTMLButtonElement).click());
+    await page
+      .locator('#btn-lang-en')
+      .evaluate((el) => (el as HTMLButtonElement).click());
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect.poll(() => page.url()).toContain('lang=en');
 
@@ -96,6 +103,31 @@ test.describe('localized static pages', () => {
     await expect(page.locator('nav.langs a[aria-current="page"]')).toHaveText('Español');
   });
 
+  test('German and French project pages render their own copy', async ({ page }) => {
+    await page.goto('/work/de/cinerec.html');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('.tagline')).toContainText('Multimodale Filmempfehlung');
+    await expect(page.locator('.back')).toHaveAttribute('href', '../../?lang=de');
+
+    await page.goto('/work/fr/pixelforge.html');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await expect(page.locator('.tagline')).toContainText('Super-résolution');
+    await expect(page.locator('nav.langs a[aria-current="page"]')).toHaveText('Français');
+  });
+
+  test('Arabic project page is right-to-left and keeps six alternates', async ({ page }) => {
+    await page.goto('/work/ar/aerorec.html');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('.tagline')).toContainText('وسيط توصية للسفر');
+    await expect(page.locator('.back')).toHaveAttribute('href', '../../?lang=ar');
+    await expect(page.locator('link[rel="alternate"][hreflang="de"]')).toHaveAttribute(
+      'href',
+      /work\/de\/aerorec\.html$/
+    );
+  });
+
   test('English project page is English and has a Spanish alternate', async ({ page }) => {
     await page.goto('/work/en/aerorec.html');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -103,6 +135,10 @@ test.describe('localized static pages', () => {
     await expect(page.locator('link[rel="alternate"][hreflang="es"]')).toHaveAttribute(
       'href',
       /work\/es\/aerorec\.html$/
+    );
+    await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveAttribute(
+      'href',
+      /work\/ar\/aerorec\.html$/
     );
   });
 });

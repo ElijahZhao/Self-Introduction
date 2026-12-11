@@ -1,15 +1,27 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "projects": [
     {
       "slug": "self-introduction",
       "name": "Self-Introduction",
       "nameEn": "Self-Introduction",
+      "nameEs": "Self-Introduction",
+      "nameDe": "Self-Introduction",
+      "nameFr": "Self-Introduction",
+      "nameAr": "Self-Introduction",
       "tagline": "3D 互动个人展台（本站）",
       "taglineEn": "Interactive 3D Portfolio (this site)",
+      "taglineEs": "Portafolio personal 3D interactivo (este sitio)",
+      "taglineDe": "Interaktives 3D-Portfolio (diese Seite)",
+      "taglineFr": "Portfolio personnel 3D interactif (ce site)",
+      "taglineAr": "معرض شخصي ثلاثي الأبعاد تفاعلي (هذا الموقع)",
       "desc": "以「星轨展台」为灵感的沉浸式 3D 个人主页，5 个可切换角色、环绕物交互、流体光标、无人机粒子文字、中英西三语与全屏模式。",
       "descEn": "An immersive 3D portfolio inspired by orbit showcases — 5 switchable characters, orbiting interactives, fluid cursor, drone particle text, trilingual UI and fullscreen mode.",
+      "descEs": "Un portafolio 3D inmersivo inspirado en una galería orbital: 5 personajes intercambiables, objetos interactivos en órbita, cursor fluido, texto de partículas con drones, interfaz trilingüe y modo de pantalla completa.",
+      "descDe": "Ein immersives 3D-Portfolio im Stil einer Orbit-Galerie: 5 wechselbare Figuren, interaktive Orbit-Objekte, Fluid-Cursor, Drohnen-Partikeltext, mehrsprachige Oberfläche und Vollbildmodus.",
+      "descFr": "Un portfolio 3D immersif inspiré d’une galerie orbitale : 5 personnages interchangeables, objets orbitaux interactifs, curseur fluide, texte en particules de drones, interface multilingue et mode plein écran.",
+      "descAr": "معرض ثلاثي الأبعاد غامر مستوحى من صالة مدارية: 5 شخصيات قابلة للتبديل، وعناصر مدارية تفاعلية، ومؤشر سائل، ونص جزيئي بطائرات مسيّرة، وواجهة متعددة اللغات، ووضع ملء الشاشة.",
       "tech": [
         "React 18",
         "TypeScript",
@@ -19,6 +31,38 @@
         "Vite"
       ],
       "techEn": [
+        "React 18",
+        "TypeScript",
+        "Three.js",
+        "Web Audio",
+        "GSAP",
+        "Vite"
+      ],
+      "techEs": [
+        "React 18",
+        "TypeScript",
+        "Three.js",
+        "Web Audio",
+        "GSAP",
+        "Vite"
+      ],
+      "techDe": [
+        "React 18",
+        "TypeScript",
+        "Three.js",
+        "Web Audio",
+        "GSAP",
+        "Vite"
+      ],
+      "techFr": [
+        "React 18",
+        "TypeScript",
+        "Three.js",
+        "Web Audio",
+        "GSAP",
+        "Vite"
+      ],
+      "techAr": [
         "React 18",
         "TypeScript",
         "Three.js",
@@ -38,34 +82,53 @@
         "OrbitControls drag-to-orbit",
         "Zero-cost GitHub Pages deploy"
       ],
-      "repoUrl": "https://github.com/ElijahZhao/Self-Introduction",
-      "accent": "#5ba8ff",
-      "nameEs": "Self-Introduction",
-      "taglineEs": "Portafolio personal 3D interactivo (este sitio)",
-      "descEs": "Un portafolio 3D inmersivo inspirado en una galería orbital: 5 personajes intercambiables, objetos interactivos en órbita, cursor fluido, texto de partículas con drones, interfaz trilingüe y modo de pantalla completa.",
-      "techEs": [
-        "React 18",
-        "TypeScript",
-        "Three.js",
-        "Web Audio",
-        "GSAP",
-        "Vite"
-      ],
       "highlightsEs": [
         "5 animaciones de entrada aleatorias para los personajes",
         "Precarga de modelos + calentamiento de GPU",
         "OrbitControls para arrastrar y orbitar",
         "Despliegue gratuito en GitHub Pages"
-      ]
+      ],
+      "highlightsDe": [
+        "5 zufällige Auftrittsanimationen",
+        "Modell-Preload + GPU-Warmup",
+        "OrbitControls zum Ziehen und Orbitieren",
+        "Kostenloses Deployment auf GitHub Pages"
+      ],
+      "highlightsFr": [
+        "5 animations d’entrée aléatoires",
+        "Préchargement des modèles + préchauffage GPU",
+        "OrbitControls pour glisser et orbiter",
+        "Déploiement gratuit sur GitHub Pages"
+      ],
+      "highlightsAr": [
+        "5 حركات دخول عشوائية للشخصيات",
+        "تحميل مسبق للنماذج + تهيئة GPU",
+        "OrbitControls للسحب والدوران",
+        "نشر مجاني على GitHub Pages"
+      ],
+      "repoUrl": "https://github.com/ElijahZhao/Self-Introduction",
+      "accent": "#5ba8ff"
     },
     {
       "slug": "cinerec",
       "name": "CineRec",
       "nameEn": "CineRec",
+      "nameEs": "CineRec",
+      "nameDe": "CineRec",
+      "nameFr": "CineRec",
+      "nameAr": "CineRec",
       "tagline": "多模态电影推荐系统",
       "taglineEn": "Multi-Modal Movie Recommendation",
+      "taglineEs": "Recomendación de películas multimodal",
+      "taglineDe": "Multimodale Filmempfehlung",
+      "taglineFr": "Recommandation de films multimodale",
+      "taglineAr": "توصية أفلام متعددة الوسائط",
       "desc": "8 个推荐模型在 MovieLens 100K 与 Amazon Video_Games 上按统一协议对比；内容塔融合 Sentence-BERT 文本、ResNet-50 图像与题材特征，并做模态消融与冷启动实验。",
       "descEn": "Eight recommenders compared under one protocol on MovieLens 100K and Amazon Video_Games; a content tower fuses Sentence-BERT text, ResNet-50 image and genre features, with modality ablation and cold-start experiments.",
+      "descEs": "Ocho sistemas de recomendación comparados bajo un mismo protocolo en MovieLens 100K y Amazon Video_Games; una torre de contenido fusiona texto Sentence-BERT, imágenes ResNet-50 y características de género, con ablación de modalidades y experimentos de arranque en frío.",
+      "descDe": "Acht Empfehlungssysteme unter einem Protokoll auf MovieLens 100K und Amazon Video_Games verglichen; ein Content-Tower fusioniert Sentence-BERT-Text, ResNet-50-Bilder und Genre-Merkmale, mit Modalitäts-Ablation und Cold-Start-Experimenten.",
+      "descFr": "Huit systèmes de recommandation comparés sous un même protocole sur MovieLens 100K et Amazon Video_Games ; une tour de contenu fusionne texte Sentence-BERT, images ResNet-50 et genres, avec ablation de modalités et expériences de démarrage à froid.",
+      "descAr": "ثمانية أنظمة توصية تُقارن وفق بروتوكول واحد على MovieLens 100K وAmazon Video_Games؛ ويدمج برج المحتوى نص Sentence-BERT وصور ResNet-50 وسمات النوع، مع استئصال الوسائط وتجارب البداية الباردة.",
       "tech": [
         "Python 3.10",
         "PyTorch 2.13",
@@ -74,6 +137,34 @@
         "Streamlit"
       ],
       "techEn": [
+        "Python 3.10",
+        "PyTorch 2.13",
+        "FastAPI",
+        "SQLite",
+        "Streamlit"
+      ],
+      "techEs": [
+        "Python 3.10",
+        "PyTorch 2.13",
+        "FastAPI",
+        "SQLite",
+        "Streamlit"
+      ],
+      "techDe": [
+        "Python 3.10",
+        "PyTorch 2.13",
+        "FastAPI",
+        "SQLite",
+        "Streamlit"
+      ],
+      "techFr": [
+        "Python 3.10",
+        "PyTorch 2.13",
+        "FastAPI",
+        "SQLite",
+        "Streamlit"
+      ],
+      "techAr": [
         "Python 3.10",
         "PyTorch 2.13",
         "FastAPI",
@@ -94,6 +185,34 @@
         "Modality ablation + cold-start to isolate the real contribution of content",
         "FastAPI + Streamlit demos, with preprint"
       ],
+      "highlightsEs": [
+        "8 modelos / 2 datasets bajo un protocolo: HR, NDCG, Recall + múltiples semillas",
+        "MultiModalNCF HR@10 0.3650 / NDCG@10 0.0859",
+        "Torre de contenido Sentence-BERT + ResNet-50 + géneros",
+        "Ablación de modalidades + arranque en frío para aislar la contribución real del contenido",
+        "Demos FastAPI + Streamlit, con preprint"
+      ],
+      "highlightsDe": [
+        "8 Modelle / 2 Datensätze unter einem Protokoll: HR, NDCG, Recall + mehrere Seeds",
+        "MultiModalNCF HR@10 0,3650 / NDCG@10 0,0859",
+        "Content-Tower aus Sentence-BERT + ResNet-50 + Genres",
+        "Modalitäts-Ablation + Cold-Start, um den echten Beitrag des Contents zu isolieren",
+        "FastAPI- + Streamlit-Demos, mit Preprint"
+      ],
+      "highlightsFr": [
+        "8 modèles / 2 jeux de données sous un protocole : HR, NDCG, Recall + plusieurs graines",
+        "MultiModalNCF HR@10 0,3650 / NDCG@10 0,0859",
+        "Tour de contenu Sentence-BERT + ResNet-50 + genres",
+        "Ablation des modalités + démarrage à froid pour isoler l’apport réel du contenu",
+        "Démos FastAPI + Streamlit, avec preprint"
+      ],
+      "highlightsAr": [
+        "8 نماذج / مجموعتا بيانات وفق بروتوكول واحد: HR وNDCG وRecall مع بذور متعددة",
+        "MultiModalNCF HR@10 0.3650 / NDCG@10 0.0859",
+        "برج محتوى يجمع Sentence-BERT وResNet-50 والأنواع",
+        "استئصال الوسائط + البداية الباردة لعزل مساهمة المحتوى الحقيقية",
+        "عروض FastAPI وStreamlit، مع مسودة بحثية"
+      ],
       "demoUrl": "https://cinerec-rfew.onrender.com",
       "demoUrl2": "https://cinerec-movie-recommend.streamlit.app",
       "repoUrl": "https://github.com/ElijahZhao/cinerec",
@@ -103,33 +222,28 @@
           "title": "CineRec: A Practical Multi-Modal Recommender Study with Cross-Dataset Validation and Published-Baseline Comparison",
           "url": "https://doi.org/10.20944/preprints202610.2504.v1"
         }
-      ],
-      "nameEs": "CineRec",
-      "taglineEs": "Recomendación de películas multimodal",
-      "descEs": "Ocho sistemas de recomendación comparados bajo un mismo protocolo en MovieLens 100K y Amazon Video_Games; una torre de contenido fusiona texto Sentence-BERT, imágenes ResNet-50 y características de género, con ablación de modalidades y experimentos de arranque en frío.",
-      "techEs": [
-        "Python 3.10",
-        "PyTorch 2.13",
-        "FastAPI",
-        "SQLite",
-        "Streamlit"
-      ],
-      "highlightsEs": [
-        "8 modelos / 2 datasets bajo un protocolo: HR, NDCG, Recall + múltiples semillas",
-        "MultiModalNCF HR@10 0.3650 / NDCG@10 0.0859",
-        "Torre de contenido Sentence-BERT + ResNet-50 + géneros",
-        "Ablación de modalidades + arranque en frío para aislar la contribución real del contenido",
-        "Demos FastAPI + Streamlit, con preprint"
       ]
     },
     {
       "slug": "aerorec",
       "name": "AeroRec",
       "nameEn": "AeroRec",
+      "nameEs": "AeroRec",
+      "nameDe": "AeroRec",
+      "nameFr": "AeroRec",
+      "nameAr": "AeroRec",
       "tagline": "出行智能推荐中台",
       "taglineEn": "Travel Recommendation Middleware",
+      "taglineEs": "Middleware de recomendación de viajes",
+      "taglineDe": "Middleware für Reiseempfehlungen",
+      "taglineFr": "Middleware de recommandation de voyage",
+      "taglineAr": "وسيط توصية للسفر",
       "desc": "推荐全链路工程复现 + 偏差诊断研究：在真值与倾向可精确计算的 Oracle 环境中拆解召回、排序、混排三阶段，对比 naive 与 IPS/SNIPS 去偏，并用参数扫描与 bootstrap 给出有效边界。",
       "descEn": "Full recommendation pipeline reproduction plus a bias-diagnosis study: an Oracle environment with known ground truth and propensities splits recall, ranking and mixed ranking, comparing naive against IPS/SNIPS debiasing with parameter scans and bootstrap.",
+      "descEs": "Reproducción completa del pipeline de recomendación + estudio de diagnóstico de sesgo: un entorno Oracle con verdad fundamental y propensiones conocidas separa recall, ranking y mezcla, compara naive con IPS/SNIPS y explora el límite efectivo mediante barridos de parámetros y bootstrap.",
+      "descDe": "Vollständige Reproduktion der Empfehlungspipeline plus Bias-Diagnosestudie: ein Oracle-Umfeld mit bekannten Ground-Truth-Werten und Propensitäten trennt Recall, Ranking und Mischranking und vergleicht naive mit IPS/SNIPS-Entzerrung samt Parameterscans und Bootstrap.",
+      "descFr": "Reproduction complète du pipeline de recommandation et étude de diagnostic du biais : un environnement Oracle à vérité terrain et propensions connues sépare rappel, classement et mixage, compare l’approche naïve à IPS/SNIPS avec balayages de paramètres et bootstrap.",
+      "descAr": "استنساخ كامل لخط التوصية مع دراسة تشخيص التحيز: بيئة Oracle ذات حقيقة أساسية واحتمالات معروفة تفصل الاستدعاء والترتيب والمزج، وتقارن النهج الساذج بـIPS/SNIPS مع مسح المعاملات وbootstrap.",
       "tech": [
         "Python",
         "PyTorch",
@@ -137,6 +251,30 @@
         "Streamlit"
       ],
       "techEn": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Streamlit"
+      ],
+      "techEs": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Streamlit"
+      ],
+      "techDe": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Streamlit"
+      ],
+      "techFr": [
+        "Python",
+        "PyTorch",
+        "FastAPI",
+        "Streamlit"
+      ],
+      "techAr": [
         "Python",
         "PyTorch",
         "FastAPI",
@@ -156,6 +294,34 @@
         "Parameter scans + bootstrap to map the effective boundary of debiasing",
         "Online inference P50 0.7 ms / P99 1 ms, bilingual panel"
       ],
+      "highlightsEs": [
+        "Entorno Oracle: verdad fundamental y propensiones exactas; naive vs IPS/SNIPS",
+        "Recall de cuatro vías: Two-Tower + ItemCF + reglas",
+        "Ranking CTR DeepFM (FM+DNN) + mezcla multiobjetivo + fallback",
+        "Barridos de parámetros + bootstrap para mapear el límite efectivo del debiasing",
+        "Inferencia en línea P50 0.7 ms / P99 1 ms, panel bilingüe"
+      ],
+      "highlightsDe": [
+        "Oracle-Umfeld: exakte Ground Truth und Propensitäten; naive vs IPS/SNIPS",
+        "Vierfacher Recall: Two-Tower + ItemCF + Regeln",
+        "DeepFM (FM+DNN) CTR-Ranking + multiobjektives Mischen + Fallback",
+        "Parameterscans + Bootstrap zur Bestimmung der wirksamen Grenze der Entzerrung",
+        "Online-Inferenz P50 0,7 ms / P99 1 ms, zweisprachiges Panel"
+      ],
+      "highlightsFr": [
+        "Environnement Oracle : vérité terrain et propensions exactes ; naïf vs IPS/SNIPS",
+        "Rappel à quatre voies : Two-Tower + ItemCF + règles",
+        "Classement CTR DeepFM (FM+DNN) + mixage multi-objectif + repli",
+        "Balayages de paramètres + bootstrap pour cartographier la limite effective du débiaisage",
+        "Inférence en ligne P50 0,7 ms / P99 1 ms, panneau bilingue"
+      ],
+      "highlightsAr": [
+        "بيئة Oracle: حقيقة أساسية واحتمالات دقيقة؛ الساذج مقابل IPS/SNIPS",
+        "استدعاء رباعي المسارات: Two-Tower وItemCF وقواعد",
+        "ترتيب CTR بـDeepFM (FM+DNN) + مزج متعدد الأهداف + بديل احتياطي",
+        "مسح المعاملات + bootstrap لتحديد الحد الفعلي لإزالة التحيز",
+        "استدلال مباشر P50 0.7 مللي ثانية / P99 1 مللي ثانية، لوحة ثنائية اللغة"
+      ],
       "demoUrl": "https://aerorec-tourism.streamlit.app",
       "repoUrl": "https://github.com/Elijah-Lin-Dancer/AeroRec",
       "accent": "#0ea5e9",
@@ -164,32 +330,28 @@
           "title": "Bias Propagation and Effective Boundaries of Debiasing in Recommender Systems: An Oracle-Based Diagnosis Study",
           "url": "https://doi.org/10.20944/preprints202610.2582.v2"
         }
-      ],
-      "nameEs": "AeroRec",
-      "taglineEs": "Middleware de recomendación de viajes",
-      "descEs": "Reproducción completa del pipeline de recomendación + estudio de diagnóstico de sesgo: un entorno Oracle con verdad fundamental y propensiones conocidas separa recall, ranking y mezcla, compara naive con IPS/SNIPS y explora el límite efectivo mediante barridos de parámetros y bootstrap.",
-      "techEs": [
-        "Python",
-        "PyTorch",
-        "FastAPI",
-        "Streamlit"
-      ],
-      "highlightsEs": [
-        "Entorno Oracle: verdad fundamental y propensiones exactas; naive vs IPS/SNIPS",
-        "Recall de cuatro vías: Two-Tower + ItemCF + reglas",
-        "Ranking CTR DeepFM (FM+DNN) + mezcla multiobjetivo + fallback",
-        "Barridos de parámetros + bootstrap para mapear el límite efectivo del debiasing",
-        "Inferencia en línea P50 0.7 ms / P99 1 ms, panel bilingüe"
       ]
     },
     {
       "slug": "metanutri",
       "name": "MetaNutri",
       "nameEn": "MetaNutri",
+      "nameEs": "MetaNutri",
+      "nameDe": "MetaNutri",
+      "nameFr": "MetaNutri",
+      "nameAr": "MetaNutri",
       "tagline": "精准营养代谢数字孪生（含 PPGR 血糖预测）",
       "taglineEn": "Precision Nutrition Digital Twin (w/ PPGR)",
+      "taglineEs": "Gemelo digital de nutrición de precisión (con PPGR)",
+      "taglineDe": "Digitaler Zwilling für Präzisionsernährung (mit PPGR)",
+      "taglineFr": "Jumeau numérique de nutrition de précision (avec PPGR)",
+      "taglineAr": "توأم رقمي للتغذية الدقيقة (مع PPGR)",
       "desc": "全栈平台 + 独立研究模块。在 45 名受试者上做留一受试者交叉验证（LOPO），并在 16 人队列做外部验证：比较均值预测、Ridge 与 XGBoost，配套 conformal 预测区间、方差分解与混合效应模型；另建 200 题 RAG 基准与可溯源问答应用。",
       "descEn": "Full-stack platform + independent research module. Leave-one-participant-out (LOPO) validation on 45 participants with external validation on 16, comparing mean predictors, Ridge and XGBoost, with conformal intervals, variance decomposition and mixed-effects models; plus a 200-question RAG benchmark and a citation-traceable QA app.",
+      "descEs": "Plataforma full-stack + módulo de investigación independiente. Validación LOPO en 45 participantes y validación externa en 16: comparación de predictores de media, Ridge y XGBoost, con intervalos conformal, descomposición de varianza y modelos de efectos mixtos; además, un benchmark RAG de 200 preguntas y una app de QA con trazabilidad de citas.",
+      "descDe": "Full-Stack-Plattform plus eigenständiges Forschungsmodul. Leave-one-participant-out (LOPO) auf 45 Personen mit externer Validierung auf 16, Vergleich von Mittelwert-Prädiktoren, Ridge und XGBoost, ergänzt um Conformal-Intervalle, Varianzzerlegung und Mixed-Effects-Modelle; dazu ein RAG-Benchmark mit 200 Fragen und eine zitierbare QA-App.",
+      "descFr": "Plateforme full-stack et module de recherche indépendant. Validation leave-one-participant-out (LOPO) sur 45 participants avec validation externe sur 16, comparaison de prédicteurs moyens, Ridge et XGBoost, avec intervalles conformels, décomposition de variance et modèles à effets mixtes ; plus un benchmark RAG de 200 questions et une application de QA traçable.",
+      "descAr": "منصة متكاملة مع وحدة بحثية مستقلة. تحقق LOPO على 45 مشاركًا وتحقق خارجي على 16، بمقارنة متنبئات المتوسط وRidge وXGBoost، مع فترات conformal وتحليل التباين ونماذج التأثيرات المختلطة؛ إضافة إلى معيار RAG من 200 سؤال وتطبيق أسئلة وأجوبة قابل للتتبع.",
       "tech": [
         "Next.js",
         "FastAPI",
@@ -198,6 +360,34 @@
         "XGBoost"
       ],
       "techEn": [
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "Python",
+        "XGBoost"
+      ],
+      "techEs": [
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "Python",
+        "XGBoost"
+      ],
+      "techDe": [
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "Python",
+        "XGBoost"
+      ],
+      "techFr": [
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "Python",
+        "XGBoost"
+      ],
+      "techAr": [
         "Next.js",
         "FastAPI",
         "PostgreSQL",
@@ -218,6 +408,34 @@
         "200-question RAG benchmark: rule judges + manual review + 3-model error attribution",
         "Model exported as JSON, no training stack at runtime"
       ],
+      "highlightsEs": [
+        "43 endpoints REST / 8 datasets / informe técnico de 17 páginas",
+        "LOPO en 45 + validación externa en 16; AUC 2-h r=0.890 (desayuno) / 0.838 (todas las comidas)",
+        "Intervalos conformal + descomposición de varianza + modelos de efectos mixtos",
+        "Benchmark RAG de 200 preguntas: jueces por reglas + revisión manual + atribución de errores de 3 modelos",
+        "Modelo exportado a JSON, sin stack de entrenamiento en runtime"
+      ],
+      "highlightsDe": [
+        "43 REST-Endpunkte / 8 Datensätze / 17-seitiger Technikbericht",
+        "LOPO auf 45 + externe Validierung auf 16; 2-h-AUC r=0,890 (Frühstück) / 0,838 (alle Mahlzeiten)",
+        "Conformal-Intervalle + Varianzzerlegung + Mixed-Effects-Modelle",
+        "RAG-Benchmark mit 200 Fragen: Regel-Judges + manuelle Prüfung + Fehlerzuordnung über 3 Modelle",
+        "Modell als JSON exportiert, kein Trainings-Stack zur Laufzeit"
+      ],
+      "highlightsFr": [
+        "43 endpoints REST / 8 jeux de données / rapport technique de 17 pages",
+        "LOPO sur 45 + validation externe sur 16 ; AUC 2 h r=0,890 (petit-déjeuner) / 0,838 (tous les repas)",
+        "Intervalles conformels + décomposition de variance + modèles à effets mixtes",
+        "Benchmark RAG de 200 questions : juges à règles + revue manuelle + attribution d’erreur sur 3 modèles",
+        "Modèle exporté en JSON, sans stack d’entraînement à l’exécution"
+      ],
+      "highlightsAr": [
+        "43 نقطة نهاية REST / 8 مجموعات بيانات / تقرير تقني من 17 صفحة",
+        "LOPO على 45 + تحقق خارجي على 16؛ AUC لساعتين r=0.890 (الإفطار) / 0.838 (جميع الوجبات)",
+        "فترات conformal + تحليل التباين + نماذج تأثيرات مختلطة",
+        "معيار RAG من 200 سؤال: حكّام بالقواعد + مراجعة يدوية + إسناد الأخطاء لثلاثة نماذج",
+        "تصدير النموذج بصيغة JSON دون حزمة تدريب وقت التشغيل"
+      ],
       "demoUrl": "https://meta-nutri-ai.vercel.app/",
       "demoUrl2": "https://metanutri-ai-ppgr-predictor.streamlit.app/",
       "repoUrl": "https://github.com/ElijahZhao/MetaNutri---AI-",
@@ -231,33 +449,28 @@
           "title": "NutriQA: A Traceable RAG Question-Answering Benchmark and Empirical Study on Official Chinese Nutrition Data",
           "url": "https://doi.org/10.21203/rs.3.rs-11565315/v1"
         }
-      ],
-      "nameEs": "MetaNutri",
-      "taglineEs": "Gemelo digital de nutrición de precisión (con PPGR)",
-      "descEs": "Plataforma full-stack + módulo de investigación independiente. Validación LOPO en 45 participantes y validación externa en 16: comparación de predictores de media, Ridge y XGBoost, con intervalos conformal, descomposición de varianza y modelos de efectos mixtos; además, un benchmark RAG de 200 preguntas y una app de QA con trazabilidad de citas.",
-      "techEs": [
-        "Next.js",
-        "FastAPI",
-        "PostgreSQL",
-        "Python",
-        "XGBoost"
-      ],
-      "highlightsEs": [
-        "43 endpoints REST / 8 datasets / informe técnico de 17 páginas",
-        "LOPO en 45 + validación externa en 16; AUC 2-h r=0.890 (desayuno) / 0.838 (todas las comidas)",
-        "Intervalos conformal + descomposición de varianza + modelos de efectos mixtos",
-        "Benchmark RAG de 200 preguntas: jueces por reglas + revisión manual + atribución de errores de 3 modelos",
-        "Modelo exportado a JSON, sin stack de entrenamiento en runtime"
       ]
     },
     {
       "slug": "pixelforge",
       "name": "PixelForge",
       "nameEn": "PixelForge",
+      "nameEs": "PixelForge",
+      "nameDe": "PixelForge",
+      "nameFr": "PixelForge",
+      "nameAr": "PixelForge",
       "tagline": "图像超分与低光增强全流程",
       "taglineEn": "Image Super-Resolution & Low-Light Pipeline",
+      "taglineEs": "Superresolución de imagen y mejora de baja luz",
+      "taglineDe": "Bild-Superauflösung und Low-Light-Pipeline",
+      "taglineFr": "Super-résolution d’image et pipeline basse lumière",
+      "taglineAr": "تحسين دقة الصور وتعزيز الإضاءة المنخفضة",
       "desc": "从零手写的端到端视觉流水线：SRCNN ×2、SRResNet ×4 与低光增强 U-Net，覆盖 DIV2K / LOL 数据、Charbonnier + VGG 感知损失、余弦退火与混合精度，再到 TorchScript、FastAPI、Streamlit 与 Docker。",
       "descEn": "An end-to-end restoration pipeline written from scratch: SRCNN ×2, SRResNet ×4 and a low-light U-Net, trained on DIV2K / LOL with Charbonnier + VGG perceptual loss, cosine annealing and mixed precision, then exported to TorchScript and shipped via FastAPI, Streamlit and Docker.",
+      "descEs": "Pipeline de restauración de extremo a extremo escrito desde cero: SRCNN ×2, SRResNet ×4 y una U-Net para baja luz, entrenados en DIV2K / LOL con pérdida perceptual Charbonnier + VGG, annealing coseno y precisión mixta; exportado a TorchScript y servido con FastAPI, Streamlit y Docker.",
+      "descDe": "Eine von Grund auf geschriebene End-to-End-Restaurierungspipeline: SRCNN ×2, SRResNet ×4 und ein Low-Light-U-Net, trainiert auf DIV2K / LOL mit Charbonnier- und VGG-Perceptual-Loss, Cosine Annealing und Mixed Precision, dann exportiert nach TorchScript und ausgeliefert über FastAPI, Streamlit und Docker.",
+      "descFr": "Un pipeline de restauration de bout en bout écrit de zéro : SRCNN ×2, SRResNet ×4 et un U-Net basse lumière, entraînés sur DIV2K / LOL avec perte perceptuelle Charbonnier + VGG, cosine annealing et précision mixte, puis exportés vers TorchScript et servis via FastAPI, Streamlit et Docker.",
+      "descAr": "خط ترميم من البداية إلى النهاية مكتوب من الصفر: SRCNN ×2 وSRResNet ×4 وشبكة U-Net للإضاءة المنخفضة، مدرّبة على DIV2K / LOL بخسارة إدراكية Charbonnier + VGG وتلدين جيبي ودقة مختلطة، ثم تصديرها إلى TorchScript وتقديمها عبر FastAPI وStreamlit وDocker.",
       "tech": [
         "Python",
         "PyTorch",
@@ -266,6 +479,34 @@
         "Docker"
       ],
       "techEn": [
+        "Python",
+        "PyTorch",
+        "TorchScript",
+        "FastAPI",
+        "Docker"
+      ],
+      "techEs": [
+        "Python",
+        "PyTorch",
+        "TorchScript",
+        "FastAPI",
+        "Docker"
+      ],
+      "techDe": [
+        "Python",
+        "PyTorch",
+        "TorchScript",
+        "FastAPI",
+        "Docker"
+      ],
+      "techFr": [
+        "Python",
+        "PyTorch",
+        "TorchScript",
+        "FastAPI",
+        "Docker"
+      ],
+      "techAr": [
         "Python",
         "PyTorch",
         "TorchScript",
@@ -286,6 +527,34 @@
         "DIV2K + LOL, unified Bicubic and no-op baselines",
         "TorchScript + FastAPI + Streamlit + Docker/CI with classical fallback"
       ],
+      "highlightsEs": [
+        "SR×4 PSNR 27.47 (+0.77 dB vs bicúbica)",
+        "SR×2 PSNR 32.35 / baja luz PSNR 18.32",
+        "Pérdida perceptual Charbonnier + VGG / Adam / annealing coseno / AMP",
+        "DIV2K + LOL, baselines bicúbica y no-op unificadas",
+        "TorchScript + FastAPI + Streamlit + Docker/CI con fallback clásico"
+      ],
+      "highlightsDe": [
+        "SR×4 PSNR 27,47 (+0,77 dB gegenüber bikubisch)",
+        "SR×2 PSNR 32,35 / Low-Light PSNR 18,32",
+        "Charbonnier + VGG Perceptual Loss / Adam / Cosine Annealing / AMP",
+        "DIV2K + LOL, einheitliche Bikubisch- und No-op-Baselines",
+        "TorchScript + FastAPI + Streamlit + Docker/CI mit klassischem Fallback"
+      ],
+      "highlightsFr": [
+        "SR×4 PSNR 27,47 (+0,77 dB vs bicubique)",
+        "SR×2 PSNR 32,35 / basse lumière PSNR 18,32",
+        "Perte perceptuelle Charbonnier + VGG / Adam / cosine annealing / AMP",
+        "DIV2K + LOL, baselines bicubique et no-op unifiées",
+        "TorchScript + FastAPI + Streamlit + Docker/CI avec repli classique"
+      ],
+      "highlightsAr": [
+        "SR×4 PSNR 27.47 (+0.77 dB مقابل التكعيب الثنائي)",
+        "SR×2 PSNR 32.35 / إضاءة منخفضة PSNR 18.32",
+        "خسارة إدراكية Charbonnier + VGG / Adam / تلدين جيبي / AMP",
+        "DIV2K + LOL مع خطوط أساس موحّدة للتكعيب الثنائي وno-op",
+        "TorchScript + FastAPI + Streamlit + Docker/CI مع بديل كلاسيكي"
+      ],
       "demoUrl": "https://pixelforge-image-restoration.streamlit.app/",
       "repoUrl": "https://github.com/ElijahZhao/pixelforge-image-restoration-",
       "accent": "#8b5cf6",
@@ -294,33 +563,28 @@
           "title": "The Protocol is the Result: How Evaluation Choices Flip the Verdict on Lightweight Image Restoration",
           "url": "https://doi.org/10.20944/preprints202611.0550.v1"
         }
-      ],
-      "nameEs": "PixelForge",
-      "taglineEs": "Superresolución de imagen y mejora de baja luz",
-      "descEs": "Pipeline de restauración de extremo a extremo escrito desde cero: SRCNN ×2, SRResNet ×4 y una U-Net para baja luz, entrenados en DIV2K / LOL con pérdida perceptual Charbonnier + VGG, annealing coseno y precisión mixta; exportado a TorchScript y servido con FastAPI, Streamlit y Docker.",
-      "techEs": [
-        "Python",
-        "PyTorch",
-        "TorchScript",
-        "FastAPI",
-        "Docker"
-      ],
-      "highlightsEs": [
-        "SR×4 PSNR 27.47 (+0.77 dB vs bicúbica)",
-        "SR×2 PSNR 32.35 / baja luz PSNR 18.32",
-        "Pérdida perceptual Charbonnier + VGG / Adam / annealing coseno / AMP",
-        "DIV2K + LOL, baselines bicúbica y no-op unificadas",
-        "TorchScript + FastAPI + Streamlit + Docker/CI con fallback clásico"
       ]
     },
     {
       "slug": "travel-footprint",
       "name": "Travel Footprint",
       "nameEn": "Travel Footprint",
+      "nameEs": "Travel Footprint",
+      "nameDe": "Travel Footprint",
+      "nameFr": "Travel Footprint",
+      "nameAr": "Travel Footprint",
       "tagline": "旅行打卡地图足迹",
       "taglineEn": "Travel Check-in Map & Timeline",
+      "taglineEs": "Mapa y cronología de huellas de viaje",
+      "taglineDe": "Reise-Check-in-Karte und Zeitachse",
+      "taglineFr": "Carte et chronologie des traces de voyage",
+      "taglineAr": "خريطة وآثار الرحلات",
       "desc": "移动端风格个人旅行足迹应用：地图打卡 + 心愿点亮 + 时间线 + 统计 + 分享卡片。无独立后端，腾讯云 CloudBase 直连 PostgreSQL + 行级安全。",
       "descEn": "Mobile-style personal travel footprint app: map check-in + wishlist + timeline + stats + share cards. No standalone backend — Tencent CloudBase direct PostgreSQL + RLS.",
+      "descEs": "App personal de huellas de viaje estilo móvil: check-in en el mapa + lista de deseos + cronología + estadísticas + tarjetas para compartir. Sin backend independiente: PostgreSQL directo vía Tencent CloudBase + RLS.",
+      "descDe": "Persönliche Reise-Footprint-App im Mobile-Stil: Karten-Check-in, Wunschliste, Zeitachse, Statistiken und Share-Cards. Kein eigenes Backend — Tencent CloudBase direkt auf PostgreSQL mit Row-Level Security.",
+      "descFr": "Application personnelle de traces de voyage au style mobile : check-in sur carte, liste d’envies, chronologie, statistiques et cartes à partager. Pas de backend dédié — Tencent CloudBase directement sur PostgreSQL avec RLS.",
+      "descAr": "تطبيق شخصي لآثار السفر بأسلوب الهاتف: تسجيل على الخريطة وقائمة أمنيات وخط زمني وإحصاءات وبطاقات مشاركة. دون خادم خلفي مستقل — Tencent CloudBase مباشرة إلى PostgreSQL مع أمان على مستوى الصف.",
       "tech": [
         "TypeScript",
         "腾讯云 CloudBase",
@@ -335,6 +599,34 @@
         "Row-Level Security",
         "Object Storage"
       ],
+      "techEs": [
+        "TypeScript",
+        "Tencent CloudBase",
+        "PostgreSQL",
+        "Seguridad a nivel de fila (RLS)",
+        "Object Storage"
+      ],
+      "techDe": [
+        "TypeScript",
+        "Tencent CloudBase",
+        "PostgreSQL",
+        "Sicherheit auf Zeilenebene (RLS)",
+        "Object Storage"
+      ],
+      "techFr": [
+        "TypeScript",
+        "Tencent CloudBase",
+        "PostgreSQL",
+        "Sécurité au niveau des lignes (RLS)",
+        "Object Storage"
+      ],
+      "techAr": [
+        "TypeScript",
+        "Tencent CloudBase",
+        "PostgreSQL",
+        "أمان على مستوى الصف (RLS)",
+        "Object Storage"
+      ],
       "highlights": [
         "地图路线连线与动画",
         "心愿一键点亮为已打卡",
@@ -347,34 +639,54 @@
         "Cloud rpc aggregate stats (province/year farthest)",
         "Guest mode + email/Google login cloud sync"
       ],
-      "demoUrl": "https://travel-footprint-d8em6aa6331d820-1495478913.tcloudbaseapp.com/",
-      "repoUrl": "https://github.com/ElijahZhao/travel-footprint-map",
-      "accent": "#f59e0b",
-      "nameEs": "Travel Footprint",
-      "taglineEs": "Mapa y cronología de huellas de viaje",
-      "descEs": "App personal de huellas de viaje estilo móvil: check-in en el mapa + lista de deseos + cronología + estadísticas + tarjetas para compartir. Sin backend independiente: PostgreSQL directo vía Tencent CloudBase + RLS.",
-      "techEs": [
-        "TypeScript",
-        "Tencent CloudBase",
-        "PostgreSQL",
-        "Seguridad a nivel de fila (RLS)",
-        "Object Storage"
-      ],
       "highlightsEs": [
         "Líneas de ruta y animación en el mapa",
         "Lista de deseos convertida en check-in con un clic",
         "Estadísticas agregadas por rpc en la nube (provincia/punto más lejano del año)",
         "Modo invitado + sincronización en la nube con email/Google"
-      ]
+      ],
+      "highlightsDe": [
+        "Routenlinien und Animation auf der Karte",
+        "Wunsch mit einem Klick zum Check-in",
+        "Aggregierte Cloud-rpc-Statistiken (Provinz/weit entferntester Punkt des Jahres)",
+        "Gastmodus + Cloud-Sync per E-Mail/Google"
+      ],
+      "highlightsFr": [
+        "Lignes d’itinéraire et animation sur la carte",
+        "Un clic pour transformer un souhait en check-in",
+        "Statistiques agrégées par rpc cloud (province/point le plus éloigné de l’année)",
+        "Mode invité + synchronisation cloud par e-mail/Google"
+      ],
+      "highlightsAr": [
+        "خطوط المسار والحركة على الخريطة",
+        "تحويل الأمنية إلى زيارة بنقرة واحدة",
+        "إحصاءات مجمّعة عبر rpc سحابي (المقاطعة/أبعد نقطة في السنة)",
+        "وضع الزائر + مزامنة سحابية بالبريد/Google"
+      ],
+      "demoUrl": "https://travel-footprint-d8em6aa6331d820-1495478913.tcloudbaseapp.com/",
+      "repoUrl": "https://github.com/ElijahZhao/travel-footprint-map",
+      "accent": "#f59e0b"
     },
     {
       "slug": "holo-card-studio",
       "name": "Holo-Card-Studio",
       "nameEn": "Holo-Card-Studio",
+      "nameEs": "Holo-Card-Studio",
+      "nameDe": "Holo-Card-Studio",
+      "nameFr": "Holo-Card-Studio",
+      "nameAr": "Holo-Card-Studio",
       "tagline": "全息卡 AIGC 流水线",
       "taglineEn": "Holographic Card AIGC Pipeline",
+      "taglineEs": "Pipeline AIGC de tarjetas holográficas",
+      "taglineDe": "AIGC-Pipeline für holografische Karten",
+      "taglineFr": "Pipeline AIGC de cartes holographiques",
+      "taglineAr": "خط إنتاج بطاقات هولوغرافية بالذكاء الاصطناعي",
       "desc": "端到端 AIGC 流水线：一句话→交互式 3D 全息收藏卡→零后端静态展厅。4 层 AI 分层美术 + Blender 3D + Three.js 实时彩虹箔渲染。",
       "descEn": "End-to-end AIGC pipeline: one sentence → interactive 3D holographic collectible card → zero-backend static gallery. 4-layer AI art + Blender 3D + Three.js real-time rainbow foil.",
+      "descEs": "Pipeline AIGC de extremo a extremo: una frase → tarjeta coleccionable holográfica 3D interactiva → galería estática sin backend. Arte AI en 4 capas + Blender 3D + renderizado de lámina arcoíris en tiempo real con Three.js.",
+      "descDe": "End-to-End-AIGC-Pipeline: ein Satz → interaktive 3D-Holografie-Sammelkarte → statische Galerie ohne Backend. Vierstufige KI-Kunst + Blender-3D + Echtzeit-Regenbogenfolie in Three.js.",
+      "descFr": "Pipeline AIGC de bout en bout : une phrase → carte à collectionner holographique 3D interactive → galerie statique sans backend. Art IA en 4 couches + Blender 3D + rendu de feuille arc-en-ciel en temps réel avec Three.js.",
+      "descAr": "خط AIGC من البداية إلى النهاية: جملة واحدة ← بطاقة تجميع هولوغرافية ثلاثية الأبعاد تفاعلية ← صالة ثابتة دون خادم. فن بالذكاء الاصطناعي بأربع طبقات + Blender ثلاثي الأبعاد + عرض رقاقة قوس قزح آني بـThree.js.",
       "tech": [
         "原生 JavaScript",
         "Three.js",
@@ -384,6 +696,34 @@
       ],
       "techEn": [
         "Vanilla JavaScript",
+        "Three.js",
+        "GLSL",
+        "Blender",
+        "GitHub Pages"
+      ],
+      "techEs": [
+        "JavaScript nativo",
+        "Three.js",
+        "GLSL",
+        "Blender",
+        "GitHub Pages"
+      ],
+      "techDe": [
+        "Vanilla JavaScript",
+        "Three.js",
+        "GLSL",
+        "Blender",
+        "GitHub Pages"
+      ],
+      "techFr": [
+        "JavaScript natif",
+        "Three.js",
+        "GLSL",
+        "Blender",
+        "GitHub Pages"
+      ],
+      "techAr": [
+        "JavaScript أصلي",
         "Three.js",
         "GLSL",
         "Blender",
@@ -401,25 +741,33 @@
         "5-step pipeline: text→layered art→3D→composite→publish",
         "CI quality gate (34 unit tests + 80-card health check)"
       ],
-      "demoUrl": "https://Elijah-Lin-Dancer.github.io/Holo-Card-Studio/",
-      "repoUrl": "https://github.com/Elijah-Lin-Dancer/Holo-Card-Studio",
-      "accent": "#ec4899",
-      "nameEs": "Holo-Card-Studio",
-      "taglineEs": "Pipeline AIGC de tarjetas holográficas",
-      "descEs": "Pipeline AIGC de extremo a extremo: una frase → tarjeta coleccionable holográfica 3D interactiva → galería estática sin backend. Arte AI en 4 capas + Blender 3D + renderizado de lámina arcoíris en tiempo real con Three.js.",
-      "techEs": [
-        "JavaScript nativo",
-        "Three.js",
-        "GLSL",
-        "Blender",
-        "GitHub Pages"
-      ],
       "highlightsEs": [
         "80 tarjetas / 8 idiomas (Yin-Shang 29 en chino)",
         "Doble pipeline de render: estándar + simulación física Premium Optics",
         "Pipeline de 5 pasos: texto→arte por capas→3D→composición en tiempo real→publicación",
         "Control de calidad CI (34 pruebas unitarias + verificación de 80 tarjetas)"
-      ]
+      ],
+      "highlightsDe": [
+        "80 Karten / 8 Sprachen (Yin-Shang 29 auf Chinesisch)",
+        "Duale Render-Pipeline: Standard + Premium Optics Physiksimulation",
+        "5-Schritt-Pipeline: Text → geschichtete Kunst → 3D → Echtzeit-Komposition → Veröffentlichung",
+        "CI-Qualitätsgate (34 Unit-Tests + Health-Check über 80 Karten)"
+      ],
+      "highlightsFr": [
+        "80 cartes / 8 langues (Yin-Shang 29 en chinois)",
+        "Double pipeline de rendu : standard + simulation physique Premium Optics",
+        "Pipeline en 5 étapes : texte → art en couches → 3D → composition temps réel → publication",
+        "Porte qualité CI (34 tests unitaires + vérification des 80 cartes)"
+      ],
+      "highlightsAr": [
+        "80 بطاقة / 8 لغات (Yin-Shang 29 بالصينية)",
+        "خطّا عرض: قياسي + محاكاة فيزيائية Premium Optics",
+        "خط من 5 خطوات: نص ← فن طبقي ← ثلاثي الأبعاد ← تركيب آني ← نشر",
+        "بوابة جودة CI (34 اختبارًا وحدويًا + فحص 80 بطاقة)"
+      ],
+      "demoUrl": "https://Elijah-Lin-Dancer.github.io/Holo-Card-Studio/",
+      "repoUrl": "https://github.com/Elijah-Lin-Dancer/Holo-Card-Studio",
+      "accent": "#ec4899"
     }
   ]
 }

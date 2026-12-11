@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { PersonaConfig, ThemeMode } from '../types';
 import { useLang } from '../i18n';
 
+const LANG_CODES = ['zh', 'en', 'es', 'de', 'fr', 'ar'] as const;
+
 interface HeaderProps {
   userName: string;
   currentPersona: PersonaConfig;
@@ -38,6 +40,8 @@ export const Header: React.FC<HeaderProps> = ({
   const controlsRef = useRef<HTMLDivElement>(null);
   const [cursorMenuOpen, setCursorMenuOpen] = useState(false);
   const cursorMenuRef = useRef<HTMLDivElement>(null);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langMenuRef = useRef<HTMLDivElement>(null);
 
   // Close cursor style dropdown when clicking outside
   useEffect(() => {
@@ -50,6 +54,18 @@ export const Header: React.FC<HeaderProps> = ({
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
   }, [cursorMenuOpen]);
+
+  // Close language dropdown when clicking outside
+  useEffect(() => {
+    if (!langMenuOpen) return;
+    const handler = (e: MouseEvent) => {
+      if (langMenuRef.current && !langMenuRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [langMenuOpen]);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -110,14 +126,14 @@ export const Header: React.FC<HeaderProps> = ({
               id="header-persona-tag"
               className={`text-[11px] font-medium px-2 py-0.5 rounded-full transition-colors duration-300 ${currentPersona.badgeClass}`}
             >
-              {pick(currentPersona.name, currentPersona.nameEn || currentPersona.name, currentPersona.nameEs)}
+              {pick(currentPersona.name, currentPersona.nameEn || currentPersona.name, currentPersona.nameEs, currentPersona.nameDe, currentPersona.nameFr, currentPersona.nameAr)}
             </span>
           </div>
           <p
             id="header-persona-desc"
             className={`text-[11px] mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}
           >
-            {pick(currentPersona.desc, currentPersona.descEn || currentPersona.desc, currentPersona.descEs)}
+            {pick(currentPersona.desc, currentPersona.descEn || currentPersona.desc, currentPersona.descEs, currentPersona.descDe, currentPersona.descFr, currentPersona.descAr)}
           </p>
         </div>
       </div>
@@ -170,64 +186,95 @@ export const Header: React.FC<HeaderProps> = ({
             id="btn-cursor-menu"
             type="button"
             onClick={() => setCursorMenuOpen((v) => !v)}
-            className={`glass-pill px-2 py-2 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-900 transition flex items-center cursor-pointer rounded-l-none border-l border-white/40 ${cursorMenuOpen ? 'bg-white/90' : ''}`}
+            className={`glass-pill px-2 py-2 rounded-xl text-xs font-medium text-slate-700 hover:text-slate-900 transition flex items-center cursor-pointer rounded-s-none border-s border-white/40 ${cursorMenuOpen ? 'bg-white/90' : ''}`}
             title={cursorStyle === 'rainbow' ? t('header.cursor.rainbowTip') : t('header.cursor.starTip')}
           >
             <span className="text-sm">{cursorStyle === 'rainbow' ? '🌈' : '🌌'}</span>
-            <span className={`text-[10px] ml-0.5 transition-transform ${cursorMenuOpen ? 'rotate-180' : ''}`}>▾</span>
+            <span className={`text-[10px] ms-0.5 transition-transform ${cursorMenuOpen ? 'rotate-180' : ''}`}>▾</span>
           </button>
           {cursorMenuOpen && (
             <div className="absolute top-full right-0 mt-2 z-40 glass-panel rounded-xl p-1.5 shadow-lg min-w-[140px]">
               <button
                 type="button"
                 onClick={() => { onSetCursorStyle('rainbow'); setCursorMenuOpen(false); }}
-                className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-2 cursor-pointer ${cursorStyle === 'rainbow' ? 'bg-sky-100/80 text-sky-700' : 'text-slate-600 hover:bg-white/60'}`}
+                className={`w-full text-start px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-2 cursor-pointer ${cursorStyle === 'rainbow' ? 'bg-sky-100/80 text-sky-700' : 'text-slate-600 hover:bg-white/60'}`}
               >
                 <span>🌈</span>
                 <span>{t('header.cursor.rainbow')}</span>
-                {cursorStyle === 'rainbow' && <span className="ml-auto text-sky-500">✓</span>}
+                {cursorStyle === 'rainbow' && <span className="ms-auto text-sky-500">✓</span>}
               </button>
               <button
                 type="button"
                 onClick={() => { onSetCursorStyle('star'); setCursorMenuOpen(false); }}
-                className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-2 cursor-pointer ${cursorStyle === 'star' ? 'bg-indigo-100/80 text-indigo-700' : 'text-slate-600 hover:bg-white/60'}`}
+                className={`w-full text-start px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-2 cursor-pointer ${cursorStyle === 'star' ? 'bg-indigo-100/80 text-indigo-700' : 'text-slate-600 hover:bg-white/60'}`}
               >
                 <span>🌌</span>
                 <span>{t('header.cursor.star')}</span>
-                {cursorStyle === 'star' && <span className="ml-auto text-indigo-500">✓</span>}
+                {cursorStyle === 'star' && <span className="ms-auto text-indigo-500">✓</span>}
               </button>
             </div>
           )}
         </div>
 
-        {/* Language Selector: three explicit states, not a blind toggle. */}
-        <div
-          id="language-selector"
-          role="group"
-          aria-label={t('header.lang.tip')}
-          className="glass-pill p-0.5 rounded-xl flex items-center gap-0.5 text-xs font-bold text-slate-700"
-        >
-          {(['zh', 'en', 'es'] as const).map((code) => {
-            const active = lang === code;
-            return (
-              <button
-                key={code}
-                id={`btn-lang-${code}`}
-                type="button"
-                onClick={() => setLang(code)}
-                aria-pressed={active}
-                aria-label={t(`header.lang.${code}Name`)}
-                className={`px-2 sm:px-2.5 py-1.5 rounded-lg transition cursor-pointer ${
-                  active
-                    ? 'bg-sky-500 text-white shadow-sm'
-                    : 'hover:bg-white/80 hover:text-slate-900'
-                }`}
-                title={t(`header.lang.${code}`)}
-              >
-                {code === 'zh' ? '中' : code.toUpperCase()}
-              </button>
-            );
-          })}
+        {/* Language Selector: one dropdown, six locales. Six chips in a row do
+            not fit next to the other controls at 390px, and every new language
+            would mean another layout fix — the menu scales instead. */}
+        <div id="language-selector" ref={langMenuRef} className="relative pointer-events-auto">
+          <button
+            id="btn-lang-menu"
+            type="button"
+            onClick={() => setLangMenuOpen((open) => !open)}
+            aria-haspopup="menu"
+            aria-expanded={langMenuOpen}
+            aria-label={t('header.lang.tip')}
+            title={t('header.lang.tip')}
+            className="glass-pill ps-2.5 pe-2 py-1.5 rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1 cursor-pointer hover:bg-white/80 hover:text-slate-900 transition"
+          >
+            <span aria-hidden="true">🌐</span>
+            <span id="btn-lang-current">{t(`header.lang.${lang}`)}</span>
+            <span
+              aria-hidden="true"
+              className={`text-[9px] leading-none transition-transform ${langMenuOpen ? 'rotate-180' : ''}`}
+            >
+              ▾
+            </span>
+          </button>
+          {langMenuOpen && (
+            <div
+              role="menu"
+              aria-label={t('header.lang.tip')}
+              className="absolute z-30 top-full mt-1.5 end-0 glass-panel rounded-xl p-1 min-w-[140px] shadow-lg"
+            >
+              {LANG_CODES.map((code) => {
+                const active = lang === code;
+                return (
+                  <button
+                    key={code}
+                    id={`btn-lang-${code}`}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={active}
+                    aria-pressed={active}
+                    aria-label={t(`header.lang.${code}Name`)}
+                    onClick={() => {
+                      setLang(code);
+                      setLangMenuOpen(false);
+                    }}
+                    className={`w-full flex items-center justify-between gap-3 px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${
+                      active
+                        ? 'bg-sky-500 text-white shadow-sm'
+                        : 'text-slate-700 hover:bg-white/80 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>{t(`header.lang.${code}Name`)}</span>
+                    <span className={`text-[10px] ${active ? 'text-white/80' : 'text-slate-400'}`}>
+                      {t(`header.lang.${code}`)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Immersive Fullscreen Toggle */}
