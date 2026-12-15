@@ -32,3 +32,6 @@ pnpm-debug.log*
 test-results/
 playwright-report/
 blob-report/
+
+# Local one-off QA screenshots (music player / copy audits); not product assets
+audit-evidence/
