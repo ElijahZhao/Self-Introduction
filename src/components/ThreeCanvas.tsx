@@ -84,30 +84,6 @@ interface AnimalEntry {
   t: number;
 }
 
-// Ring sprite texture used to mark the four clickable orbit entries. Drawn once
-// and shared: entering the scene with ~20 objects, visitors had no way to tell
-// which four open a panel until they happened to hover the right one.
-let beaconTexture: THREE.Texture | null = null;
-const getBeaconTexture = () => {
-  if (beaconTexture) return beaconTexture;
-  const size = 128;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext('2d');
-  if (ctx) {
-    const g = ctx.createRadialGradient(size / 2, size / 2, size * 0.3, size / 2, size / 2, size * 0.5);
-    g.addColorStop(0, 'rgba(47,109,246,0)');
-    g.addColorStop(0.6, 'rgba(47,109,246,0.95)');
-    g.addColorStop(0.82, 'rgba(47,109,246,0.22)');
-    g.addColorStop(1, 'rgba(47,109,246,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, size, size);
-  }
-  beaconTexture = new THREE.CanvasTexture(canvas);
-  beaconTexture.colorSpace = THREE.SRGBColorSpace;
-  return beaconTexture;
-};
-
 // Boost base-color texture saturation without touching scene lighting.
 // Re-renders the texture through a canvas with CSS saturate filter, keeps
 // brightness (lighting domain) untouched. Returns a new texture (or the
@@ -1140,7 +1116,6 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       baseY?: number;
       orientToTangent?: boolean;
     }
-    let clickableSeq = 0;
     const registerItem = (group: THREE.Group, meta: OrbitItemMeta) => {
       const isDecorative = !meta.id;
       if (!isDecorative) {
@@ -1150,33 +1125,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         );
         collider.userData = { orbitId: meta.id };
         group.add(collider);
-        // Beacon sized to the collider, so the glow also reads as "this is the
-        // area you can hit".
-        const beacon = new THREE.Sprite(
-          new THREE.SpriteMaterial({
-            map: getBeaconTexture(),
-            transparent: true,
-            opacity: 0.55,
-            depthWrite: false,
-          })
-        );
-        beacon.scale.setScalar(0.62);
-        beacon.renderOrder = 3;
-        group.add(beacon);
-        // Second ring that keeps expanding and fading — the universal "this is
-        // clickable" pulse. Cheaper than a label sprite and language-neutral.
-        const ping = new THREE.Sprite(
-          new THREE.SpriteMaterial({
-            map: getBeaconTexture(),
-            transparent: true,
-            opacity: 0.35,
-            depthWrite: false,
-          })
-        );
-        ping.scale.setScalar(0.62);
-        ping.renderOrder = 2;
-        group.add(ping);
-        group.userData = { ...meta, collider, beacon, ping, beaconIndex: clickableSeq++ };
+        group.userData = { ...meta, collider };
       } else {
         group.userData = { ...meta };
       }
@@ -1630,8 +1579,17 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     // The floor plane is 30x30, so the herd can use the whole stage instead of
     // hugging the orbit rings. 1.48 is the pedestal's outer radius.
     const narrowScreen = typeof window !== 'undefined' && window.innerWidth < 768;
-    const roamMin = narrowScreen ? 1.68 : 2.8;
-    const roamMax = narrowScreen ? 2.35 : 5.8;
+    // 70% of destinations sit in the outer band, 30% drift back toward the
+    // pedestal. Sampling an annulus uniformly already leans outward, but the
+    // inner ring still read as "crowded", so the split is explicit.
+    const innerMin = narrowScreen ? 1.68 : 2.9;
+    const innerMax = narrowScreen ? 1.95 : 3.7;
+    const outerMin = narrowScreen ? 1.95 : 4.4;
+    const outerMax = narrowScreen ? 2.35 : 6.2;
+    const randomRoamRadius = () =>
+      Math.random() < 0.7
+        ? outerMin + Math.random() * (outerMax - outerMin)
+        : innerMin + Math.random() * (innerMax - innerMin);
 
     // Each animal owns a quarter of the stage, so four of them spread out across
     // the floor instead of converging on the same ring.
@@ -1640,7 +1598,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         // +45 deg offset: sectors land on the diagonals, so no animal parks
         // directly behind the avatar where its silhouette overlaps the character.
         const ang = sector * (Math.PI / 2) + Math.PI / 4 + (Math.random() - 0.5) * 1.2;
-        const r = roamMin + Math.random() * (roamMax - roamMin);
+        const r = randomRoamRadius();
         const x = Math.cos(ang) * r;
         const z = Math.sin(ang) * r;
         if (Math.hypot(x - from.x, z - from.z) > 0.75) return new THREE.Vector3(x, 0, z);
@@ -1708,7 +1666,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
               if (spec.mode === 'ground') {
                 entry.sector = groundCount.n % 4;
                 groundCount.n += 1;
-                const spawnR = roamMin + Math.random() * (roamMax - roamMin) * 0.6;
+                const spawnR = randomRoamRadius();
                 const spawnAngle = entry.sector * (Math.PI / 2) + Math.PI / 4 + (Math.random() - 0.5) * 1.0;
                 group.position.set(Math.cos(spawnAngle) * spawnR, 0, Math.sin(spawnAngle) * spawnR);
                 group.rotation.y = Math.random() * Math.PI * 2;
@@ -2375,54 +2333,19 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         const bobY = meta.baseY + Math.sin(elapsed * 2.6 + idx * 1.5) * 0.055;
         group.position.set(x, bobY, z);
 
-        const beacon = meta.beacon as THREE.Sprite | undefined;
-        if (beacon && !meta.beaconFit && elapsed > 1.2) {
-          // Orbit pivots are not model centres (the paper plane sits well off
-          // its anchor), so once the GLB is in, recentre and resize the rings on
-          // the real bounding box.
-          const fitBox = new THREE.Box3();
-          group.traverse((o) => {
-            const mesh = o as THREE.Mesh;
-            if (mesh.isMesh && !mesh.userData?.orbitId) {
-              fitBox.union(new THREE.Box3().setFromObject(mesh));
-            }
-          });
-          if (!fitBox.isEmpty()) {
-            const localCentre = group.worldToLocal(fitBox.getCenter(new THREE.Vector3()));
-            beacon.position.copy(localCentre);
-            const ping = meta.ping as THREE.Sprite | undefined;
-            if (ping) ping.position.copy(localCentre);
-            const span = fitBox.getSize(new THREE.Vector3()).length();
-            meta.beaconSize = Math.max(0.5, Math.min(1.9, span * 0.62));
-            beacon.scale.setScalar(meta.beaconSize);
-          }
-          meta.beaconFit = true;
-        }
-        if (beacon) {
-          const bi = (meta.beaconIndex as number) ?? 0;
-          const hovered = hoveredItemRef.current === group;
-          // First 12s: spotlight one entry at a time, cycling the four, so the
-          // visitor learns "four of these open something" without reading.
-          const intro = Math.max(0, 1 - elapsed / 12);
-          const spotlight = intro > 0 && Math.floor(elapsed / 1.6) % 4 === bi;
-          const breathe = 0.5 + Math.sin(elapsed * 2.2 + bi * 1.3) * 0.12;
-          const ringBase = (meta.beaconSize as number) || 0.62;
-          beacon.scale.setScalar(
-            hovered ? ringBase * 1.35 : ringBase * (1 + (spotlight ? 0.26 : 0) + (breathe - 0.5) * 0.18)
-          );
-          const bm = beacon.material as THREE.SpriteMaterial;
-          bm.opacity = hovered ? 1 : Math.min(0.95, 0.58 + breathe * 0.28 + (spotlight ? 0.3 : 0));
-          bm.color.set(currentPersona.orbitColor || 0x2f6df6);
-
-          const ping = meta.ping as THREE.Sprite | undefined;
-          if (ping) {
-            // Staggered per entry so the four pulses never beat in unison.
-            const phase = (elapsed * 0.4 + bi * 0.25) % 1;
-            const pingBase = (meta.beaconSize as number) || 0.62;
-            ping.scale.setScalar(pingBase * (1 + phase * 1.05));
-            const pm = ping.material as THREE.SpriteMaterial;
-            pm.opacity = (1 - phase) * (hovered ? 0.6 : 0.46);
-            pm.color.set(currentPersona.orbitColor || 0x2f6df6);
+        // Clickable entries swell slightly under the pointer. A ring around the
+        // model changed its silhouette and read as clutter, so the affordance
+        // only shows up on hover; the collider is counter-scaled to keep the hit
+        // area constant and avoid hover flicker at the edge.
+        if (meta.id) {
+          const target = hoveredItemRef.current === group ? 1.12 : 1;
+          const prev = (meta.hoverScale as number) ?? 1;
+          const next = prev + (target - prev) * Math.min(1, delta * 10);
+          if (Math.abs(next - prev) > 0.0005) {
+            meta.hoverScale = next;
+            group.scale.setScalar(next);
+            const col = meta.collider as THREE.Mesh | undefined;
+            if (col) col.scale.setScalar(1 / next);
           }
         }
 
