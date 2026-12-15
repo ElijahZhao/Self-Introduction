@@ -69,6 +69,8 @@ interface AnimalEntry {
   mode: 'ground' | 'air';
   /** ground: wandering target + rest timer */
   target: THREE.Vector3;
+  /** ground: angular home sector so the herd spreads instead of clumping */
+  sector: number;
   state: 'walk' | 'idle';
   timer: number;
   speed: number;
@@ -1574,15 +1576,19 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     // Portrait phone framing is much tighter, so the herd stays in a narrower
     // band there — otherwise every animal sits outside the visible stage. 1.48
     // is the pedestal's outer radius.
+    // The floor plane is 30x30, so the herd can use the whole stage instead of
+    // hugging the orbit rings. 1.48 is the pedestal's outer radius.
     const narrowScreen = typeof window !== 'undefined' && window.innerWidth < 768;
-    const roamMin = narrowScreen ? 1.68 : 2.2;
-    const roamMax = narrowScreen ? 2.35 : 3.6;
+    const roamMin = narrowScreen ? 1.68 : 2.8;
+    const roamMax = narrowScreen ? 2.35 : 5.8;
 
-    // Ground animals roam an annulus clear of the pedestal; retry a few times so
-    // consecutive targets are never on top of each other.
-    const pickGroundTarget = (from: THREE.Vector3) => {
-      for (let i = 0; i < 8; i++) {
-        const ang = Math.random() * Math.PI * 2;
+    // Each animal owns a quarter of the stage, so four of them spread out across
+    // the floor instead of converging on the same ring.
+    const pickGroundTarget = (from: THREE.Vector3, sector: number) => {
+      for (let i = 0; i < 10; i++) {
+        // +45 deg offset: sectors land on the diagonals, so no animal parks
+        // directly behind the avatar where its silhouette overlaps the character.
+        const ang = sector * (Math.PI / 2) + Math.PI / 4 + (Math.random() - 0.5) * 1.2;
         const r = roamMin + Math.random() * (roamMax - roamMin);
         const x = Math.cos(ang) * r;
         const z = Math.sin(ang) * r;
@@ -1597,6 +1603,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       animalsRef.current = [];
       const narrow = narrowScreen;
       const airCount = { n: 0 };
+      const groundCount = { n: 0 };
       ANIMAL_SPECS.forEach((spec) => {
         if (narrow && !spec.mobile) return;
         const group = new THREE.Group();
@@ -1633,6 +1640,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
                 idle,
                 mode: spec.mode,
                 target: new THREE.Vector3(),
+                sector: 0,
                 state: 'idle',
                 // Stagger the first rest so six animals don't step off together.
                 timer: 0.4 + Math.random() * 2.2,
@@ -1647,15 +1655,18 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
               };
 
               if (spec.mode === 'ground') {
-                const r = roamMin + Math.random() * (roamMax - roamMin);
-                group.position.set(Math.cos(spawnAng) * r, 0, Math.sin(spawnAng) * r);
+                entry.sector = groundCount.n % 4;
+                groundCount.n += 1;
+                const spawnR = roamMin + Math.random() * (roamMax - roamMin) * 0.6;
+                const spawnAngle = entry.sector * (Math.PI / 2) + Math.PI / 4 + (Math.random() - 0.5) * 1.0;
+                group.position.set(Math.cos(spawnAngle) * spawnR, 0, Math.sin(spawnAngle) * spawnR);
                 group.rotation.y = Math.random() * Math.PI * 2;
-                entry.target = pickGroundTarget(group.position);
+                entry.target = pickGroundTarget(group.position, entry.sector);
                 idle?.play();
               } else {
                 // Two fliers on separate rings/heights so they never cross.
-                entry.radius = (narrow ? 1.85 : 2.95) + airCount.n * (narrow ? 0.45 : 0.75);
-                entry.height = (narrow ? 1.3 : 1.45) + airCount.n * (narrow ? 0.4 : 0.5);
+                entry.radius = (narrow ? 1.85 : 3.4) + airCount.n * (narrow ? 0.45 : 1.5);
+                entry.height = (narrow ? 1.35 : 1.72) + airCount.n * (narrow ? 0.45 : 0.52);
                 entry.angle = spawnAng;
                 entry.angSpeed = (airCount.n === 0 ? 1 : -1) * (0.2 + airCount.n * 0.07);
                 entry.bobAmp = 0.06 + airCount.n * 0.03;
@@ -1689,7 +1700,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
           if (a.state === 'idle') {
             a.timer -= delta;
             if (a.timer <= 0) {
-              a.target.copy(pickGroundTarget(a.group.position));
+              a.target.copy(pickGroundTarget(a.group.position, a.sector));
               a.state = 'walk';
               a.idle?.fadeOut(0.3);
               a.walk?.reset().fadeIn(0.3).play();
