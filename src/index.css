@@ -230,3 +230,53 @@ html[dir='rtl'] body {
   /* Arabic numerals and Latin fragments inside RTL copy stay upright. */
   font-feature-settings: 'kern' 1;
 }
+
+
+/* Floating name tags for the four clickable orbit entries: the static cue that
+   they open something. Positioned every frame by the render loop, so no React
+   re-render is involved. */
+.entry-chips {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.entry-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 92, 255, 0.4);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 2px 10px rgba(124, 92, 255, 0.16);
+  backdrop-filter: blur(6px);
+  color: #3d3168;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -100%);
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.entry-chip::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7c5cff;
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.16);
+}
+
+@media (max-width: 560px) {
+  .entry-chips {
+    display: none;
+  }
+}

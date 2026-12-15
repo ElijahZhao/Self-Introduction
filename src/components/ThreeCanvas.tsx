@@ -212,6 +212,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   const characterJumpVelocityRef = useRef(0);
   const pointerDownPosRef = useRef({ x: 0, y: 0 });
   const hoveredItemRef = useRef<THREE.Group | null>(null);
+  const chipRefs = useRef<Partial<Record<OrbitModuleId, HTMLDivElement | null>>>({});
 
   // --- Loading orchestration: real aggregated progress across every GLB ---
   // Critical set = current character + 3 interactive orbit GLBs (saturn, earth-moon,
@@ -1053,6 +1054,33 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
 
     // Orbit container: rings + orbiting items live here so a narrow portrait
     // viewport can pull the whole orbit in without scaling the character.
+    const measureEntryTop = (group: THREE.Group) => {
+      // Highest visible vertex in group-local units: the invisible hit sphere and
+      // any hidden placeholder must be skipped, otherwise the tag floats away.
+      group.updateWorldMatrix(true, true);
+      const toLocal = new THREE.Matrix4().copy(group.matrixWorld).invert();
+      const box = new THREE.Box3();
+      const tmp = new THREE.Box3();
+      const mat4 = new THREE.Matrix4();
+      group.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh || mesh.userData?.orbitId || !mesh.visible) return;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        if (mats.every((m) => !m || !m.visible)) return;
+        if (!mesh.geometry) return;
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+        const bb = mesh.geometry.boundingBox;
+        if (!bb) return;
+        mat4.multiplyMatrices(toLocal, mesh.matrixWorld);
+        tmp.copy(bb).applyMatrix4(mat4);
+        if (Number.isFinite(tmp.max.y)) box.union(tmp);
+      });
+      return Number.isFinite(box.max.y) ? box.max.y : 0.4;
+    };
+
+    const chipVec = new THREE.Vector3();
+    const charVec = new THREE.Vector3();
+    const charScreen = new THREE.Vector3();
     const orbitWorld = new THREE.Group();
     scene.add(orbitWorld);
     orbitWorldRef.current = orbitWorld;
@@ -2325,6 +2353,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       }
     }
     const orbitSpeedMultiplier = hoveredItemRef.current ? 0.25 : 1.0;
+      // Torso of the protagonist in screen space: name tags step aside for it.
+      charScreen.set(0, 1.05, 0).project(camera);
       orbitingItemsRef.current.forEach((group, idx) => {
         const meta = group.userData;
         meta.angle += meta.speed * delta * orbitSpeedMultiplier;
@@ -2332,6 +2362,45 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         const z = Math.sin(meta.angle) * meta.radius;
         const bobY = meta.baseY + Math.sin(elapsed * 2.6 + idx * 1.5) * 0.055;
         group.position.set(x, bobY, z);
+
+        // Static affordance: each clickable entry carries a small floating name
+        // tag. Bloom / trail effects are wiped out by this bright stage, and an
+        // outline ring flattened the models' silhouettes, so the cue is a plain
+        // UI chip that stays visible without touching the model.
+        if (meta.id) {
+          const chip = chipRefs.current[meta.id as OrbitModuleId];
+          if (chip) {
+            charVec.copy(charScreen);
+            const worldScale = orbitScaleFor(camera.aspect);
+            // Anchor on the model's real top: several of these groups carry the
+            // mesh well below their origin, so projecting the pivot left the tag
+            // hovering in empty space. The box is measured once, after load.
+            if (meta.chipTop === undefined && elapsed > 3.5) {
+              meta.chipTop = measureEntryTop(group);
+            }
+            const topY =
+              bobY + (((meta.chipTop as number) ?? 0.4) + 0.08) * ((meta.hoverScale as number) || 1);
+            chipVec.set(x * worldScale, topY * worldScale, z * worldScale).project(camera);
+            const w = containerRef.current?.clientWidth ?? 0;
+            const h = containerRef.current?.clientHeight ?? 0;
+            if (chipVec.z < 1 && w > 0) {
+              const rawX = (chipVec.x * 0.5 + 0.5) * w;
+              const rawY = (-chipVec.y * 0.5 + 0.5) * h;
+              // Keep the tag off the protagonist and inside the viewport: a tag
+              // floating over the character's face reads as a glitch.
+              const charX = (charVec.x * 0.5 + 0.5) * w;
+              const charY = (-charVec.y * 0.5 + 0.5) * h;
+              const overCharacter = Math.hypot(rawX - charX, rawY - charY) < h * 0.3;
+              const onScreen = rawX > 34 && rawX < w - 34 && rawY > 96 && rawY < h - 96;
+              const sx = Math.min(Math.max(rawX, 40), w - 40);
+              chip.style.transform = `translate(-50%,-100%) translate(${sx.toFixed(1)}px, ${(rawY - 34).toFixed(1)}px)`;
+              chip.style.opacity =
+                hoveredItemRef.current === group || overCharacter || !onScreen ? '0' : '1';
+            } else {
+              chip.style.opacity = '0';
+            }
+          }
+        }
 
         // Clickable entries swell slightly under the pointer. A ring around the
         // model changed its silhouette and read as clutter, so the affordance
@@ -2347,6 +2416,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
             const col = meta.collider as THREE.Mesh | undefined;
             if (col) col.scale.setScalar(1 / next);
           }
+
         }
 
         if (meta.orientToTangent) {
@@ -2822,5 +2892,24 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeModelId]);
 
-  return <div id="canvas-container" ref={containerRef} aria-label={t('canvas.aria')} />;
+  return (
+    <>
+      <div id="canvas-container" ref={containerRef} aria-label={t('canvas.aria')} />
+      {/* Sibling of the canvas mount point: the renderer wipes that node's
+          children on init, which would take React-managed tags with it. */}
+      <div className="entry-chips" aria-hidden="true">
+        {(['about', 'projects', 'hobbies', 'contact'] as const).map((id) => (
+          <div
+            key={id}
+            className="entry-chip"
+            ref={(el) => {
+              chipRefs.current[id] = el;
+            }}
+          >
+            {t(`dock.module.${id}`)}
+          </div>
+        ))}
+      </div>
+    </>
+  );
 };
