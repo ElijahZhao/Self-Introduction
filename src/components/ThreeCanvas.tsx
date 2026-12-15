@@ -1928,13 +1928,15 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       speed: 0.55,
       // Wide patrol band r≈2.6–3.8 (east half, x>0) so the knight roams a
       // much larger arc instead of hugging the inner orbit ring.
+      // Wide patrol band r≈3.7–6.0 (east half) so the knight works the outer
+      // court with the animals instead of circling the pedestal.
       path: [
-        new THREE.Vector3(3.7, 0, 0.6),
-        new THREE.Vector3(3.45, 0, -0.9),
-        new THREE.Vector3(2.9, 0, -1.5),
-        new THREE.Vector3(2.7, 0, -0.6),
-        new THREE.Vector3(2.85, 0, 0.9),
-        new THREE.Vector3(3.4, 0, 1.5),
+        new THREE.Vector3(5.45, 0, 1.6),
+        new THREE.Vector3(4.15, 0, 3.0),
+        new THREE.Vector3(3.6, 0, 1.0),
+        new THREE.Vector3(3.95, 0, -0.9),
+        new THREE.Vector3(5.2, 0, -1.75),
+        new THREE.Vector3(5.95, 0, 0.45),
       ],
     });
     scene.add(knightWanderGroup);
@@ -1945,13 +1947,14 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       baseY: 0,
       speed: 0.4,
       // Wide patrol band r≈2.65–3.7 (west half, x<0), mirrored to the knight.
+      // Mirrored wide band (west half), r≈3.6–5.9.
       path: [
-        new THREE.Vector3(-3.6, 0, 0.7),
-        new THREE.Vector3(-3.3, 0, -1.1),
-        new THREE.Vector3(-2.75, 0, -1.5),
-        new THREE.Vector3(-2.6, 0, -0.5),
-        new THREE.Vector3(-2.7, 0, 0.9),
-        new THREE.Vector3(-3.3, 0, 1.4),
+        new THREE.Vector3(-5.35, 0, 1.5),
+        new THREE.Vector3(-4.05, 0, 2.95),
+        new THREE.Vector3(-3.55, 0, 0.95),
+        new THREE.Vector3(-3.85, 0, -0.95),
+        new THREE.Vector3(-5.15, 0, -1.7),
+        new THREE.Vector3(-5.85, 0, 0.4),
       ],
     });
     scene.add(mageWanderGroup);
@@ -2386,16 +2389,18 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
             if (chipVec.z < 1 && w > 0) {
               const rawX = (chipVec.x * 0.5 + 0.5) * w;
               const rawY = (-chipVec.y * 0.5 + 0.5) * h;
-              // Keep the tag off the protagonist and inside the viewport: a tag
-              // floating over the character's face reads as a glitch.
+              // A tag over the protagonist's face reads as a glitch: instead of
+              // hiding it (which left only two of the four visible most of the
+              // time), lift it clear of the head so every entry keeps its label.
               const charX = (charVec.x * 0.5 + 0.5) * w;
               const charY = (-charVec.y * 0.5 + 0.5) * h;
-              const overCharacter = Math.hypot(rawX - charX, rawY - charY) < h * 0.3;
-              const onScreen = rawX > 34 && rawX < w - 34 && rawY > 96 && rawY < h - 96;
+              const overCharacter =
+                Math.abs(rawX - charX) < h * 0.11 && Math.abs(rawY - charY) < h * 0.24;
+              const onScreen = rawX > 18 && rawX < w - 18;
               const sx = Math.min(Math.max(rawX, 40), w - 40);
-              chip.style.transform = `translate(-50%,-100%) translate(${sx.toFixed(1)}px, ${(rawY - 34).toFixed(1)}px)`;
-              chip.style.opacity =
-                hoveredItemRef.current === group || overCharacter || !onScreen ? '0' : '1';
+              const sy = overCharacter ? charY - h * 0.29 : rawY - 26;
+              chip.style.transform = `translate(-50%,-100%) translate(${sx.toFixed(1)}px, ${Math.max(sy, 78).toFixed(1)}px)`;
+              chip.style.opacity = hoveredItemRef.current === group || !onScreen ? '0' : '1';
             } else {
               chip.style.opacity = '0';
             }
