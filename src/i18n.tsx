@@ -277,6 +277,27 @@ export const UI: Record<string, UIEntry> = {
     fr: 'Toile interactive 3D : personnage et orbite',
     ar: 'لوحة تفاعلية ثلاثية الأبعاد للشخصية والمدار',
   },
+  // Visitor avatar / roam mode
+  'roam.enter': { zh: '进入漫游', en: 'Enter roam', es: 'Explorar', de: 'Freies Laufen', fr: 'Se balader', ar: 'التجول' },
+  'roam.exit': { zh: '退出漫游', en: 'Exit roam', es: 'Salir', de: 'Laufen beenden', fr: 'Quitter', ar: 'إنهاء التجول' },
+  'roam.bubble.title': { zh: '我是访客化身', en: "I'm your visitor avatar", es: 'Soy tu avatar de visita', de: 'Ich bin dein Besucher-Avatar', fr: 'Je suis votre avatar visiteur', ar: 'أنا تجسيدك كزائر' },
+  'roam.bubble.body': {
+    zh: '点右下角「🎮 进入漫游」，就能操控我去逛这个场景。',
+    en: 'Tap “🎮 Enter roam” at the bottom right and you can drive me around.',
+    es: 'Pulsa «🎮 Explorar» abajo a la derecha y podrás llevarme por la escena.',
+    de: 'Tippe unten rechts auf „🎮 Freies Laufen“ und du steuerst mich durch die Szene.',
+    fr: 'Touchez « 🎮 Se balader » en bas à droite pour me piloter dans la scène.',
+    ar: 'اضغط «🎮 التجول» أسفل اليمين لتقودني في المشهد.',
+  },
+  'roam.hint': {
+    zh: 'WASD / 方向键移动 · Esc 退出',
+    en: 'WASD / arrows to move · Esc to exit',
+    es: 'WASD / flechas para moverte · Esc para salir',
+    de: 'WASD / Pfeiltasten zum Bewegen · Esc zum Beenden',
+    fr: 'WASD / flèches pour bouger · Échap pour sortir',
+    ar: 'WASD / الأسهم للحركة · Esc للخروج',
+  },
+
   'orbit.hover.default': { zh: '关于我', en: 'About', es: 'Sobre mí', de: 'Über mich', fr: 'À propos', ar: 'نبذة عني' },
   'orbit.hover.cta': {
     zh: '点击探索',

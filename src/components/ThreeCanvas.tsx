@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -213,6 +213,15 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   const pointerDownPosRef = useRef({ x: 0, y: 0 });
   const hoveredItemRef = useRef<THREE.Group | null>(null);
   const chipRefs = useRef<Partial<Record<OrbitModuleId, HTMLDivElement | null>>>({});
+  const visitorRef = useRef<{
+    group: THREE.Group;
+    mixer: THREE.AnimationMixer | null;
+    walk: THREE.AnimationAction | null;
+    idle: THREE.AnimationAction | null;
+  } | null>(null);
+  const roamApiRef = useRef<{ enter: () => void; exit: () => void } | null>(null);
+  const bubbleRef = useRef<HTMLDivElement | null>(null);
+  const [roamOn, setRoamOn] = useState(false);
 
   // --- Loading orchestration: real aggregated progress across every GLB ---
   // Critical set = current character + 3 interactive orbit GLBs (saturn, earth-moon,
@@ -1578,6 +1587,96 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     };
 
     // -------------------------------------------------------------------------
+    // Visitor avatar (roam mode). Corgi from the same CC0 gobkit pack as the
+    // scene animals: neutral, cute, and it ships idle/walk clips, so taking
+    // control never looks like sliding a statue. It waits in the outer court
+    // until the visitor presses the roam button.
+    // -------------------------------------------------------------------------
+    const visitorGroup = new THREE.Group();
+    visitorGroup.position.set(4.6, 0, 1.7);
+    visitorGroup.rotation.y = -2.2;
+    scene.add(visitorGroup);
+    const visitor: {
+      group: THREE.Group;
+      mixer: THREE.AnimationMixer | null;
+      walk: THREE.AnimationAction | null;
+      idle: THREE.AnimationAction | null;
+    } = { group: visitorGroup, mixer: null, walk: null, idle: null };
+    visitorRef.current = visitor;
+
+    gltfOrbitLoader.load('models/visitor/Corgi.glb', (gltf) => {
+      const s = gltf.scene;
+      s.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(s);
+      const size = box.getSize(new THREE.Vector3());
+      const k = size.y > 0.001 ? 0.62 / size.y : 1;
+      s.scale.setScalar(k);
+      box.setFromObject(s);
+      s.position.y -= box.min.y;
+      s.traverse((c) => {
+        const mesh = c as THREE.Mesh;
+        if (mesh.isMesh) {
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+        }
+      });
+      visitorGroup.add(s);
+      const mixer = new THREE.AnimationMixer(s);
+      const idleClip = gltf.animations.find((a) => /idle/i.test(a.name)) || null;
+      const walkClip = gltf.animations.find((a) => /walk/i.test(a.name)) || null;
+      visitor.mixer = mixer;
+      visitor.idle = idleClip ? mixer.clipAction(idleClip) : null;
+      visitor.walk = walkClip ? mixer.clipAction(walkClip) : null;
+      visitor.idle?.play();
+    });
+
+    const roam = {
+      active: false,
+      snapCam: false,
+      seen: false,
+      yaw: visitorGroup.rotation.y,
+      keys: new Set<string>(),
+      savedPos: new THREE.Vector3(),
+      savedTarget: new THREE.Vector3(),
+    };
+
+    const setRoam = (on: boolean) => {
+      if (roam.active === on) return;
+      roam.active = on;
+      setRoamOn(on);
+      if (on) {
+        roam.seen = true;
+        roam.savedPos.copy(camera.position);
+        roam.savedTarget.copy(controls.target);
+        controls.enabled = false;
+        roam.snapCam = true;
+        hoveredItemRef.current = null;
+        callbacksRef.current.onHoverOrbitItem?.(null);
+        roam.yaw = visitorGroup.rotation.y;
+      } else {
+        controls.enabled = true;
+        camera.position.copy(roam.savedPos);
+        controls.target.copy(roam.savedTarget);
+        camera.lookAt(roam.savedTarget);
+        controls.update();
+        visitor.walk?.fadeOut(0.2);
+        visitor.idle?.reset().fadeIn(0.2).play();
+        for (const w of wanderersRef.current) w.group.visible = true;
+      }
+    };
+    roamApiRef.current = { enter: () => setRoam(true), exit: () => setRoam(false) };
+
+    const handleRoamKeyDown = (e: KeyboardEvent) => {
+      if (!roam.active) return;
+      roam.keys.add(e.code);
+      if (e.code === 'Escape') setRoam(false);
+      if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
+    };
+    const handleRoamKeyUp = (e: KeyboardEvent) => {
+      roam.keys.delete(e.code);
+    };
+
+    // -------------------------------------------------------------------------
     // Decorative chibi animals (gobkit free pack, CC0). Four amble at random on
     // the floor, two circle overhead. Pure scenery — deliberately outside the
     // visitor-NPC system, so they never take input or block a click.
@@ -2100,6 +2199,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     };
 
     const handlePointerDown = (e: PointerEvent) => {
+      if (roam.active) return;
       pointerDownPosRef.current = { x: e.clientX, y: e.clientY };
       updateMouseCoords(e);
       isDraggingRef.current = true;
@@ -2109,6 +2209,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     };
 
     const handlePointerMove = (e: PointerEvent) => {
+      if (roam.active) return;
       updateMouseCoords(e);
 
       if (isDraggingRef.current) {
@@ -2259,6 +2360,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     window.addEventListener('pointermove', handlePointerMove);
     window.addEventListener('pointerup', handlePointerUp);
     window.addEventListener('resize', handleResize);
+    window.addEventListener('keydown', handleRoamKeyDown);
+    window.addEventListener('keyup', handleRoamKeyUp);
 
     // -------------------------------------------------------------------------
     // Animation Loop
@@ -2271,8 +2374,147 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
 
-      // Update orbit controls damping
-      if (controlsRef.current) controlsRef.current.update();
+      // Update orbit controls damping (skip while the visitor is driving)
+      if (controlsRef.current?.enabled) controlsRef.current.update();
+
+      // ---- Roam mode: third-person control of the visitor avatar -------------
+      if (roam.active) {
+        const fwd = new THREE.Vector3();
+        camera.getWorldDirection(fwd);
+        fwd.y = 0;
+        if (fwd.lengthSq() < 1e-6) fwd.set(0, 0, -1);
+        fwd.normalize();
+        const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+        const move = new THREE.Vector3();
+        const keys = roam.keys;
+        if (keys.has('KeyW') || keys.has('ArrowUp')) move.add(fwd);
+        if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(fwd);
+        if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
+        if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
+
+        if (move.lengthSq() > 1e-4) {
+          move.normalize();
+          visitorGroup.position.addScaledVector(move, 2.15 * delta);
+          roam.yaw = Math.atan2(move.x, move.z);
+          if (visitor.walk && visitor.idle && !visitor.walk.isRunning()) {
+            visitor.idle.fadeOut(0.16);
+            visitor.walk.reset().fadeIn(0.16).play();
+          }
+        } else if (visitor.idle && visitor.walk && !visitor.idle.isRunning()) {
+          visitor.walk.fadeOut(0.16);
+          visitor.idle.reset().fadeIn(0.16).play();
+        }
+
+        // Stay on the stage and never walk through a clickable orbiter.
+        const rr = Math.hypot(visitorGroup.position.x, visitorGroup.position.z);
+        if (rr > 8.4) {
+          visitorGroup.position.x *= 8.4 / rr;
+          visitorGroup.position.z *= 8.4 / rr;
+        }
+        for (const g of orbitingItemsRef.current) {
+          if (!g.userData?.id) continue;
+          const dx = visitorGroup.position.x - g.position.x;
+          const dz = visitorGroup.position.z - g.position.z;
+          const d = Math.hypot(dx, dz);
+          if (d < 0.62 && d > 1e-4) {
+            visitorGroup.position.x = g.position.x + (dx / d) * 0.62;
+            visitorGroup.position.z = g.position.z + (dz / d) * 0.62;
+          }
+        }
+
+        // The knight and the mage give the avatar room: they step aside rather
+        // than standing in the lens or walking through the corgi.
+        for (const w of wanderersRef.current) {
+          const dx = w.group.position.x - visitorGroup.position.x;
+          const dz = w.group.position.z - visitorGroup.position.z;
+          const d = Math.hypot(dx, dz);
+          if (d < 3.0) {
+            const nx = d > 1e-4 ? dx / d : 1;
+            const nz = d > 1e-4 ? dz / d : 0;
+            const step = Math.min((3.0 - d) * delta * 2.2, 0.12);
+            w.group.position.x += nx * step;
+            w.group.position.z += nz * step;
+          }
+        }
+
+        let dy = roam.yaw - visitorGroup.rotation.y;
+        while (dy > Math.PI) dy -= Math.PI * 2;
+        while (dy < -Math.PI) dy += Math.PI * 2;
+        visitorGroup.rotation.y += dy * Math.min(1, delta * 10);
+
+        // Camera trails behind the avatar's shoulders and eases in.
+        const back = new THREE.Vector3(Math.sin(visitorGroup.rotation.y), 0, Math.cos(visitorGroup.rotation.y));
+        const desired = new THREE.Vector3(
+          visitorGroup.position.x - back.x * 3.95,
+          1.86,
+          visitorGroup.position.z - back.z * 3.95
+        );
+        // Keep the lens out of the knight, the mage and the orbiting entries:
+        // without this the follow cam ends up inside a model and fills the
+        // screen with a shoulder plate.
+        // An armoured knight is roughly 1.6 units wide: anything closer than
+        // that fills the lens, so the follow cam shoulders its way outward and
+        // lifts a little instead of clipping through.
+        for (const g of orbitingItemsRef.current) {
+          if (!g.userData?.id) continue;
+          const dx = desired.x - g.position.x;
+          const dz = desired.z - g.position.z;
+          const bd = Math.hypot(dx, dz);
+          if (bd < 1.3 && bd > 1e-4) {
+            desired.x = g.position.x + (dx / bd) * 1.3;
+            desired.z = g.position.z + (dz / bd) * 1.3;
+          }
+        }
+        for (const w of wanderersRef.current) {
+          const dx = desired.x - w.group.position.x;
+          const dz = desired.z - w.group.position.z;
+          if (Math.hypot(dx, dz) < 2.4) desired.y += 1.15;
+        }
+        if (roam.snapCam) {
+          camera.position.copy(desired);
+          roam.snapCam = false;
+        } else {
+          camera.position.lerp(desired, 1 - Math.exp(-delta * 3.1));
+        }
+        camera.lookAt(visitorGroup.position.x, 0.5, visitorGroup.position.z);
+
+        // A knight standing inside the lens ruins the shot; while roaming the
+        // two background characters drop out when they get too close and return
+        // once the camera has moved on.
+        for (const w of wanderersRef.current) {
+          const cd = Math.hypot(
+            w.group.position.x - camera.position.x,
+            w.group.position.z - camera.position.z
+          );
+          w.group.visible = cd > 2.6;
+        }
+      }
+      if (visitor.mixer) visitor.mixer.update(delta);
+
+      // Name tags follow their models; keep them hidden while roaming.
+      if (roam.active) {
+        (['about', 'projects', 'hobbies', 'contact'] as const).forEach((id) => {
+          const chip = chipRefs.current[id];
+          if (chip) chip.style.opacity = '0';
+        });
+      }
+      if (bubbleRef.current) {
+        const bp = new THREE.Vector3(
+          visitorGroup.position.x,
+          1.02,
+          visitorGroup.position.z
+        ).project(camera);
+        const bw = containerRef.current?.clientWidth ?? 0;
+        const bh = containerRef.current?.clientHeight ?? 0;
+        if (roam.active || roam.seen || bp.z >= 1 || bw <= 0) {
+          bubbleRef.current.style.opacity = '0';
+        } else {
+          const bx = Math.min(Math.max((bp.x * 0.5 + 0.5) * bw, 110), bw - 110);
+          const by = Math.min(Math.max((-bp.y * 0.5 + 0.5) * bh - 26, 90), bh - 120);
+          bubbleRef.current.style.transform = `translate(-50%,-100%) translate(${bx.toFixed(1)}px, ${by.toFixed(1)}px)`;
+          bubbleRef.current.style.opacity = '1';
+        }
+      }
 
       // Update Skeletal Animations (Character)
       if (mixerRef.current) {
@@ -2372,7 +2614,9 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         // UI chip that stays visible without touching the model.
         if (meta.id) {
           const chip = chipRefs.current[meta.id as OrbitModuleId];
-          if (chip) {
+          if (chip && roam.active) {
+            chip.style.opacity = '0';
+          } else if (chip) {
             charVec.copy(charScreen);
             const worldScale = orbitScaleFor(camera.aspect);
             // Anchor on the model's real top: several of these groups carry the
@@ -2608,6 +2852,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleRoamKeyDown);
+      window.removeEventListener('keyup', handleRoamKeyUp);
       renderer.dispose();
       if (container.contains(domEl)) {
         container.removeChild(domEl);
@@ -2915,6 +3161,24 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
           </div>
         ))}
       </div>
+      <button
+        type="button"
+        className="roam-toggle"
+        style={
+          roamOn
+            ? { background: 'rgba(61, 49, 104, 0.92)', color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }
+            : undefined
+        }
+        onClick={() => (roamOn ? roamApiRef.current?.exit() : roamApiRef.current?.enter())}
+      >
+        <span aria-hidden="true">{roamOn ? '🚪' : '🎮'}</span>
+        {roamOn ? t('roam.exit') : t('roam.enter')}
+      </button>
+      <div className="visitor-bubble" ref={bubbleRef}>
+        <b>{t('roam.bubble.title')}</b>
+        <span>{t('roam.bubble.body')}</span>
+      </div>
+      {roamOn && <div className="roam-hint">{t('roam.hint')}</div>}
     </>
   );
 };
