@@ -60,6 +60,28 @@ interface ActivePunch {
   duration: number;
 }
 
+/** Decorative chibi animal — ground ones amble at random, air ones circle. */
+interface AnimalEntry {
+  group: THREE.Group;
+  mixer: THREE.AnimationMixer;
+  walk: THREE.AnimationAction | null;
+  idle: THREE.AnimationAction | null;
+  mode: 'ground' | 'air';
+  /** ground: wandering target + rest timer */
+  target: THREE.Vector3;
+  state: 'walk' | 'idle';
+  timer: number;
+  speed: number;
+  /** air: orbit parameters */
+  radius: number;
+  height: number;
+  angle: number;
+  angSpeed: number;
+  bobAmp: number;
+  bobPhase: number;
+  t: number;
+}
+
 // Boost base-color texture saturation without touching scene lighting.
 // Re-renders the texture through a canvas with CSS saturate filter, keeps
 // brightness (lighting domain) untouched. Returns a new texture (or the
@@ -169,6 +191,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   const orbitRingsRef = useRef<THREE.Object3D[]>([]);
   const orbitWorldRef = useRef<THREE.Group | null>(null);
   const wanderersRef = useRef<WandererEntry[]>([]);
+  const animalsRef = useRef<AnimalEntry[]>([]);
   const rippleRingsRef = useRef<{ mesh: THREE.Mesh; active: boolean; age: number; delay: number }[]>([]);
   const ambientParticlesRef = useRef<{
     group: THREE.Group | null;
@@ -1524,6 +1547,190 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       }
     };
 
+    // -------------------------------------------------------------------------
+    // Decorative chibi animals (gobkit free pack, CC0). Four amble at random on
+    // the floor, two circle overhead. Pure scenery — deliberately outside the
+    // visitor-NPC system, so they never take input or block a click.
+    // -------------------------------------------------------------------------
+    const ANIMAL_SPECS: {
+      file: string;
+      mode: 'ground' | 'air';
+      /** Target height in scene units (a rigged human is ~0.8). */
+      height: number;
+      /** Native model height, measured off-screen — rigged Box3 is unreliable. */
+      nativeHeight: number;
+      speed: number;
+      /** Include this one on narrow screens (phones get a reduced set). */
+      mobile?: boolean;
+    }[] = [
+      { file: 'Hare.glb', mode: 'ground', height: 0.32, nativeHeight: 5.0, speed: 0.52 },
+      { file: 'Squirrel.glb', mode: 'ground', height: 0.28, nativeHeight: 5.0, speed: 0.46 },
+      { file: 'Hedgehog.glb', mode: 'ground', height: 0.24, nativeHeight: 5.0, speed: 0.3 },
+      { file: 'Fox.glb', mode: 'ground', height: 0.40, nativeHeight: 4.06, speed: 0.58 },
+      { file: 'RockhopperPenguin.glb', mode: 'air', height: 0.52, nativeHeight: 5.0, speed: 0, mobile: true },
+      { file: 'Peacock.glb', mode: 'air', height: 0.54, nativeHeight: 5.0, speed: 0, mobile: true },
+    ];
+
+    // Portrait phone framing is much tighter, so the herd stays in a narrower
+    // band there — otherwise every animal sits outside the visible stage. 1.48
+    // is the pedestal's outer radius.
+    const narrowScreen = typeof window !== 'undefined' && window.innerWidth < 768;
+    const roamMin = narrowScreen ? 1.68 : 2.2;
+    const roamMax = narrowScreen ? 2.35 : 3.6;
+
+    // Ground animals roam an annulus clear of the pedestal; retry a few times so
+    // consecutive targets are never on top of each other.
+    const pickGroundTarget = (from: THREE.Vector3) => {
+      for (let i = 0; i < 8; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const r = roamMin + Math.random() * (roamMax - roamMin);
+        const x = Math.cos(ang) * r;
+        const z = Math.sin(ang) * r;
+        if (Math.hypot(x - from.x, z - from.z) > 0.75) return new THREE.Vector3(x, 0, z);
+      }
+      return new THREE.Vector3(-from.x, 0, -from.z);
+    };
+
+    const loadAnimals = () => {
+      // StrictMode (and any re-entry) runs the effect twice; without this reset
+      // every animal would load again and the scene would hold two herds.
+      animalsRef.current = [];
+      const narrow = narrowScreen;
+      const airCount = { n: 0 };
+      ANIMAL_SPECS.forEach((spec) => {
+        if (narrow && !spec.mobile) return;
+        const group = new THREE.Group();
+        const urls = getModelCandidateUrls(`models/animals/${spec.file}`);
+        const load = (idx = 0) => {
+          if (idx >= urls.length) return;
+          gltfOrbitLoader.load(
+            urls[idx],
+            (gltf) => {
+              const s = gltf.scene;
+              s.scale.setScalar(spec.height / spec.nativeHeight);
+              s.traverse((child) => {
+                const mesh = child as THREE.Mesh;
+                if (mesh.isMesh) {
+                  mesh.castShadow = true;
+                  mesh.receiveShadow = false;
+                }
+              });
+              group.add(s);
+
+              const mixer = new THREE.AnimationMixer(s);
+              const byName = (kw: string) =>
+                gltf.animations.find((c) => c.name.toLowerCase().includes(kw)) || null;
+              const walkClip = byName('walk');
+              const idleClip = byName('idle');
+              const walk = walkClip ? mixer.clipAction(walkClip) : null;
+              const idle = idleClip ? mixer.clipAction(idleClip) : null;
+
+              const spawnAng = Math.random() * Math.PI * 2;
+              const entry: AnimalEntry = {
+                group,
+                mixer,
+                walk,
+                idle,
+                mode: spec.mode,
+                target: new THREE.Vector3(),
+                state: 'idle',
+                // Stagger the first rest so six animals don't step off together.
+                timer: 0.4 + Math.random() * 2.2,
+                speed: spec.speed,
+                radius: 0,
+                height: 0,
+                angle: 0,
+                angSpeed: 0,
+                bobAmp: 0,
+                bobPhase: 0,
+                t: Math.random() * 8,
+              };
+
+              if (spec.mode === 'ground') {
+                const r = roamMin + Math.random() * (roamMax - roamMin);
+                group.position.set(Math.cos(spawnAng) * r, 0, Math.sin(spawnAng) * r);
+                group.rotation.y = Math.random() * Math.PI * 2;
+                entry.target = pickGroundTarget(group.position);
+                idle?.play();
+              } else {
+                // Two fliers on separate rings/heights so they never cross.
+                entry.radius = (narrow ? 1.85 : 2.95) + airCount.n * (narrow ? 0.45 : 0.75);
+                entry.height = (narrow ? 1.3 : 1.45) + airCount.n * (narrow ? 0.4 : 0.5);
+                entry.angle = spawnAng;
+                entry.angSpeed = (airCount.n === 0 ? 1 : -1) * (0.2 + airCount.n * 0.07);
+                entry.bobAmp = 0.06 + airCount.n * 0.03;
+                entry.bobPhase = Math.random() * Math.PI * 2;
+                airCount.n += 1;
+                group.position.set(
+                  Math.cos(entry.angle) * entry.radius,
+                  entry.height,
+                  Math.sin(entry.angle) * entry.radius * 0.82
+                );
+                walk?.play();
+              }
+
+              scene.add(group);
+              animalsRef.current.push(entry);
+              reportModelArrived(`models/animals/${spec.file}`);
+            },
+            undefined,
+            () => load(idx + 1)
+          );
+        };
+        load();
+      });
+    };
+
+    const updateAnimals = (delta: number) => {
+      const dir = new THREE.Vector3();
+      for (const a of animalsRef.current) {
+        a.t += delta;
+        if (a.mode === 'ground') {
+          if (a.state === 'idle') {
+            a.timer -= delta;
+            if (a.timer <= 0) {
+              a.target.copy(pickGroundTarget(a.group.position));
+              a.state = 'walk';
+              a.idle?.fadeOut(0.3);
+              a.walk?.reset().fadeIn(0.3).play();
+            }
+          } else {
+            dir.set(a.target.x - a.group.position.x, 0, a.target.z - a.group.position.z);
+            const dist = dir.length();
+            if (dist < 0.08) {
+              a.state = 'idle';
+              a.timer = 1.2 + Math.random() * 3.4;
+              a.walk?.fadeOut(0.3);
+              a.idle?.reset().fadeIn(0.3).play();
+            } else {
+              dir.normalize();
+              const step = Math.min(a.speed * delta, dist);
+              a.group.position.x += dir.x * step;
+              a.group.position.z += dir.z * step;
+              // Models are authored facing +Z.
+              const yaw = Math.atan2(dir.x, dir.z);
+              let dy = yaw - a.group.rotation.y;
+              while (dy > Math.PI) dy -= Math.PI * 2;
+              while (dy < -Math.PI) dy += Math.PI * 2;
+              a.group.rotation.y += dy * Math.min(1, delta * 6);
+            }
+          }
+        } else {
+          a.angle += a.angSpeed * delta;
+          a.group.position.set(
+            Math.cos(a.angle) * a.radius,
+            a.height + Math.sin(a.t * 1.3 + a.bobPhase) * a.bobAmp,
+            Math.sin(a.angle) * a.radius * 0.82
+          );
+          a.group.rotation.y = Math.atan2(-Math.sin(a.angle), Math.cos(a.angle) * 0.82);
+          a.group.rotation.z = Math.sin(a.t * 0.9 + a.bobPhase) * 0.14;
+        }
+        a.mixer.update(delta);
+      }
+    };
+
+    loadAnimals();
+
     // Tiny planet (outer-most orbit)
     const tinyPlanetGroup = new THREE.Group();
     loadDecorativeOrb(tinyPlanetGroup, 'orb-planet_5-transformed.glb', 0.4);
@@ -2024,6 +2231,9 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       // Update wandering blocky characters (idle ↔ walk along their path)
       updateWanderers(delta);
 
+      // Decorative animals: ground roamers + airborne fliers
+      updateAnimals(delta);
+
       // Smooth rotation dampening
       currentRotationYRef.current += (targetRotationYRef.current - currentRotationYRef.current) * 0.11;
       const rot = currentRotationYRef.current;
@@ -2273,6 +2483,11 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
 
     return () => {
       cancelAnimationFrame(animId);
+      for (const a of animalsRef.current) {
+        scene.remove(a.group);
+        a.mixer.stopAllAction();
+      }
+      animalsRef.current = [];
       if (controlsRef.current) {
         controlsRef.current.dispose();
         controlsRef.current = null;

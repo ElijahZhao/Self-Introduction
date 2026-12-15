@@ -35,3 +35,6 @@ blob-report/
 
 # Local one-off QA screenshots (music player / copy audits); not product assets
 audit-evidence/
+
+# Scratch viewers/screenshots used while vetting 3D models
+_npc_tmp/
