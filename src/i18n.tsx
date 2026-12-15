@@ -312,8 +312,17 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // language the visitor came from; the preference still persists after.
       const queryLang = new URLSearchParams(window.location.search).get('lang');
       if (isLang(queryLang)) return queryLang;
+      // A returning visitor's explicit in-app choice wins over the snapshot
+      // file they landed on, so switching to Chinese on en.html survives a
+      // reload (setLang persists the choice and drops ?lang for zh).
       const saved = localStorage.getItem(STORAGE_KEY);
       if (isLang(saved)) return saved;
+      // Build-time home snapshots (en.html, ar.html, ...) embed their language
+      // so a first visitor without a saved preference gets the page language.
+      const snapshotLang = (
+        window as unknown as { __INITIAL_LANG__?: unknown }
+      ).__INITIAL_LANG__;
+      if (typeof snapshotLang === 'string' && isLang(snapshotLang)) return snapshotLang;
       // Browser language heuristic for first visit
       const browserLang = navigator.language?.toLowerCase() || '';
       if (browserLang.startsWith('zh')) return 'zh';

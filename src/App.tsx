@@ -142,6 +142,13 @@ const AppInner: React.FC = () => {
       document.removeEventListener('keydown', onKey);
     };
   }, [immersive]);
+
+  // The #static-intro block is the no-JS / crawler fallback living outside
+  // #root. Once the interactive app has mounted, remove it so screen readers
+  // do not traverse a second, non-reactive copy of the biography.
+  useEffect(() => {
+    document.getElementById('static-intro')?.remove();
+  }, []);
   const handleToggleFullscreen = () => {
     const fsApiAvailable = typeof document.documentElement.requestFullscreen === 'function';
     if (immersive) {

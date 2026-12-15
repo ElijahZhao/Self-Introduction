@@ -1,0 +1,152 @@
+{
+  "zh": {
+    "htmlLang": "zh-CN",
+    "ogLocale": "zh_CN",
+    "title": "Elijah Zhao（Yulin Zhao）· 3D 互动个人星轨展台",
+    "description": "3D 互动个人展台：Elijah Zhao（Yulin Zhao），人工智能专业本科生，本科阶段多方向探索中。项目覆盖推荐系统、计算机视觉、健康 AI、全栈与 3D 交互，支持中/英/西/德/法/阿六语。",
+    "jobTitle": "人工智能专业本科生 · 多方向探索阶段",
+    "h1": "Elijah Zhao（Yulin Zhao）· 3D 互动个人星轨展台",
+    "paragraphs": [
+      "我是 Yulin Zhao（Elijah Zhao），河南财经政法大学人工智能专业本科生（2023.09–2027.07，平均分 88.08/100），目前处于本科阶段的广泛探索期，尚未把自己固定在某一个单一研究方向。我做过推荐系统、计算机视觉、多模态学习、RAG 与 3D 交互可视化等不同方向的探索；其中推荐系统和计算机视觉是目前项目里做得最多的样本，但它们是探索样本，不是已经定型的研究标签。",
+      "我已持续完成 7 个开源项目（CineRec、AeroRec、MetaNutri、PixelForge、Travel Footprint、Holo Card Studio 与本展台）与 5 篇预印本，并有北京神州鲲泰算法工程师实习经历（南航 APP 推荐算法落地）。这个展台用手办角色、星轨环绕物和语音讲解介绍我的经历与项目，全部为纯前端实现，可直接在浏览器中运行。"
+    ],
+    "navHeading": "展台板块",
+    "colon": "：",
+    "nav": [
+      { "href": "?p=about", "label": "关于我", "hint": "教育背景、公开可查的经历与当前探索方向。" },
+      { "href": "?p=projects", "label": "代表作品", "hint": "7 个开源项目与实习中的工程实践。" },
+      { "href": "?p=hobbies", "label": "技能图谱", "hint": "技术栈与工具链。" },
+      { "href": "?p=contact", "label": "联络交流", "hint": "GitHub 与邮件联系方式。" }
+    ],
+    "reposHeading": "代码仓库",
+    "repos": [
+      { "href": "https://github.com/ElijahZhao", "label": "GitHub · ElijahZhao", "hint": "主账号" },
+      { "href": "https://github.com/Elijah-Lin-Dancer", "label": "GitHub · Elijah-Lin-Dancer", "hint": "游戏开发" }
+    ]
+  },
+  "en": {
+    "htmlLang": "en",
+    "ogLocale": "en_US",
+    "title": "Elijah Zhao (Yulin Zhao) · Interactive 3D Portfolio",
+    "description": "Interactive 3D portfolio of Elijah Zhao (Yulin Zhao), an AI undergraduate exploring recommender systems, computer vision, health AI, full-stack work and 3D web. Available in Chinese, English, Spanish, German, French and Arabic.",
+    "jobTitle": "AI undergraduate · exploring multiple directions",
+    "h1": "Elijah Zhao (Yulin Zhao) · Interactive 3D Orbit Portfolio",
+    "paragraphs": [
+      "I am Yulin Zhao (Elijah Zhao), an AI undergraduate at Henan University of Economics and Law (2023.09–2027.07, GPA 88.08/100). I am currently in a broad exploration phase and have not fixed myself on a single research direction. I have explored recommender systems, computer vision, multimodal learning, RAG and 3D interactive visualization; recommenders and vision are the areas with the most project samples so far, but they are exploration samples rather than a settled research label.",
+      "I have built 7 open-source projects (CineRec, AeroRec, MetaNutri, PixelForge, Travel Footprint, Holo Card Studio and this showcase) and 5 preprints, and I interned as an algorithm engineer at Beijing Shenzhou Kuntai, working on recommendation features for the China Southern Airlines app. This site presents my background and projects through an interactive 3D avatar, orbiting exhibits and voice narration. It is a purely frontend application that runs directly in the browser."
+    ],
+    "navHeading": "Explore the showcase",
+    "colon": ": ",
+    "nav": [
+      { "href": "?p=about", "label": "About", "hint": "education, publicly verifiable experience and current exploration." },
+      { "href": "?p=projects", "label": "Projects", "hint": "7 open-source projects and engineering work from my internship." },
+      { "href": "?p=hobbies", "label": "Skills", "hint": "languages, frameworks and toolchain." },
+      { "href": "?p=contact", "label": "Contact", "hint": "GitHub and email." }
+    ],
+    "reposHeading": "Code repositories",
+    "repos": [
+      { "href": "https://github.com/ElijahZhao", "label": "GitHub · ElijahZhao", "hint": "main account" },
+      { "href": "https://github.com/Elijah-Lin-Dancer", "label": "GitHub · Elijah-Lin-Dancer", "hint": "game development" }
+    ]
+  },
+  "es": {
+    "htmlLang": "es",
+    "ogLocale": "es_ES",
+    "title": "Elijah Zhao (Yulin Zhao) · Portafolio 3D interactivo",
+    "description": "Portafolio 3D interactivo de Elijah Zhao (Yulin Zhao), estudiante de IA que explora recomendación, visión por computador, IA para salud, desarrollo full-stack y web 3D. En chino, inglés, español, alemán, francés y árabe.",
+    "jobTitle": "Estudiante de IA · en exploración multidisciplinar",
+    "h1": "Elijah Zhao (Yulin Zhao) · Portafolio orbital 3D interactivo",
+    "paragraphs": [
+      "Soy Yulin Zhao (Elijah Zhao), estudiante de grado de Inteligencia Artificial en la Universidad de Economía y Derecho de Henan (2023.09–2027.07, media 88,08/100). Estoy en una fase de exploración amplia y no me he fijado en una única dirección de investigación. He explorado sistemas de recomendación, visión por computador, aprendizaje multimodal, RAG y visualización 3D interactiva; la recomendación y la visión son las áreas con más proyectos por ahora, pero son muestras de exploración, no una etiqueta definitiva.",
+      "He completado 7 proyectos de código abierto (CineRec, AeroRec, MetaNutri, PixelForge, Travel Footprint, Holo Card Studio y este portafolio) y 5 preprints, y realicé prácticas como ingeniero de algoritmos en Beijing Shenzhou Kuntai con funciones de recomendación para la app de China Southern Airlines. Este sitio presenta mi trayectoria y proyectos mediante un avatar 3D, objetos orbitales y narración por voz; es una aplicación puramente frontend que funciona directamente en el navegador."
+    ],
+    "navHeading": "Secciones",
+    "colon": ": ",
+    "nav": [
+      { "href": "?p=about", "label": "Sobre mí", "hint": "educación, experiencia verificable y exploración actual." },
+      { "href": "?p=projects", "label": "Proyectos", "hint": "7 proyectos open source y trabajo de ingeniería en prácticas." },
+      { "href": "?p=hobbies", "label": "Habilidades", "hint": "lenguajes, frameworks y herramientas." },
+      { "href": "?p=contact", "label": "Contacto", "hint": "GitHub y correo electrónico." }
+    ],
+    "reposHeading": "Repositorios de código",
+    "repos": [
+      { "href": "https://github.com/ElijahZhao", "label": "GitHub · ElijahZhao", "hint": "cuenta principal" },
+      { "href": "https://github.com/Elijah-Lin-Dancer", "label": "GitHub · Elijah-Lin-Dancer", "hint": "desarrollo de juegos" }
+    ]
+  },
+  "de": {
+    "htmlLang": "de",
+    "ogLocale": "de_DE",
+    "title": "Elijah Zhao (Yulin Zhao) · Interaktives 3D-Portfolio",
+    "description": "Interaktives 3D-Portfolio von Elijah Zhao (Yulin Zhao), KI-Student in der breiten Erkundung von Empfehlungssystemen, Computer Vision, Health AI, Full-Stack und 3D-Web. Auf Chinesisch, Englisch, Spanisch, Deutsch, Französisch und Arabisch.",
+    "jobTitle": "KI-Bachelorstudent · breite Erkundungsphase",
+    "h1": "Elijah Zhao (Yulin Zhao) · Interaktives 3D-Orbit-Portfolio",
+    "paragraphs": [
+      "Ich bin Yulin Zhao (Elijah Zhao), Bachelor-Student der Künstlichen Intelligenz an der Hochschule für Wirtschaft und Recht Henan (2023.09–2027.07, Durchschnitt 88,08/100). Ich befinde mich in einer breiten Erkundungsphase und habe mich noch nicht auf eine einzige Forschungsrichtung festgelegt. Ich habe Empfehlungssysteme, Computer Vision, multimodales Lernen, RAG und interaktive 3D-Visualisierung erkundet; Empfehlung und Vision sind die Bereiche mit den meisten Projektbeispielen, aber sie sind Erkundungsproben und kein festes Forschungslabel.",
+      "Ich habe 7 Open-Source-Projekte umgesetzt (CineRec, AeroRec, MetaNutri, PixelForge, Travel Footprint, Holo Card Studio und diese Bühne) sowie 5 Preprints und war als Algorithm Engineer bei Beijing Shenzhou Kuntai tätig, wo ich an Empfehlungsfunktionen für die App von China Southern Airlines mitgearbeitet habe. Diese Seite zeigt meinen Werdegang und meine Projekte mit einer 3D-Figur, Orbital-Exponaten und Sprachführung; sie ist eine reine Frontend-Anwendung, die direkt im Browser läuft."
+    ],
+    "navHeading": "Bereiche der Bühne",
+    "colon": ": ",
+    "nav": [
+      { "href": "?p=about", "label": "Über mich", "hint": "Ausbildung, öffentlich nachprüfbare Erfahrung und aktuelle Erkundung." },
+      { "href": "?p=projects", "label": "Projekte", "hint": "7 Open-Source-Projekte und Ingenieurspraxis aus dem Praktikum." },
+      { "href": "?p=hobbies", "label": "Skills", "hint": "Sprachen, Frameworks und Werkzeuge." },
+      { "href": "?p=contact", "label": "Kontakt", "hint": "GitHub und E-Mail." }
+    ],
+    "reposHeading": "Code-Repositories",
+    "repos": [
+      { "href": "https://github.com/ElijahZhao", "label": "GitHub · ElijahZhao", "hint": "Hauptaccount" },
+      { "href": "https://github.com/Elijah-Lin-Dancer", "label": "GitHub · Elijah-Lin-Dancer", "hint": "Spieleentwicklung" }
+    ]
+  },
+  "fr": {
+    "htmlLang": "fr",
+    "ogLocale": "fr_FR",
+    "title": "Elijah Zhao (Yulin Zhao) · Portfolio 3D interactif",
+    "description": "Portfolio 3D interactif d’Elijah Zhao (Yulin Zhao), étudiant en IA qui explore les systèmes de recommandation, la vision par ordinateur, l’IA santé, le full-stack et le web 3D. En chinois, anglais, espagnol, allemand, français et arabe.",
+    "jobTitle": "Étudiant en IA · phase d’exploration large",
+    "h1": "Elijah Zhao (Yulin Zhao) · Portfolio orbital 3D interactif",
+    "paragraphs": [
+      "Je suis Yulin Zhao (Elijah Zhao), étudiant en licence d’intelligence artificielle à l’Université d’économie et de droit du Henan (2023.09–2027.07, moyenne 88,08/100). Je suis dans une phase d’exploration large et ne me suis pas encore fixé sur une seule direction de recherche. J’ai exploré les systèmes de recommandation, la vision par ordinateur, l’apprentissage multimodal, le RAG et la visualisation 3D interactive ; la recommandation et la vision sont les domaines où j’ai le plus de projets à ce jour, mais ce sont des sondes d’exploration, pas une étiquette de recherche figée.",
+      "J’ai réalisé 7 projets open source (CineRec, AeroRec, MetaNutri, PixelForge, Travel Footprint, Holo Card Studio et cette vitrine) et 5 prépublications, et j’ai effectué un stage d’ingénieur algorithmes chez Beijing Shenzhou Kuntai sur des fonctions de recommandation pour l’application China Southern Airlines. Ce site présente mon parcours et mes projets à travers un avatar 3D, des objets en orbite et une narration vocale ; c’est une application purement front-end qui s’exécute directement dans le navigateur."
+    ],
+    "navHeading": "Sections de la scène",
+    "colon": " : ",
+    "nav": [
+      { "href": "?p=about", "label": "À propos", "hint": "formation, expérience vérifiable et exploration actuelle." },
+      { "href": "?p=projects", "label": "Projets", "hint": "7 projets open source et travail d’ingénierie en stage." },
+      { "href": "?p=hobbies", "label": "Compétences", "hint": "langages, frameworks et outils." },
+      { "href": "?p=contact", "label": "Contact", "hint": "GitHub et e-mail." }
+    ],
+    "reposHeading": "Dépôts de code",
+    "repos": [
+      { "href": "https://github.com/ElijahZhao", "label": "GitHub · ElijahZhao", "hint": "compte principal" },
+      { "href": "https://github.com/Elijah-Lin-Dancer", "label": "GitHub · Elijah-Lin-Dancer", "hint": "développement de jeux" }
+    ]
+  },
+  "ar": {
+    "htmlLang": "ar",
+    "ogLocale": "ar_AR",
+    "title": "إيليجا زاو (يولين زاو) · معرض أعمال ثلاثي الأبعاد تفاعلي",
+    "description": "معرض ثلاثي الأبعاد تفاعلي لإيليجا زاو (يولين زاو)، طالب ذكاء اصطناعي يستكشف أنظمة التوصية والرؤية الحاسوبية والذكاء الصحي والتطوير المتكامل والويب ثلاثي الأبعاد. بست لغات: الصينية والإنجليزية والإسبانية والألمانية والفرنسية والعربية.",
+    "jobTitle": "طالب بكالوريوس ذكاء اصطناعي · في مرحلة استكشاف واسعة",
+    "h1": "إيليجا زاو (يولين زاو) · منصة مدار ثلاثية الأبعاد تفاعلية",
+    "paragraphs": [
+      "أنا يولين زاو (إيليجا زاو)، طالب بكالوريوس في الذكاء الاصطناعي بجامعة هينان للاقتصاد والقانون (2023.09–2027.07، المعدل 88.08/100). أمر حاليًا بمرحلة استكشاف واسعة ولم أحسم نفسي بعد في اتجاه بحثي واحد. استكشفت أنظمة التوصية والرؤية الحاسوبية والتعلم متعدد الوسائط وRAG والتصور ثلاثي الأبعاد التفاعلي؛ والتوصية والرؤية هما المجالان اللذان يضمان أكبر عدد من نماذج المشاريع حتى الآن، لكنهما عيّنات استكشاف لا تصنيف بحثي نهائي.",
+      "أنجزت 7 مشاريع مفتوحة المصدر (CineRec وAeroRec وMetaNutri وPixelForge وTravel Footprint وHolo Card Studio وهذه المنصة) و5 مسودات بحثية، وتدربت كمهندس خوارزميات في بكين شنتشو كون تاي على ميزات التوصية في تطبيق الخطوط الجوية الجنوبية. يعرض هذا الموقع مسيرتي ومشاريعي عبر شخصية ثلاثية الأبعاد وعناصر مدارية وسرد صوتي؛ وهو تطبيق واجهة أمامية بالكامل يعمل مباشرة في المتصفح."
+    ],
+    "navHeading": "أقسام المنصة",
+    "colon": ": ",
+    "nav": [
+      { "href": "?p=about", "label": "نبذة عني", "hint": "التعليم والخبرة القابلة للتحقق واستكشافي الحالي." },
+      { "href": "?p=projects", "label": "المشاريع", "hint": "7 مشاريع مفتوحة المصدر وأعمال هندسية من التدريب." },
+      { "href": "?p=hobbies", "label": "المهارات", "hint": "اللغات والأطر والأدوات." },
+      { "href": "?p=contact", "label": "التواصل", "hint": "GitHub والبريد الإلكتروني." }
+    ],
+    "reposHeading": "مستودعات الكود",
+    "repos": [
+      { "href": "https://github.com/ElijahZhao", "label": "GitHub · ElijahZhao", "hint": "الحساب الرئيسي" },
+      { "href": "https://github.com/Elijah-Lin-Dancer", "label": "GitHub · Elijah-Lin-Dancer", "hint": "تطوير الألعاب" }
+    ]
+  }
+}

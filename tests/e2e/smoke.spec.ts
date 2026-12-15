@@ -93,6 +93,30 @@ test.describe('language routing', () => {
   });
 });
 
+test.describe('localized home snapshots', () => {
+  test('crawlable HTML snapshots carry lang, dir, copy and hreflang', async ({ request }) => {
+    const enRes = await request.get('/en.html');
+    expect(enRes.status()).toBe(200);
+    const enHtml = await enRes.text();
+    expect(enHtml).toContain('<html lang="en">');
+    expect(enHtml).toContain('Interactive 3D Portfolio');
+    expect(enHtml).toContain('window.__INITIAL_LANG__="en"');
+    expect(enHtml).toContain('hreflang="ar"');
+    expect(enHtml).toContain('/ar.html');
+
+    const arRes = await request.get('/ar.html');
+    expect(arRes.status()).toBe(200);
+    const arHtml = await arRes.text();
+    expect(arHtml).toContain('<html lang="ar" dir="rtl">');
+    expect(arHtml).toContain('منصة مدار');
+  });
+
+  test('opening a snapshot boots the SPA in that language', async ({ page }) => {
+    await page.goto('/de.html', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+  });
+});
+
 test.describe('localized static pages', () => {
   test('Spanish project page is Spanish and links back to the Spanish SPA', async ({ page }) => {
     await page.goto('/work/es/cinerec.html');

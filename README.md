@@ -57,8 +57,9 @@
 🎬 A 3D portfolio you can open, drag and click through. Instead of another wall of text, it is a star-orbit stage: five chibi characters make a staggered entrance, Saturn, a paper plane, Earth & Moon and an energy orb orbit the stage, and opening any orbiting object reveals the matching section.
 
 - 🧭 **Four sections** — About, Projects, Skills, Contact — each with its own shareable URL (`?p=about`, etc.).
-- 🗂️ **Seven project pages, three languages** — beyond the in-scene cards, the build generates a static, crawlable page per project at `/work/<slug>.html` (Chinese), `/work/en/<slug>.html` (English) and `/work/es/<slug>.html` (Spanish).
-- 🌍 **Three languages** — Chinese, English and Spanish switch at runtime, `<html lang>` follows, and every static project page carries localized `lang` / `hreflang` metadata.
+- 🗂️ **Seven project pages, six languages** — beyond the in-scene cards, the build generates a static, crawlable page per project at `/work/<slug>.html` (Chinese) and `/work/{en,es,de,fr,ar}/<slug>.html`, with Arabic rendered right-to-left.
+- 🌍 **Six languages** — Chinese, English, Spanish, German, French and Arabic switch at runtime, `<html lang>` follows, and every static project page carries localized `lang` / `hreflang` metadata.
+- 🔎 **Localized home snapshots** — besides the Chinese root, the build emits JS-free `en.html` / `es.html` / `de.html` / `fr.html` / `ar.html` landing snapshots (RTL for Arabic), each with canonical/hreflang tags and a sitemap entry; opening one boots the SPA in that language.
 - ⚡ **No backend** — no server, database or third-party UI service; the build output is static and hosted on GitHub Pages.
 
 👀 It is for developers who want to see how a 3D interaction is engineered, and for anyone who wants the short version of the author's background without reading a long document.
@@ -124,7 +125,7 @@ Four cases from the seven project pages. Each link opens a zero-JS, crawlable de
 | 🔊 Sound | Tone.js drives UI SFX; a 🎧 **Listen** dock embeds NetEase Cloud Music's official player for **Billie Jean**, **Runaway Baby** and **I Will Survive**. Audio is streamed by NetEase and never bundled into the repo; playback stays opt-in | The dock loads the official iframe only on click; `dist` contains no commercial audio files, and the panel/iframe was verified in headless Chromium |
 | 🛟 Failure | `ErrorBoundary` + `StageFallback` for four reasons (no WebGL2, context lost, model failure, component error), with retry and a text-only entry | WebGL2 disabled, `WEBGL_lose_context`, and model 404 all produce a readable card |
 | 📱 Mobile | A separate portrait framing (`orbitWorld` + 0.6 scale), scroll hint in modals, and the phone back button closes the card instead of leaving the site | Screenshot comparison at 390×844 and 1440×900 |
-| 🔎 Discovery | A visually hidden but crawlable intro in `index.html`, `Person` / `WebSite` JSON-LD, robots, sitemap and seven static project pages in Chinese, English and Spanish | Crawlers see text; all `/work/**/*.html` variants return 200 |
+| 🔎 Discovery | A visually hidden but crawlable intro in `index.html`, `Person` / `WebSite` JSON-LD, robots, sitemap, six-language static pages for all seven projects, and `en/es/de/fr/ar.html` home snapshots | Crawlers see text; `/work/**/*.html` and the language snapshots all return 200 |
 | 📡 Offline | Manifest plus a hand-written Service Worker; analytics stay silent until `VITE_ANALYTICS_ENDPOINT` is set, with no cookies and DNT respected | Offline reload of the home and project pages returns 200; the default build contains no endpoint string |
 
 <a id="architecture"></a>
@@ -238,7 +239,7 @@ npx vite preview --port 4173
 }
 ```
 
-- 🔗 `slug` is unique (kebab-case) and defines the static page URLs `/work/<slug>.html`, `/work/en/<slug>.html` and `/work/es/<slug>.html`. Editing this one file rebuilds all detail pages and `sitemap.xml`.
+- 🔗 `slug` is unique (kebab-case) and defines the static page URLs `/work/<slug>.html` and `/work/{en,es,de,fr,ar}/<slug>.html`. Editing this one file rebuilds all detail pages and `sitemap.xml`.
 - 📝 Optional `papers` renders a “Preprint” entry and adds the DOI to the page's `CreativeWork` `citation`.
 - 🧪 `npm run check:content` runs before the build in CI; a bad field, duplicate slug or invalid URL fails the deploy.
 

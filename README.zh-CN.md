@@ -58,6 +58,7 @@
 - 🧭 **四个板块**：关于我、代表作品、技能图谱、联络交流，每个都能单独分享（`?p=about` 等）。
 - 🗂️ **七个作品档案、六种语言**：项目卡之外，构建时会为每个项目生成可被搜索引擎读取的静态详情页：中文 `/work/<slug>.html`、英文 `/work/en/<slug>.html`、西语 `/work/es/<slug>.html`、德语 `/work/de/<slug>.html`、法语 `/work/fr/<slug>.html`、阿语 `/work/ar/<slug>.html`（RTL）。
 - 🌍 **六种语言**：界面文案中英西德法阿切换，`<html lang>` 同步更新，阿语还会把 `<html dir>` 切到 `rtl`；每个静态作品页都带本地化 `lang` / `hreflang` 标记。语言按钮从并排胶囊改成下拉菜单，六种语言在 390px 下也能放下。
+- 🔎 **六语首页快照**：除中文根页外，构建还生成 `en.html` / `es.html` / `de.html` / `fr.html` / `ar.html` 五个无需 JS 的可读首页（阿语为 RTL），各自带 canonical 与 hreflang 并写入 sitemap；访客打开快照后，SPA 会以对应语言启动。
 - ⚡ **零后端**：没有服务器、数据库或第三方 UI 依赖；构建产物直接托管在 GitHub Pages。
 
 👀 适合想看「3D 交互怎么落地」的开发者，也适合只想快速了解作者经历、不想读长文的人。
@@ -123,7 +124,7 @@
 | 🔊 声音 | Tone.js 只负责 UI 音效；🎧 **试听** 坞嵌入网易云官方播放器，收录 **Billie Jean**、**Runaway Baby**、**I Will Survive**。音频由网易云提供，仓库不打包任何商业音频；默认不自动播放 | 点击后才加载官方 iframe；`dist` 中没有这三首歌的音频文件，且已在无头 Chromium 验证面板与播放器加载 |
 | 🛟 失败兜底 | `ErrorBoundary` + `StageFallback` 四种原因（无 WebGL2 / 上下文丢失 / 模型失败 / 组件异常），带重试与文字介绍入口 | 禁用 WebGL2、注入 `WEBGL_lose_context`、模型 404 三种场景均有可读卡片 |
 | 📱 移动端 | 竖屏单独缩放取景（`orbitWorld` + 0.6 缩放）；弹窗正文滚动提示；手机返回键关闭卡片而不是退出站点 | 390×844 与 1440×900 两档截图比对 |
-| 🔎 可发现 | `index.html` 内置视觉隐藏但可爬取的正文、`Person` / `WebSite` JSON-LD、`LICENSE`、robots、sitemap，以及 7 个作品的中/英/西/德/法/阿六语静态页 | 搜索抓取看到正文；`/work/**/*.html` 全部直接 200 |
+| 🔎 可发现 | `index.html` 内置视觉隐藏但可爬取的正文、`Person` / `WebSite` JSON-LD、`LICENSE`、robots、sitemap，7 个作品的六语静态页，以及 `en/es/de/fr/ar.html` 五语首页快照 | 搜索抓取看到正文；`/work/**/*.html` 与语言快照全部直接 200 |
 | 📡 离线 / 统计 | manifest + 手写 Service Worker；统计默认静默，配置 `VITE_ANALYTICS_ENDPOINT` 后才发送，无 Cookie、尊重 DNT | 断网重载首页与作品页均 200；未配置时产物中 0 处上报端点 |
 
 <a id="architecture"></a>

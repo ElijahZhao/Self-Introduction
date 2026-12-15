@@ -454,8 +454,14 @@ for (const locale of PAGE_LOCALES) {
   }
 }
 
+const HOME_SNAPSHOTS = ['en', 'es', 'de', 'fr', 'ar'];
+
 const sitemapEntries = [
   `  <url><loc>${SITE}/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>`,
+  ...HOME_SNAPSHOTS.map(
+    (lang) =>
+      `  <url><loc>${SITE}/${lang}.html</loc><lastmod>${updatedAt}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>`
+  ),
   ...PAGE_LOCALES.flatMap((locale) =>
     projects.map(
       (project) =>

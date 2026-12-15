@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
@@ -23,6 +23,7 @@ import {
 } from '../types';
 import { audioEngine } from '../services/audioEngine';
 import { createContactShadowTexture } from '../utils/faceTextureGenerator';
+import { fitTextScale } from '../utils/stageFit';
 
 interface ActiveShockwave {
   group: THREE.Group;
@@ -137,6 +138,8 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   // Drone-swarm welcome text (points sampled from canvas-rendered text)
   const textPointsRef = useRef<THREE.Points | null>(null);
   const textGroupRef = useRef<THREE.Group | null>(null);
+  // World width of the current text formation at scale 1, for portrait fitting.
+  const textWorldWidthRef = useRef(6.6);
   const textHoverRef = useRef(false);
   const textColliderRef = useRef<THREE.Mesh | null>(null);
   // Particle text carousel: fixed pool + target positions for lerp transitions
@@ -328,7 +331,23 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   const particleTextsRef = useRef(PARTICLE_TEXTS);
   const MAX_TEXT_PARTICLES = 4000;
 
-  const setTextMessage = (msg: string) => {
+  // Shrink the text group on narrow portrait screens so long localized lines
+  // fit the camera frustum instead of being clipped at both edges. The render
+  // loop only writes position/rotation/opacity, never scale, so this survives.
+  const applyTextFit = useCallback(() => {
+    const group = textGroupRef.current;
+    const camera = cameraRef.current;
+    if (!group || !camera) return;
+    const scale = fitTextScale({
+      worldWidth: textWorldWidthRef.current,
+      distance: camera.position.distanceTo(group.position),
+      fovDeg: camera.fov,
+      aspect: camera.aspect,
+    });
+    group.scale.setScalar(scale);
+  }, []);
+
+  const setTextMessage = useCallback((msg: string) => {
     const targets = textTargetPosRef.current;
     if (!targets) return;
     const cvs = document.createElement('canvas');
@@ -346,6 +365,9 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     const SAFE_WIDTH = 600;
     const fontSize = Math.max(24, Math.min(probeSize, (probeSize * SAFE_WIDTH) / Math.max(1, measured)));
     ctx.font = `900 ${fontSize}px "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Noto Naskh Arabic", "Geeza Pro", "Tahoma", sans-serif`;
+    // Record the actual advance width in world units (x sampling scale 0.011)
+    // so applyTextFit can scale per message instead of using the worst case.
+    textWorldWidthRef.current = Math.max(1, ctx.measureText(msg).width * 0.011);
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
@@ -369,15 +391,15 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       targets[i * 3 + 1] = 999;
       targets[i * 3 + 2] = 0;
     }
-  };
+    applyTextFit();
+  }, [applyTextFit, MAX_TEXT_PARTICLES]);
 
   // Language switch: re-form the current particle text in the new language.
   useEffect(() => {
     particleTextsRef.current = PARTICLE_TEXTS;
     textIndexRef.current = 0;
     if (textPointsRef.current) setTextMessage(particleTextsRef.current[0]);
-    // setTextMessage is intentionally omitted: it is a render-local helper.
-  }, [PARTICLE_TEXTS]);
+  }, [PARTICLE_TEXTS, setTextMessage]);
 
   // Auto-rotate particle text every 10 seconds (drone formation re-shuffle)
   useEffect(() => {
@@ -388,7 +410,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     return () => clearInterval(interval);
     // The carousel reads the latest language-specific array through a ref, so
     // the interval does not need to restart on every language change.
-  }, []);
+  }, [setTextMessage]);
 
   useEffect(() => {
     callbacksRef.current = {
@@ -1969,6 +1991,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       cameraRef.current.aspect = w / h;
       applyStageFraming(cameraRef.current, w / h);
       orbitWorldRef.current?.scale.setScalar(orbitScaleFor(w / h));
+      applyTextFit();
       cameraRef.current.updateProjectionMatrix();
       rendererRef.current.setSize(w, h);
     };
