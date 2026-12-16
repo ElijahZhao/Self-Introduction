@@ -8,7 +8,9 @@
  * seconds. The budget is deliberately a hard ceiling, not a target.
  *
  *   dist total      <= 12 MiB   (currently ~10 MiB, GLBs dominate)
- *   app JS (assets) <= 1.25 MiB (currently ~1.2 MiB across two chunks)
+ *   app JS (assets) <= 1.30 MiB (currently ~1.26 MiB across two chunks;
+ *                      raised from 1.25 when the 8th project card landed — the
+ *                      card carries six-language copy, +8 KiB, and nothing else grew)
  *   largest app JS  <= 0.65 MiB
  * (draco/ decoders are runtime payload, counted only in the dist total)
  *   all CSS         <= 60 KiB
@@ -20,7 +22,7 @@ const DIST = 'dist';
 
 const BUDGET = {
   totalBytes: 12 * 1024 * 1024,
-  appJsBytes: 1.25 * 1024 * 1024,
+  appJsBytes: 1.3 * 1024 * 1024,
   appChunkBytes: 0.65 * 1024 * 1024,
   cssBytes: 60 * 1024,
 };

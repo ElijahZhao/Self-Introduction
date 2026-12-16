@@ -768,6 +768,114 @@
       "demoUrl": "https://Elijah-Lin-Dancer.github.io/Holo-Card-Studio/",
       "repoUrl": "https://github.com/Elijah-Lin-Dancer/Holo-Card-Studio",
       "accent": "#ec4899"
+    },
+    {
+      "slug": "world-clock",
+      "name": "World Clock",
+      "nameEn": "World Clock",
+      "nameEs": "World Clock",
+      "nameDe": "World Clock",
+      "nameFr": "World Clock",
+      "nameAr": "World Clock",
+      "tagline": "跨时区协作工具",
+      "taglineEn": "Cross-timezone collaboration tool",
+      "taglineEs": "Herramienta de colaboración entre husos horarios",
+      "taglineDe": "Tool für Zusammenarbeit über Zeitzonen",
+      "taglineFr": "Outil de collaboration entre fuseaux horaires",
+      "taglineAr": "أداة تعاون بين المناطق الزمنية",
+      "desc": "把「那边几点」变成「这个会定在几点」：2–4 城对照、重叠工作时段推荐、一键导出 .ics。Astro 在构建期生成全静态页，Cloudflare Workers 只托管静态资源，运行时无后端、无数据库。",
+      "descEn": "From “what time is it over there” to “when do we meet”: compare 2–4 cities, get recommended overlapping work windows, export the slot as .ics. Astro pre-renders every page; Cloudflare Workers only serves static assets — no backend, no database at runtime.",
+      "descEs": "De «qué hora es allí» a «a qué hora nos reunimos»: compara 2–4 ciudades, recibe franjas de solapamiento recomendadas y exporta la cita en .ics. Astro genera todas las páginas en el build; Cloudflare Workers solo sirve archivos estáticos, sin backend ni base de datos en ejecución.",
+      "descDe": "Von „wie spät ist es dort“ zu „wann treffen wir uns“: 2–4 Städte vergleichen, empfohlene Überschneidungsfenster erhalten und den Termin als .ics exportieren. Astro erzeugt alle Seiten beim Build; Cloudflare Workers liefert nur statische Dateien — kein Backend, keine Datenbank zur Laufzeit.",
+      "descFr": "De « quelle heure est-il là-bas » à « à quelle heure se voit-on » : comparer 2 à 4 villes, obtenir des créneaux de recouvrement recommandés et exporter le rendez-vous en .ics. Astro pré-génère toutes les pages ; Cloudflare Workers ne sert que des fichiers statiques — pas de backend, pas de base de données à l’exécution.",
+      "descAr": "من «كم الساعة هناك» إلى «متى نلتقي»: قارن بين مدينتين إلى أربع، واحصل على فترات تداخل موصى بها، وصدّر الموعد بصيغة .ics. يبني Astro كل الصفحات مسبقًا، ولا يقدّم Cloudflare Workers سوى ملفات ثابتة — بلا خادم خلفي ولا قاعدة بيانات أثناء التشغيل.",
+      "tech": [
+        "Astro 7",
+        "TypeScript",
+        "Cloudflare Workers",
+        "WebGL",
+        "Vitest"
+      ],
+      "techEn": [
+        "Astro 7",
+        "TypeScript",
+        "Cloudflare Workers",
+        "WebGL",
+        "Vitest"
+      ],
+      "techEs": [
+        "Astro 7",
+        "TypeScript",
+        "Cloudflare Workers",
+        "WebGL",
+        "Vitest"
+      ],
+      "techDe": [
+        "Astro 7",
+        "TypeScript",
+        "Cloudflare Workers",
+        "WebGL",
+        "Vitest"
+      ],
+      "techFr": [
+        "Astro 7",
+        "TypeScript",
+        "Cloudflare Workers",
+        "WebGL",
+        "Vitest"
+      ],
+      "techAr": [
+        "Astro 7",
+        "TypeScript",
+        "Cloudflare Workers",
+        "WebGL",
+        "Vitest"
+      ],
+      "highlights": [
+        "3022 个静态页 / 3014 条 sitemap：1511 对中英双语页，双语站内链接 50,490 条",
+        "683 条测试（68 个文件）；CI 里两条硬约束：页面不许自己算时区、文案不许硬编码",
+        "自绘 WebGL 地球，晨昏线随真实太阳直射点逐帧变化，不依赖 three.js / cobe",
+        "会议协调器标注午休、负担公平性与夏令时边界，给出未来 7 天 Top 3 并可分享链接",
+        "PWA 可安装 + 离线外壳，另有不加载站点 JS/CSS 的独立 iframe 时钟"
+      ],
+      "highlightsEn": [
+        "3,022 static pages / 3,014 sitemap URLs: 1,511 bilingual page pairs, 50,490 internal links",
+        "683 tests across 68 files; two hard CI rules — pages may not compute time zones themselves, copy may not be hard-coded",
+        "A hand-drawn WebGL globe whose day/night terminator follows the real subsolar point every frame — no three.js, no cobe",
+        "Meeting coordinator flags lunch breaks, burden fairness and DST edges, ranks the next 7 days' top 3 and shares a link",
+        "Installable PWA with an offline shell, plus a standalone iframe clock that loads none of the site's JS/CSS"
+      ],
+      "highlightsEs": [
+        "3022 páginas estáticas / 3014 URL en el sitemap: 1511 pares bilingües y 50 490 enlaces internos",
+        "683 pruebas en 68 archivos; dos reglas duras de CI: ninguna página calcula husos horarios por su cuenta y ningún texto va codificado",
+        "Globo WebGL dibujado a mano: el terminador sigue el punto subsolar real en cada fotograma, sin three.js ni cobe",
+        "El coordinador de reuniones marca pausas de comida, equidad de carga y límites de horario de verano, ordena el top 3 de los próximos 7 días y comparte el enlace",
+        "PWA instalable con shell offline y un reloj iframe independiente que no carga el JS/CSS del sitio"
+      ],
+      "highlightsDe": [
+        "3022 statische Seiten / 3014 Sitemap-URLs: 1511 zweisprachige Seitenpaare, 50.490 interne Links",
+        "683 Tests in 68 Dateien; zwei harte CI-Regeln: keine Seite rechnet selbst Zeitzonen, kein Text wird fest verdrahtet",
+        "Selbst gezeichnete WebGL-Erde: Die Tag-Nacht-Grenze folgt pro Frame dem echten subsolaren Punkt — ohne three.js, ohne cobe",
+        "Der Meeting-Koordinator markiert Mittagspausen, Fairness der Belastung und DST-Grenzen, rankt die Top 3 der nächsten 7 Tage und teilt einen Link",
+        "Installierbare PWA mit Offline-Shell, dazu eine eigenständige iframe-Uhr, die kein JS/CSS der Seite lädt"
+      ],
+      "highlightsFr": [
+        "3022 pages statiques / 3014 URL dans le sitemap : 1511 paires bilingues et 50 490 liens internes",
+        "683 tests répartis sur 68 fichiers ; deux règles CI strictes : aucune page ne calcule elle-même les fuseaux, aucun texte n’est codé en dur",
+        "Globe WebGL dessiné à la main : le terminateur suit le point subsolaire réel à chaque image, sans three.js ni cobe",
+        "Le coordinateur de réunion signale pauses déjeuner, équité de charge et limites d’heure d’été, classe le top 3 des 7 prochains jours et partage un lien",
+        "PWA installable avec une coque hors ligne, plus une horloge iframe autonome qui ne charge ni le JS ni le CSS du site"
+      ],
+      "highlightsAr": [
+        "3022 صفحة ثابتة / 3014 رابطًا في خريطة الموقع: 1511 زوجًا ثنائي اللغة و50,490 رابطًا داخليًا",
+        "683 اختبارًا في 68 ملفًا، مع قاعدتين صارمتين في CI: لا تحسب أي صفحة المنطقة الزمنية بنفسها، ولا يُكتب النص مباشرة في المكوّنات",
+        "كرة أرضية WebGL مرسومة يدويًا، وخطّ الفاصل بين الليل والنهار يتبع نقطة الشمس تحت السمت الحقيقية في كل إطار — بلا three.js أو cobe",
+        "منسّق الاجتماعات يعلّم فترات الغداء وإنصاف الأعباء وحدود التوقيت الصيفي، ويرتّب أفضل 3 خيارات للأيام السبعة القادمة مع رابط قابل للمشاركة",
+        "تطبيق PWA قابل للتثبيت مع هيكل عمل دون اتصال، وساعة iframe مستقلة لا تحمّل أي JS أو CSS من الموقع"
+      ],
+      "repoUrl": "https://github.com/Elijah-Lin-Dancer/world-clock",
+      "demoUrl": "https://world-clock.linyvlin718.workers.dev",
+      "accent": "#0d9488"
     }
   ]
 }
