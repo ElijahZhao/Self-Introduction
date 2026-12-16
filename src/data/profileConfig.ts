@@ -102,10 +102,7 @@ export const INITIAL_PROFILE_CONFIG: ProfileConfig = {
           ],
           projectList: projectsContent.projects as ProjectItem[],
           otherRepos: [
-            { name: 'bazi-tuiyan（八字推演）', nameEs: 'bazi-tuiyan (lectura de BaZi)', nameDe: 'bazi-tuiyan (BaZi-Deutung)', nameFr: 'bazi-tuiyan (lecture BaZi)', nameAr: 'bazi-tuiyan (قراءة با زي)', url: 'https://github.com/ElijahZhao/bazi-tuiyan' },
-            { name: 'seedream-HuiBenShengCHENG（AI 绘本生成）', nameEs: 'seedream-HuiBenShengCHENG (libros ilustrados con IA)', nameDe: 'seedream-HuiBenShengCHENG (KI-Bilderbuch)', nameFr: 'seedream-HuiBenShengCHENG (albums illustrés par IA)', nameAr: 'seedream-HuiBenShengCHENG (توليد كتب مصوّرة بالذكاء الاصطناعي)', url: 'https://github.com/ElijahZhao/seedream-HuiBenShengCHENG' },
-            { name: 'Jelly-Fish-childen-game（水母互动游戏）', nameEs: 'Jelly-Fish-childen-game (juego interactivo de medusas)', nameDe: 'Jelly-Fish-childen-game (interaktives Quallenspiel)', nameFr: 'Jelly-Fish-childen-game (jeu interactif de méduses)', nameAr: 'Jelly-Fish-childen-game (لعبة تفاعلية للقناديل البحرية)', url: 'https://github.com/Elijah-Lin-Dancer/Jelly-Fish-childen-game' },
-            { name: 'AI 编码智能体规范清单', nameEs: 'Lista de especificaciones para agentes de codificación con IA', nameDe: 'Spezifikationsliste für KI-Coding-Agenten', nameFr: 'Liste de spécifications pour agents de codage IA', nameAr: 'قائمة مواصفات وكلاء البرمجة بالذكاء الاصطناعي', url: 'https://github.com/ElijahZhao/List-of-open-source-projects-for-AI-coding-agent-specification' },
+            { name: 'Jelly-Fish-childen-game（水母互动游戏）', nameEs: 'Jelly-Fish-childen-game (juego interactivo de medusas)', nameDe: 'Jelly-Fish-childen-game (interaktives Quallenspiel)', nameFr: 'Jelly-Fish-childen-game (jeu interactif de méduses)', nameAr: 'Jelly-Fish-childen-game (لعبة تفاعلية للقناديل البحرية)', url: 'https://github.com/Elijah-Lin-Dancer/Jelly-Fish-childen-game', playUrl: 'https://elijah-lin-dancer.github.io/Jelly-Fish-childen-game/' },
           ],
         },
         hobbies: {

@@ -279,10 +279,18 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                   </p>
                   <div className="flex flex-wrap gap-x-3 gap-y-1">
                     {mod.otherRepos.map((r, i) => (
-                      <a key={i} href={r.url} target="_blank" rel="noopener noreferrer"
-                        className={`text-[11px] underline-offset-2 hover:underline cursor-pointer ${isDark ? 'text-slate-400 hover:text-sky-300' : 'text-slate-500 hover:text-sky-600'}`}>
-                        {pick(r.name, r.name, r.nameEs, r.nameDe, r.nameFr, r.nameAr)}
-                      </a>
+                      <span key={i} className="inline-flex items-center gap-1">
+                        <a href={r.url} target="_blank" rel="noopener noreferrer"
+                          className={`text-[11px] underline-offset-2 hover:underline cursor-pointer ${isDark ? 'text-slate-400 hover:text-sky-300' : 'text-slate-500 hover:text-sky-600'}`}>
+                          {pick(r.name, r.name, r.nameEs, r.nameDe, r.nameFr, r.nameAr)}
+                        </a>
+                        {r.playUrl && (
+                          <a href={r.playUrl} target="_blank" rel="noopener noreferrer"
+                            className={`text-[10px] px-1.5 py-0.5 rounded-md border font-medium underline-offset-2 hover:underline cursor-pointer ${isDark ? 'border-sky-400/40 text-sky-300 hover:bg-sky-400/10' : 'border-sky-300 text-sky-600 hover:bg-sky-50'}`}>
+                            {pick('▶ 在线试玩', '▶ Play live', '▶ Jugar', '▶ Live spielen', '▶ Jouer', '▶ العب الآن')}
+                          </a>
+                        )}
+                      </span>
                     ))}
                   </div>
                 </div>

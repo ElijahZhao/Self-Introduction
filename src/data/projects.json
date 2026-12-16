@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-16",
   "projects": [
     {
       "slug": "self-introduction",
@@ -395,42 +395,42 @@
         "XGBoost"
       ],
       "highlights": [
-        "43 REST endpoints / 8 数据集 / 17 页技术报告",
+        "43 REST endpoints / 8 数据集 / 21 页技术报告",
         "45 人 LOPO + 16 人外部验证，2-h AUC r=0.890（早餐）/ 0.838（全餐）",
         "conformal 预测区间 + 方差分解 + 混合效应模型",
         "200 题 RAG 基准：规则判官 + 人工复核 + 三模型误差归因",
         "模型导出 JSON，运行时无需训练栈"
       ],
       "highlightsEn": [
-        "43 REST endpoints / 8 datasets / 17-page technical report",
+        "43 REST endpoints / 8 datasets / 21-page technical report",
         "LOPO on 45 participants + external validation on 16; 2-h AUC r=0.890 (breakfast) / 0.838 (all meals)",
         "Conformal prediction intervals + variance decomposition + mixed-effects models",
         "200-question RAG benchmark: rule judges + manual review + 3-model error attribution",
         "Model exported as JSON, no training stack at runtime"
       ],
       "highlightsEs": [
-        "43 endpoints REST / 8 datasets / informe técnico de 17 páginas",
+        "43 endpoints REST / 8 datasets / informe técnico de 21 páginas",
         "LOPO en 45 + validación externa en 16; AUC 2-h r=0.890 (desayuno) / 0.838 (todas las comidas)",
         "Intervalos conformal + descomposición de varianza + modelos de efectos mixtos",
         "Benchmark RAG de 200 preguntas: jueces por reglas + revisión manual + atribución de errores de 3 modelos",
         "Modelo exportado a JSON, sin stack de entrenamiento en runtime"
       ],
       "highlightsDe": [
-        "43 REST-Endpunkte / 8 Datensätze / 17-seitiger Technikbericht",
+        "43 REST-Endpunkte / 8 Datensätze / 21-seitiger Technikbericht",
         "LOPO auf 45 + externe Validierung auf 16; 2-h-AUC r=0,890 (Frühstück) / 0,838 (alle Mahlzeiten)",
         "Conformal-Intervalle + Varianzzerlegung + Mixed-Effects-Modelle",
         "RAG-Benchmark mit 200 Fragen: Regel-Judges + manuelle Prüfung + Fehlerzuordnung über 3 Modelle",
         "Modell als JSON exportiert, kein Trainings-Stack zur Laufzeit"
       ],
       "highlightsFr": [
-        "43 endpoints REST / 8 jeux de données / rapport technique de 17 pages",
+        "43 endpoints REST / 8 jeux de données / rapport technique de 21 pages",
         "LOPO sur 45 + validation externe sur 16 ; AUC 2 h r=0,890 (petit-déjeuner) / 0,838 (tous les repas)",
         "Intervalles conformels + décomposition de variance + modèles à effets mixtes",
         "Benchmark RAG de 200 questions : juges à règles + revue manuelle + attribution d’erreur sur 3 modèles",
         "Modèle exporté en JSON, sans stack d’entraînement à l’exécution"
       ],
       "highlightsAr": [
-        "43 نقطة نهاية REST / 8 مجموعات بيانات / تقرير تقني من 17 صفحة",
+        "43 نقطة نهاية REST / 8 مجموعات بيانات / تقرير تقني من 21 صفحة",
         "LOPO على 45 + تحقق خارجي على 16؛ AUC لساعتين r=0.890 (الإفطار) / 0.838 (جميع الوجبات)",
         "فترات conformal + تحليل التباين + نماذج تأثيرات مختلطة",
         "معيار RAG من 200 سؤال: حكّام بالقواعد + مراجعة يدوية + إسناد الأخطاء لثلاثة نماذج",

@@ -60,6 +60,8 @@ export interface OtherRepo {
   nameFr?: string;
   nameAr?: string;
   url: string;
+  /** Public playable build, when the repo itself is not clickable for visitors. */
+  playUrl?: string;
 }
 
 export interface ModuleData {
