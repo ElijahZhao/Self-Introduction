@@ -222,6 +222,11 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
   const roamApiRef = useRef<{ enter: () => void; exit: () => void } | null>(null);
   const bubbleRef = useRef<HTMLDivElement | null>(null);
   const [roamOn, setRoamOn] = useState(false);
+  // Touch controls: virtual stick vector (x = strafe, y = forward, both -1..1)
+  const roamStickRef = useRef({ x: 0, y: 0 });
+  const stickKnobRef = useRef<HTMLDivElement | null>(null);
+  const stickPointerRef = useRef({ id: -1, cx: 0, cy: 0, max: 40 });
+  const roamJumpRef = useRef<() => void>(() => {});
 
   // --- Loading orchestration: real aggregated progress across every GLB ---
   // Critical set = current character + 3 interactive orbit GLBs (saturn, earth-moon,
@@ -1650,6 +1655,13 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       if (roam.active === on) return;
       roam.active = on;
       setRoamOn(on);
+      // On phones the dock and the music button step aside while roaming so the
+      // stick and the jump button get the bottom corners to themselves.
+      document.body.classList.toggle('roaming', on);
+      roamStickRef.current.x = 0;
+      roamStickRef.current.y = 0;
+      stickPointerRef.current.id = -1;
+      if (stickKnobRef.current) stickKnobRef.current.style.transform = 'translate(0px, 0px)';
       if (on) {
         roam.seen = true;
         roam.savedPos.copy(camera.position);
@@ -1680,14 +1692,18 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     };
     roamApiRef.current = { enter: () => setRoam(true), exit: () => setRoam(false) };
 
+    const doJump = () => {
+      if (!roam.active || !roam.onGround) return;
+      roam.vy = 4.05;
+      roam.onGround = false;
+    };
+    roamJumpRef.current = doJump;
+
     const handleRoamKeyDown = (e: KeyboardEvent) => {
       if (!roam.active) return;
       roam.keys.add(e.code);
       if (e.code === 'Escape') setRoam(false);
-      if (e.code === 'Space' && roam.onGround) {
-        roam.vy = 4.05;
-        roam.onGround = false;
-      }
+      if (e.code === 'Space') doJump();
       if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
     };
     const handleRoamKeyUp = (e: KeyboardEvent) => {
@@ -2366,7 +2382,10 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       const w = containerRef.current.clientWidth || window.innerWidth;
       const h = containerRef.current.clientHeight || window.innerHeight;
       cameraRef.current.aspect = w / h;
-      applyStageFraming(cameraRef.current, w / h);
+      // While roaming the follow camera owns the transform; resetting to the
+      // stage framing here (mobile URL-bar resize, rotation) would yank the
+      // view back to the pedestal mid-walk.
+      if (!roam.active) applyStageFraming(cameraRef.current, w / h);
       orbitWorldRef.current?.scale.setScalar(orbitScaleFor(w / h));
       applyTextFit();
       cameraRef.current.updateProjectionMatrix();
@@ -2409,10 +2428,18 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         if (keys.has('KeyS') || keys.has('ArrowDown')) move.sub(fwd);
         if (keys.has('KeyD') || keys.has('ArrowRight')) move.add(right);
         if (keys.has('KeyA') || keys.has('ArrowLeft')) move.sub(right);
+        // Virtual stick (touch): push up walks forward, sideways strafes.
+        const stick = roamStickRef.current;
+        if (Math.hypot(stick.x, stick.y) > 0.08) {
+          move.addScaledVector(fwd, stick.y);
+          move.addScaledVector(right, stick.x);
+        }
 
         if (move.lengthSq() > 1e-4) {
+          // Partial stick deflection is a slow walk; keys always hit full speed.
+          const throttle = Math.min(1, move.length());
           move.normalize();
-          visitorGroup.position.addScaledVector(move, 2.15 * delta);
+          visitorGroup.position.addScaledVector(move, 2.15 * throttle * delta);
           roam.yaw = Math.atan2(move.x, move.z);
           if (visitor.walk && visitor.idle && !visitor.walk.isRunning()) {
             visitor.idle.fadeOut(0.16);
@@ -2482,12 +2509,17 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         while (dy < -Math.PI) dy += Math.PI * 2;
         visitorGroup.rotation.y += dy * Math.min(1, delta * 10);
 
-        // Camera trails behind the avatar's shoulders and eases in.
+        // Camera trails behind the avatar's shoulders and eases in. Portrait
+        // phones are narrow: pull back and up so the corgi and some of the
+        // stage still fit between the stick and the jump button.
         const back = new THREE.Vector3(Math.sin(visitorGroup.rotation.y), 0, Math.cos(visitorGroup.rotation.y));
+        const portraitChase = camera.aspect < STAGE_PORTRAIT_ASPECT;
+        const chaseDist = portraitChase ? 5.1 : 3.95;
+        const chaseHeight = portraitChase ? 2.35 : 1.86;
         const desired = new THREE.Vector3(
-          visitorGroup.position.x - back.x * 3.95,
-          1.86 + roam.y * 0.35,
-          visitorGroup.position.z - back.z * 3.95
+          visitorGroup.position.x - back.x * chaseDist,
+          chaseHeight + roam.y * 0.35,
+          visitorGroup.position.z - back.z * chaseDist
         );
         // Keep the lens out of the knight, the mage and the orbiting entries:
         // without this the follow cam ends up inside a model and fills the
@@ -2548,6 +2580,12 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         const bh = containerRef.current?.clientHeight ?? 0;
         if (roam.active || roam.seen || bp.z >= 1 || bw <= 0) {
           bubbleRef.current.style.opacity = '0';
+        } else if (bw < 560) {
+          // On a phone the corgi sits off to the side of a tall stage, so a
+          // projected tag lands on the protagonist. Pin the greeting under the
+          // header instead, full width of the safe area.
+          bubbleRef.current.style.transform = `translate(-50%, 0) translate(${(bw / 2).toFixed(1)}px, 136px)`;
+          bubbleRef.current.style.opacity = '1';
         } else {
           const bx = Math.min(Math.max((bp.x * 0.5 + 0.5) * bw, 110), bw - 110);
           const by = Math.min(Math.max((-bp.y * 0.5 + 0.5) * bh - 26, 90), bh - 120);
@@ -2894,6 +2932,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('keydown', handleRoamKeyDown);
       window.removeEventListener('keyup', handleRoamKeyUp);
+      document.body.classList.remove('roaming');
       renderer.dispose();
       if (container.contains(domEl)) {
         container.removeChild(domEl);
@@ -3183,6 +3222,59 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeModelId]);
 
+  // ---- Touch controls (virtual stick + jump) -------------------------------
+  const applyStick = (clientX: number, clientY: number) => {
+    const st = stickPointerRef.current;
+    let dx = clientX - st.cx;
+    let dy = clientY - st.cy;
+    const len = Math.hypot(dx, dy);
+    if (len > st.max) {
+      dx = (dx / len) * st.max;
+      dy = (dy / len) * st.max;
+    }
+    if (stickKnobRef.current) {
+      stickKnobRef.current.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    }
+    // Screen-up is forward in the third-person chase view.
+    roamStickRef.current.x = dx / st.max;
+    roamStickRef.current.y = -dy / st.max;
+  };
+
+  const releaseStick = () => {
+    stickPointerRef.current.id = -1;
+    roamStickRef.current.x = 0;
+    roamStickRef.current.y = 0;
+    if (stickKnobRef.current) stickKnobRef.current.style.transform = 'translate(0px, 0px)';
+  };
+
+  const handleStickDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (stickPointerRef.current.id !== -1) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    stickPointerRef.current = {
+      id: e.pointerId,
+      cx: rect.left + rect.width / 2,
+      cy: rect.top + rect.height / 2,
+      max: Math.max(24, rect.width * 0.32),
+    };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* capture is a nicety; plain moves still work */
+    }
+    applyStick(e.clientX, e.clientY);
+    e.preventDefault();
+  };
+
+  const handleStickMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (stickPointerRef.current.id !== e.pointerId) return;
+    applyStick(e.clientX, e.clientY);
+  };
+
+  const handleStickEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (stickPointerRef.current.id !== e.pointerId) return;
+    releaseStick();
+  };
+
   return (
     <>
       <div id="canvas-container" ref={containerRef} aria-label={t('canvas.aria')} />
@@ -3219,6 +3311,34 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         <span>{t('roam.bubble.body')}</span>
       </div>
       {roamOn && <div className="roam-hint">{t('roam.hint')}</div>}
+      {roamOn && <div className="roam-hint-touch">{t('roam.hintTouch')}</div>}
+      {roamOn && (
+        <div
+          className="roam-stick"
+          role="group"
+          aria-label={t('roam.stick')}
+          onPointerDown={handleStickDown}
+          onPointerMove={handleStickMove}
+          onPointerUp={handleStickEnd}
+          onPointerCancel={handleStickEnd}
+          onLostPointerCapture={handleStickEnd}
+        >
+          <div className="roam-stick-knob" ref={stickKnobRef} />
+        </div>
+      )}
+      {roamOn && (
+        <button
+          type="button"
+          className="roam-jump"
+          onPointerDown={(e) => {
+            e.preventDefault();
+            roamJumpRef.current();
+          }}
+        >
+          <span aria-hidden="true">⤒</span>
+          {t('roam.jump')}
+        </button>
+      )}
     </>
   );
 };

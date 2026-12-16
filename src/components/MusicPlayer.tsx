@@ -87,7 +87,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({ themeMode, immersive }
   return (
     <div
       ref={rootRef}
-      className={`fixed right-3 z-30 bottom-[calc(env(safe-area-inset-bottom)+8.5rem)] sm:bottom-24 transition-opacity duration-300 ${
+      className={`music-player-root fixed right-3 z-30 bottom-[calc(env(safe-area-inset-bottom)+8.5rem)] sm:bottom-24 transition-opacity duration-300 ${
         immersive ? 'opacity-0 pointer-events-none' : ''
       }`}
     >

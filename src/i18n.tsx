@@ -282,12 +282,12 @@ export const UI: Record<string, UIEntry> = {
   'roam.exit': { zh: '退出漫游', en: 'Exit roam', es: 'Salir', de: 'Laufen beenden', fr: 'Quitter', ar: 'إنهاء التجول' },
   'roam.bubble.title': { zh: '我是访客化身', en: "I'm your visitor avatar", es: 'Soy tu avatar de visita', de: 'Ich bin dein Besucher-Avatar', fr: 'Je suis votre avatar visiteur', ar: 'أنا تجسيدك كزائر' },
   'roam.bubble.body': {
-    zh: '点右下角「🎮 进入漫游」，就能操控我去逛这个场景。',
-    en: 'Tap “🎮 Enter roam” at the bottom right and you can drive me around.',
-    es: 'Pulsa «🎮 Explorar» abajo a la derecha y podrás llevarme por la escena.',
-    de: 'Tippe unten rechts auf „🎮 Freies Laufen“ und du steuerst mich durch die Szene.',
-    fr: 'Touchez « 🎮 Se balader » en bas à droite pour me piloter dans la scène.',
-    ar: 'اضغط «🎮 التجول» أسفل اليمين لتقودني في المشهد.',
+    zh: '点「🎮 进入漫游」，就能操控我去逛这个场景。',
+    en: 'Tap “🎮 Enter roam” and you can drive me around.',
+    es: 'Pulsa «🎮 Explorar» y podrás llevarme por la escena.',
+    de: 'Tippe auf „🎮 Freies Laufen“ und du steuerst mich durch die Szene.',
+    fr: 'Touchez « 🎮 Se balader » pour me piloter dans la scène.',
+    ar: 'اضغط «🎮 التجول» لتقودني في المشهد.',
   },
   'roam.hint': {
     zh: 'WASD / 方向键移动 · 空格跳跃 · Esc 退出',
@@ -297,6 +297,17 @@ export const UI: Record<string, UIEntry> = {
     fr: 'WASD / flèches pour bouger · Espace pour sauter · Échap pour sortir',
     ar: 'WASD / الأسهم للحركة · المسافة للقفز · Esc للخروج',
   },
+  // Touch controls (phones / tablets): wording short enough to sit above the stick.
+  'roam.hintTouch': {
+    zh: '摇杆移动 · 按钮跳跃',
+    en: 'Stick to move · button to jump',
+    es: 'Joystick para moverte · botón para saltar',
+    de: 'Stick zum Bewegen · Knopf zum Springen',
+    fr: 'Joystick pour bouger · bouton pour sauter',
+    ar: 'العصا للحركة · الزر للقفز',
+  },
+  'roam.jump': { zh: '跳跃', en: 'Jump', es: 'Saltar', de: 'Springen', fr: 'Sauter', ar: 'قفز' },
+  'roam.stick': { zh: '移动摇杆', en: 'Move stick', es: 'Joystick de movimiento', de: 'Bewegungs-Stick', fr: 'Joystick de déplacement', ar: 'عصا الحركة' },
 
   'orbit.hover.default': { zh: '关于我', en: 'About', es: 'Sobre mí', de: 'Über mich', fr: 'À propos', ar: 'نبذة عني' },
   'orbit.hover.cta': {
