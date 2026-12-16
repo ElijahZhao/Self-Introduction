@@ -1638,6 +1638,12 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       keys: new Set<string>(),
       savedPos: new THREE.Vector3(),
       savedTarget: new THREE.Vector3(),
+      // Jump state: the CC0 corgi pack ships idle/walk/attack/dead only, so the
+      // hop is a small physics arc plus squash-and-stretch and a nose tilt.
+      vy: 0,
+      y: 0,
+      onGround: true,
+      landPulse: 0,
     };
 
     const setRoam = (on: boolean) => {
@@ -1662,6 +1668,14 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         visitor.walk?.fadeOut(0.2);
         visitor.idle?.reset().fadeIn(0.2).play();
         for (const w of wanderersRef.current) w.group.visible = true;
+        roam.keys.clear();
+        roam.vy = 0;
+        roam.y = 0;
+        roam.onGround = true;
+        roam.landPulse = 0;
+        visitorGroup.position.y = 0;
+        visitorGroup.scale.set(1, 1, 1);
+        visitorGroup.rotation.x = 0;
       }
     };
     roamApiRef.current = { enter: () => setRoam(true), exit: () => setRoam(false) };
@@ -1670,6 +1684,10 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       if (!roam.active) return;
       roam.keys.add(e.code);
       if (e.code === 'Escape') setRoam(false);
+      if (e.code === 'Space' && roam.onGround) {
+        roam.vy = 4.05;
+        roam.onGround = false;
+      }
       if (e.code.startsWith('Arrow') || e.code === 'Space') e.preventDefault();
     };
     const handleRoamKeyUp = (e: KeyboardEvent) => {
@@ -2405,6 +2423,28 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
           visitor.idle.reset().fadeIn(0.16).play();
         }
 
+        // Jump arc: gravity pulls the hop back to the floor, landing sets a
+        // short squash pulse. Stretch scales with vertical speed, and the body
+        // tilts nose-up on the way up and nose-down on the way down.
+        if (!roam.onGround) {
+          roam.vy -= 13.5 * delta;
+          roam.y += roam.vy * delta;
+          if (roam.y <= 0) {
+            roam.y = 0;
+            roam.vy = 0;
+            roam.onGround = true;
+            roam.landPulse = 1;
+          }
+        }
+        visitorGroup.position.y = roam.y;
+        roam.landPulse *= Math.exp(-delta * 9);
+        const stretch = roam.onGround ? 0 : Math.min(Math.abs(roam.vy) * 0.035, 0.14);
+        const squashY = 1 + stretch - roam.landPulse * 0.2;
+        const squashXZ = 1 - stretch * 0.45 + roam.landPulse * 0.1;
+        visitorGroup.scale.set(squashXZ, squashY, squashXZ);
+        const targetPitch = roam.onGround ? 0 : Math.max(-0.2, Math.min(0.2, -roam.vy * 0.045));
+        visitorGroup.rotation.x += (targetPitch - visitorGroup.rotation.x) * Math.min(1, delta * 12);
+
         // Stay on the stage and never walk through a clickable orbiter.
         const rr = Math.hypot(visitorGroup.position.x, visitorGroup.position.z);
         if (rr > 8.4) {
@@ -2446,7 +2486,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         const back = new THREE.Vector3(Math.sin(visitorGroup.rotation.y), 0, Math.cos(visitorGroup.rotation.y));
         const desired = new THREE.Vector3(
           visitorGroup.position.x - back.x * 3.95,
-          1.86,
+          1.86 + roam.y * 0.35,
           visitorGroup.position.z - back.z * 3.95
         );
         // Keep the lens out of the knight, the mage and the orbiting entries:
@@ -2476,7 +2516,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         } else {
           camera.position.lerp(desired, 1 - Math.exp(-delta * 3.1));
         }
-        camera.lookAt(visitorGroup.position.x, 0.5, visitorGroup.position.z);
+        camera.lookAt(visitorGroup.position.x, 0.5 + roam.y * 0.6, visitorGroup.position.z);
 
         // A knight standing inside the lens ruins the shot; while roaming the
         // two background characters drop out when they get too close and return

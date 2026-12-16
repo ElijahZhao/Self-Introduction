@@ -290,12 +290,12 @@ export const UI: Record<string, UIEntry> = {
     ar: 'اضغط «🎮 التجول» أسفل اليمين لتقودني في المشهد.',
   },
   'roam.hint': {
-    zh: 'WASD / 方向键移动 · Esc 退出',
-    en: 'WASD / arrows to move · Esc to exit',
-    es: 'WASD / flechas para moverte · Esc para salir',
-    de: 'WASD / Pfeiltasten zum Bewegen · Esc zum Beenden',
-    fr: 'WASD / flèches pour bouger · Échap pour sortir',
-    ar: 'WASD / الأسهم للحركة · Esc للخروج',
+    zh: 'WASD / 方向键移动 · 空格跳跃 · Esc 退出',
+    en: 'WASD / arrows to move · Space to jump · Esc to exit',
+    es: 'WASD / flechas para moverte · Espacio para saltar · Esc para salir',
+    de: 'WASD / Pfeiltasten zum Bewegen · Leertaste zum Springen · Esc zum Beenden',
+    fr: 'WASD / flèches pour bouger · Espace pour sauter · Échap pour sortir',
+    ar: 'WASD / الأسهم للحركة · المسافة للقفز · Esc للخروج',
   },
 
   'orbit.hover.default': { zh: '关于我', en: 'About', es: 'Sobre mí', de: 'Über mich', fr: 'À propos', ar: 'نبذة عني' },
