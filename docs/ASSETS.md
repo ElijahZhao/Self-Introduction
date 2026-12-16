@@ -63,6 +63,23 @@
 
 > **CC-BY 4.0 署名义务**：转载、改编或再分发 `Wolf.glb` 或其衍生渲染时，必须保留对 **vinceyanez** 的署名。仓库内保留本文件即视为署名链的一部分。
 
+## 5.1 访客化身与场景动物（gobkit，CC0-1.0）
+
+来源：[gobkit freebies](https://gobkit.com/freebies)（CC0-1.0）。均为带骨骼的 Q 版低面数 GLB（每只约 90–105 KB），内含 `idle` / `walk` 等动画剪辑，运行时由 `AnimationMixer` 驱动。
+
+| 文件 | 角色 | 用途 |
+|---|---|---|
+| `visitor/Corgi.glb` | 柯基 | **访客化身**，进入「漫游」后由访客操控；`idle` / `walk` 剪辑，跳跃为代码实现的物理弧线 |
+| `animals/Hare.glb` | 野兔 | 地面自由漫步（含 `idle` / `walk`） |
+| `animals/Squirrel.glb` | 松鼠 | 同上 |
+| `animals/Hedgehog.glb` | 刺猬 | 同上 |
+| `animals/Fox.glb` | 狐狸 | 同上 |
+| `animals/RockhopperPenguin.glb` | 跳岩企鹅 | 低空盘旋飞行 |
+| `animals/Peacock.glb` | 孔雀 | 低空盘旋飞行 |
+
+- 6 只动物约 **70% 时间在外围**带状区域活动、**30%** 靠近内圈（窄屏按比例缩放），不参与点击交互。
+- 进入漫游时，柯基与四个可点击入口、巡逻中的骑士与法师保持安全距离。
+
 ## 6. 历史素材（已归档，不参与构建）
 
 `Steve.glb`、`Villager.glb`（vinceyanez，CC-BY）与早期 `Soldier.glb` 已从场景移除、从加载进度清单剔除，存放在 `archive/models/`，**不进 `dist`、不被浏览器请求**。若重新启用，需保留对应授权与署名。
@@ -90,8 +107,9 @@
 |---|---|---|
 | 代码、构建脚本、页面模板 | MIT | 保留版权与许可声明 |
 | 5 个主角模型、语音文件 | 作者所有 | 转载需注明出处；模型版权归作者所有 |
-| Quaternius / Kenney / KayKit 素材 | CC0-1.0 | 无强制署名，本文件仍保留来源 |
+| Quaternius / Kenney / KayKit / gobkit 素材 | CC0-1.0 | 无强制署名，本文件仍保留来源 |
 | `Wolf.glb`（vinceyanez） | CC-BY 4.0 | **必须署名 vinceyanez** |
+| 访客化身 `Corgi.glb` 与 6 只场景动物 | CC0-1.0（gobkit） | 无强制署名，本文件保留来源 |
 | Draco 解码器 | Apache-2.0 | 保留上游许可声明 |
 
 如有授权疑问，请开 issue 或通过仓库主页联系方式沟通。
