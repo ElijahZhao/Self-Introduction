@@ -1606,7 +1606,9 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       mixer: THREE.AnimationMixer | null;
       walk: THREE.AnimationAction | null;
       idle: THREE.AnimationAction | null;
-    } = { group: visitorGroup, mixer: null, walk: null, idle: null };
+      /** Head bone, used to lead a turn before the body finishes rotating. */
+      head: THREE.Object3D | null;
+    } = { group: visitorGroup, mixer: null, walk: null, idle: null, head: null };
     visitorRef.current = visitor;
 
     gltfOrbitLoader.load('models/visitor/Corgi.glb', (gltf) => {
@@ -1632,6 +1634,7 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       visitor.mixer = mixer;
       visitor.idle = idleClip ? mixer.clipAction(idleClip) : null;
       visitor.walk = walkClip ? mixer.clipAction(walkClip) : null;
+      visitor.head = s.getObjectByName('Head') ?? null;
       visitor.idle?.play();
     });
 
@@ -1640,6 +1643,15 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
       snapCam: false,
       seen: false,
       yaw: visitorGroup.rotation.y,
+      // Camera yaw is deliberately kept separate from the body yaw. Deriving the
+      // chase cam from `visitorGroup.rotation.y` means the lens always sits
+      // exactly behind the head, so the avatar can only ever show its back and
+      // turning reads as "the world spins". GTA-style: the body turns to the
+      // stick, the camera holds its own heading and only recentres while the
+      // player walks forward.
+      camYaw: visitorGroup.rotation.y,
+      dragging: false,
+      dragX: 0,
       keys: new Set<string>(),
       savedPos: new THREE.Vector3(),
       savedTarget: new THREE.Vector3(),
@@ -1670,7 +1682,15 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         roam.snapCam = true;
         hoveredItemRef.current = null;
         callbacksRef.current.onHoverOrbitItem?.(null);
-        roam.yaw = visitorGroup.rotation.y;
+        // Face away from wherever the lens already points, so entering roam
+        // never starts with the avatar running straight at the camera.
+        const look = new THREE.Vector3();
+        camera.getWorldDirection(look);
+        look.y = 0;
+        roam.camYaw = look.lengthSq() > 1e-6 ? Math.atan2(look.x, look.z) : visitorGroup.rotation.y;
+        roam.yaw = roam.camYaw;
+        visitorGroup.rotation.y = roam.camYaw;
+        roam.dragging = false;
       } else {
         controls.enabled = true;
         camera.position.copy(roam.savedPos);
@@ -2233,7 +2253,14 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      if (roam.active) return;
+      if (roam.active) {
+        // Drag anywhere on the stage to swing the chase camera — the same
+        // gesture GTA uses to look around while on foot.
+        roam.dragging = true;
+        roam.dragX = e.clientX;
+        (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+        return;
+      }
       pointerDownPosRef.current = { x: e.clientX, y: e.clientY };
       updateMouseCoords(e);
       isDraggingRef.current = true;
@@ -2243,7 +2270,12 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     };
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (roam.active) return;
+      if (roam.active) {
+        if (!roam.dragging) return;
+        roam.camYaw += (e.clientX - roam.dragX) * 0.006;
+        roam.dragX = e.clientX;
+        return;
+      }
       updateMouseCoords(e);
 
       if (isDraggingRef.current) {
@@ -2299,6 +2331,10 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
     };
 
     const handlePointerUp = (e: PointerEvent) => {
+      if (roam.active) {
+        roam.dragging = false;
+        return;
+      }
       isDraggingRef.current = false;
       const moveDist = Math.hypot(
         e.clientX - pointerDownPosRef.current.x,
@@ -2416,11 +2452,9 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
 
       // ---- Roam mode: third-person control of the visitor avatar -------------
       if (roam.active) {
-        const fwd = new THREE.Vector3();
-        camera.getWorldDirection(fwd);
-        fwd.y = 0;
-        if (fwd.lengthSq() < 1e-6) fwd.set(0, 0, -1);
-        fwd.normalize();
+        // The input frame hangs off the camera yaw, not the body: W always means
+        // "away from the lens" regardless of which way the avatar is facing.
+        const fwd = new THREE.Vector3(Math.sin(roam.camYaw), 0, Math.cos(roam.camYaw));
         const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
         const move = new THREE.Vector3();
         const keys = roam.keys;
@@ -2509,10 +2543,26 @@ export const ThreeCanvas: React.FC<ThreeCanvasProps> = ({
         while (dy < -Math.PI) dy += Math.PI * 2;
         visitorGroup.rotation.y += dy * Math.min(1, delta * 10);
 
+        // The head leads the turn, like a dog on a leash looking into the corner
+        // before the body follows; it recentres once the input stops.
+        if (visitor.head) {
+          const lead = Math.max(-0.55, Math.min(0.55, dy * 1.6));
+          const headTarget = move.lengthSq() > 1e-4 ? lead : 0;
+          visitor.head.rotation.y += (headTarget - visitor.head.rotation.y) * Math.min(1, delta * 9);
+        }
+
         // Camera trails behind the avatar's shoulders and eases in. Portrait
         // phones are narrow: pull back and up so the corgi and some of the
         // stage still fit between the stick and the jump button.
-        const back = new THREE.Vector3(Math.sin(visitorGroup.rotation.y), 0, Math.cos(visitorGroup.rotation.y));
+        // Recentre only while walking forward: strafing or backing up keeps the
+        // camera put, which is what lets you see the avatar turn and face you.
+        if (move.lengthSq() > 1e-4 && move.dot(fwd) > 0.55) {
+          let dcy = roam.yaw - roam.camYaw;
+          while (dcy > Math.PI) dcy -= Math.PI * 2;
+          while (dcy < -Math.PI) dcy += Math.PI * 2;
+          roam.camYaw += dcy * Math.min(1, delta * 1.6);
+        }
+        const back = new THREE.Vector3(Math.sin(roam.camYaw), 0, Math.cos(roam.camYaw));
         const portraitChase = camera.aspect < STAGE_PORTRAIT_ASPECT;
         const chaseDist = portraitChase ? 5.1 : 3.95;
         const chaseHeight = portraitChase ? 2.35 : 1.86;
